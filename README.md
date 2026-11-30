@@ -166,12 +166,16 @@ Webcam shows the camera's live view, as macOS's Photo Booth: photos (with
 an optional countdown and flash) go to `~/Images` as PNG or JPEG, and video
 to `~/Videos` as Motion JPEG in AVI. It reaches cameras through `WCCapture`
 (`WCCapture.h`), a small C interface with one backend per kind of camera:
-V4L2 for USB webcams (`/dev/videoN`, as webcamd makes them through cuse),
-and a test pattern, clearly labelled, when there's no camera. The camera
-broker of nextbsd/nextbsd#658 is meant to become another backend; then
-only `WCCapture.c`'s backend table changes. NextBSD has no
-`<linux/videodev2.h>` yet (nextbsd/nextbsd#657), so `WCV4L2.h` carries the
-part of V4L2 the app uses. Base's libavcodec has no video encoders, so
+camerad, NextBSD's camera daemon (nextbsd/nextbsd#657), for USB webcams,
+through libCameraClient (`WCCaptureCamerad.c`), and a test pattern,
+clearly labelled, when there's no camera. The app watches camerad's
+descriptor from its run loop, so cameras plugged in or out change the
+camera menu at once; with none, the test pattern says whether no camera
+is connected or camerad isn't running. Consent and the indicator while a
+camera is on are camerad's (nextbsd/nextbsd#658). Where CameraClient isn't
+there to build with, Webcam builds without cameras and says so. Video.app
+(nextbsd/apps-video) carries a copy of the `WC*` capture files; keep them
+in step. Base's libavcodec has no video encoders, so
 recordings are written with libjpeg (`WCRecorder.c`); their format is
 nextbsd/nextbsd#660. Recordings have no sound yet.
 

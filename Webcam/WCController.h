@@ -11,8 +11,11 @@
  *     as PNG or JPEG; a video is recorded to ~/Videos (WCRecorder);
  *   - the recent captures in a strip at the bottom (WCStripView).
  * Pictures come through WCCapture, which doesn't tie the app to one
- * capture API. With no camera, it's the test pattern, and the window
- * says so.
+ * capture API: cameras are camerad's, and the app watches camerad's
+ * descriptor from the run loop, so frames are shown as they come and
+ * cameras plugged in or out change the camera menu at once. With no
+ * camera, it's the test pattern, and the window says why (no camera, or
+ * camerad not running).
  *
  * Defaults (the app's domain; a command line -Key value overrides):
  *   WebcamCamera		the camera chosen last, by ident
@@ -31,7 +34,7 @@
 #import "WCShutterButton.h"
 #import "WCStripView.h"
 
-@interface WCController : NSObject
+@interface WCController : NSObject <RunLoopEvents>
 {
   NSWindow *window;
   NSTimer *frameTimer;
@@ -43,6 +46,7 @@
   int cameraCount;
   int current;			/* index into cameras; -1 none */
   WCCapture *capture;
+  int watched;			/* WCCaptureEventDescriptor watched; -1 */
   BOOL captureFailed;		/* opening it again waits for a relisting */
   WCFrame frame;		/* the last picture, our copy */
   BOOL haveFrame;

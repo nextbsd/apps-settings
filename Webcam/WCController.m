@@ -7,6 +7,7 @@
 #import "WCImage.h"
 #import <GNUstepBase/GNUstep.h>
 
+#include <stdint.h>
 #include <string.h>
 
 /* Layout, in points. */
@@ -126,6 +127,7 @@ WCNewestFirst (id a, id b, void *context)
 - (void)buildMenu;
 - (void)buildWindow;
 - (void)addTimer:(NSTimer *)timer;
+- (void)watchEvents;
 - (void)relist:(NSTimer *)timer;
 - (void)showCameras;
 - (void)openCamera:(int)index;
@@ -183,6 +185,7 @@ WCNewestFirst (id a, id b, void *context)
       @"photo", WCModeKey,
       nil]];
   current = -1;
+  watched = -1;
   thumbnails = [[NSMutableDictionary alloc] init];
   [self buildMenu];
   [self buildWindow];
@@ -218,6 +221,9 @@ WCNewestFirst (id a, id b, void *context)
   /* A recording is finished, so what's recorded so far plays. */
   [self stopRecording];
   [self closeCamera];
+  /* camerad turns the camera off as its last stream closes. */
+  WCCaptureShutdown ();
+  [self watchEvents];
 }
 
 /* ---- actions ---- */
@@ -349,6 +355,22 @@ WCNewestFirst (id a, id b, void *context)
   if (action == @selector (choosePNG:) || action == @selector (chooseJPEG:))
     return recorder == NULL;
   return YES;
+}
+
+/* ---- camerad ---- */
+
+/* camerad has said something: a camera came or went, or a frame is in. */
+- (void)receivedEvent:(void *)data
+                 type:(RunLoopEventType)type
+                extra:(void *)extra
+              forMode:(NSString *)mode
+{
+  int what = WCCaptureHandleEvents ();
+
+  if (what & WCCaptureCamerasChanged)
+    [self relist:nil];
+  if (what & WCCaptureFrameReady)
+    [self frameFired:nil];
 }
 
 @end
@@ -543,6 +565,29 @@ WCNewestFirst (id a, id b, void *context)
   [loop addTimer:timer forMode:NSModalPanelRunLoopMode];
 }
 
+/* camerad's descriptor, watched in the timers' modes; again when it
+   changes (camerad restarted), and not once it's gone. */
+- (void)watchEvents
+{
+  NSRunLoop *loop = [NSRunLoop currentRunLoop];
+  NSString *modes[] = { NSDefaultRunLoopMode, NSEventTrackingRunLoopMode,
+                        NSModalPanelRunLoopMode };
+  int fd = WCCaptureEventDescriptor (), i;
+
+  if (fd == watched)
+    return;
+  for (i = 0; i < 3; i++)
+    {
+      if (watched >= 0)
+        [loop removeEvent:(void *) (intptr_t) watched type:ET_RDESC
+                  forMode:modes[i] all:YES];
+      if (fd >= 0)
+        [loop addEvent:(void *) (intptr_t) fd type:ET_RDESC watcher:self
+               forMode:modes[i]];
+    }
+  watched = fd;
+}
+
 /* The cameras again: one plugged in or out changes the menu, and the
    one shown goes on if it's still there. */
 - (void)relist:(NSTimer *)timer
@@ -553,14 +598,19 @@ WCNewestFirst (id a, id b, void *context)
   NSString *chosen;
   int i, pick = -1;
 
+  [self watchEvents];
   if (current >= 0)
     memcpy (shown, cameras[current].ident, sizeof (shown));
   if (count == cameraCount
       && memcmp (found, cameras, sizeof (found[0]) * (size_t) count) == 0)
     {
-      /* The same cameras. One that failed is tried again. */
+      /* The same cameras. One that failed is tried again; the test
+         pattern's badge says why there's no camera, which may change
+         (camerad started). */
       if (captureFailed && current >= 0)
         [self openCamera:current];
+      else if (current >= 0 && cameras[current].backend == WCCameraTestPattern)
+        [self showCameras];
       return;
     }
   memcpy (cameras, found, sizeof (found));
@@ -624,8 +674,14 @@ WCNewestFirst (id a, id b, void *context)
                                                WCString (WCCaptureDescription
                                                          (capture))]
                                    : name)];
+      NSString *problem = WCString (WCCaptureProblem ());
+
+      if ([problem length] == 0)
+        problem = @"No camera is connected";
       [window setTitle:(pattern ? @"Webcam — Test Pattern" : @"Webcam")];
-      [preview setBadge:(pattern ? @"Test Pattern — no camera found" : nil)];
+      [preview setBadge:(pattern ? [NSString stringWithFormat:
+                                               @"Test Pattern — %@", problem]
+                         : nil)];
     }
   else
     {
