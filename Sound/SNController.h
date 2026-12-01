@@ -53,6 +53,7 @@
   BOOL outputMuted;
   BOOL outputStalled;		/* its virtual_oss isn't answering */
   BOOL reloading;		/* selection changes are ours, not the user's */
+  id soundAuth;			/* NBAuthorization, org.nextbsd.settings.sound */
   NSArray *alertSounds;		/* names */
   NSDictionary *alertPaths;	/* name -> file */
 

@@ -23,6 +23,11 @@ Sound_HEADER_FILES = SNController.h SNLevelView.h SNDockExtra.h SNAudio.h
 Sound_RESOURCE_FILES = Resources/Sound.png
 Sound_APPLICATION_ICON = Sound.png
 Sound_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
+# Choosing the output and input goes through SettingsHelper (nextbsd-userland
+# src/SettingsHelper, SetSoundOutput and SetSoundInput), whose client is
+# ../Frameworks/NBSettings; audiod applies the choice (nextbsd/nextbsd#783).
+Sound_SUBPROJECTS = ../Frameworks/NBSettings
+Sound_INCLUDE_DIRS = -I../Frameworks/NBSettings
 
 # SNAudio.c and the MIG stubs use Mach and notify(3), so they're
 # compiled without GNUstep's header paths, as Bluetooth/'s BTClient.c

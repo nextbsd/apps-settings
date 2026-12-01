@@ -84,6 +84,11 @@ int NBHelperSetComputerName (const char *form, const char *computerName,
 /* Language & Region's operation; form as above. locale: a name from
  * /usr/share/locale ("de_DE.UTF-8"). */
 int NBHelperSetSystemLocale (const char *form, const char *locale);
+/* Sound.app's operations; form as above. device: audiod's name for it, a
+ * /dev/sndstat description plus " #n" for the nth alike; "" for the
+ * built-in device. */
+int NBHelperSetSoundOutput (const char *form, const char *device);
+int NBHelperSetSoundInput (const char *form, const char *device);
 /* Update.app's operations; form as above. The jobs start and return at
  * once; NBHelperUpdateStatusGet follows them. */
 typedef struct

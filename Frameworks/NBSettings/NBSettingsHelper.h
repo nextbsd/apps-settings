@@ -197,6 +197,15 @@ enum
 + (int)setSystemLocale:(NSString *)locale
          authorization:(NBAuthorization *)auth;
 
+/* Right: org.nextbsd.settings.sound (the console user, no password).
+ * The output or input the system mixer (audiod) uses, switched while
+ * programs keep playing. device: audiod's name for it (SNAudioDevice's
+ * key); nil or "" for the built-in device. */
++ (int)setSoundOutput:(NSString *)device
+        authorization:(NBAuthorization *)auth;
++ (int)setSoundInput:(NSString *)device
+       authorization:(NBAuthorization *)auth;
+
 /* Update.app's operations. NextBSD is updated as a whole from its pkg
  * repository; check, download and install each start a job in the
  * helper and return at once (NBAuthorizationBusy while another runs),
