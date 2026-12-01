@@ -427,6 +427,43 @@ NBHelperSetComputerName (const char *form, const char *computerName,
   return status;
 }
 
+static int
+NBHelperSetSound (const char *form, const char *device, int output)
+{
+  mach_port_t port;
+  SHAuthForm f;
+  SHSoundDevice d;
+  int status = NBHelperUnavailable;
+  kern_return_t kr;
+
+  if (strlen (device) > SH_SOUND_DEVICE_MAX)
+    return SH_ERR_INVALID;
+  port = NBHelperPort ();
+  if (port == MACH_PORT_NULL)
+    return NBHelperUnavailable;
+  memcpy (f, form, sizeof (f));
+  memset (d, 0, sizeof (d));
+  strlcpy (d, device, sizeof (d));
+  kr = output ? sh_set_sound_output (port, f, d, &status)
+    : sh_set_sound_input (port, f, d, &status);
+  if (kr != KERN_SUCCESS)
+    status = NBHelperUnavailable;
+  NBHelperRelease (port);
+  return status;
+}
+
+int
+NBHelperSetSoundOutput (const char *form, const char *device)
+{
+  return NBHelperSetSound (form, device, 1);
+}
+
+int
+NBHelperSetSoundInput (const char *form, const char *device)
+{
+  return NBHelperSetSound (form, device, 0);
+}
+
 int
 NBHelperSetSystemLocale (const char *form, const char *locale)
 {

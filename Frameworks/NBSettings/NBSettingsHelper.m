@@ -251,6 +251,20 @@ NBNetList (NSDictionary *settings, NSString *key)
                                   [name UTF8String], [localName UTF8String]);
 }
 
++ (int)setSoundOutput:(NSString *)device
+        authorization:(NBAuthorization *)auth
+{
+  return NBHelperSetSoundOutput ([[auth externalForm] bytes],
+                                 device ? [device UTF8String] : "");
+}
+
++ (int)setSoundInput:(NSString *)device
+       authorization:(NBAuthorization *)auth
+{
+  return NBHelperSetSoundInput ([[auth externalForm] bytes],
+                                device ? [device UTF8String] : "");
+}
+
 + (int)setSystemLocale:(NSString *)locale
          authorization:(NBAuthorization *)auth
 {

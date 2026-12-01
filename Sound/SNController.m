@@ -4,6 +4,7 @@
  */
 
 #import "SNController.h"
+#import "NBSettingsHelper.h"
 #import <GNUstepBase/GNUstep.h>
 #import <GNUstepGUI/GSTheme.h>
 
@@ -156,6 +157,7 @@ SNKindText (const SNAudioDevice *d)
 - (void)scheduleReload;
 - (void)pollFired:(NSTimer *)timer;
 - (void)reloadDevices;
+- (void)chooseDevice:(SNAudioDevice *)d output:(BOOL)output;
 - (void)readVolumes;
 - (void)showOutput;
 - (void)showInput;
@@ -182,6 +184,7 @@ SNKindText (const SNAudioDevice *d)
 
 - (void)dealloc
 {
+  DESTROY (soundAuth);
   [[NSNotificationCenter defaultCenter] removeObserver:self];
   [NSObject cancelPreviousPerformRequestsWithTarget:self];
   [poll invalidate];
@@ -316,13 +319,18 @@ SNKindText (const SNAudioDevice *d)
     return YES;
   if (table == outputTable)
     {
-      /* Only the output playing now: choosing needs the helper. */
+      /* With audiod any output can be chosen; without it, only the one
+         playing now (the kernel's default can't follow a choice). */
       d = [self deviceInRow:row of:outputs];
-      return d != NULL && d->defaultOut;
+      return d != NULL && (d->defaultOut
+                           || (SNAudioMixerRunning ()
+                               && d->kind != SNAudioBluetooth));
     }
   d = [self deviceInRow:row of:inputs];
   if (d == NULL)
     return NO;
+  if (SNAudioMixerRunning () && d->kind != SNAudioBluetooth)
+    return YES;
   /* A headset's microphone can be opened; any other choice closes one
      that is open. A kernel input can't be chosen yet (the helper). */
   if (d->defaultIn || (d->kind == SNAudioBluetooth && d->handsFree))
@@ -357,11 +365,32 @@ SNKindText (const SNAudioDevice *d)
         }
       return;
     }
+  if (table == outputTable)
+    {
+      d = [self deviceInRow:[outputTable selectedRow] of:outputs];
+      if (d != NULL && !d->defaultOut && d->kind != SNAudioBluetooth)
+        [self chooseDevice:d output:YES];
+      return;
+    }
   if (table != inputTable)
     return;
   d = [self deviceInRow:[inputTable selectedRow] of:inputs];
   if (d == NULL)
     return;
+  if (d->kind != SNAudioBluetooth && SNAudioMixerRunning ())
+    {
+      /* a kernel input closes a headset's microphone, as below */
+      for (i = 0; i < [inputs count]; i++)
+        {
+          SNAudioDevice *other = [self deviceInRow:(NSInteger) i of:inputs];
+
+          if (other->kind == SNAudioBluetooth && other->microphone)
+            (void) SNAudioSetMicrophone (audio, other, 0);
+        }
+      if (!d->defaultIn)
+        [self chooseDevice:d output:NO];
+      return;
+    }
   for (i = 0; i < [inputs count]; i++)
     {
       SNAudioDevice *other = [self deviceInRow:(NSInteger) i of:inputs];
@@ -393,6 +422,29 @@ SNKindText (const SNAudioDevice *d)
 @end
 
 @implementation SNController (Private)
+
+/* Make d the output or input: SettingsHelper writes the choice and audiod
+   moves the mixer; its org.nextbsd.audio.route notification brings the
+   new state. If the helper refuses, say why and show what's still true. */
+- (void)chooseDevice:(SNAudioDevice *)d output:(BOOL)output
+{
+  NSString *key = SNString (d->key);
+  int status;
+
+  if (soundAuth == nil)
+    soundAuth = RETAIN ([NBAuthorization
+                          authorizationWithRight:@"org.nextbsd.settings.sound"]);
+  status = output
+    ? [NBSettingsHelper setSoundOutput:key authorization:soundAuth]
+    : [NBSettingsHelper setSoundInput:key authorization:soundAuth];
+  if (status != NBAuthorizationOK)
+    NSRunAlertPanel (@"Sound",
+                     [NSString stringWithFormat:@"Couldn't switch to “%@”: %@",
+                               SNString (d->name),
+                               [NBAuthorization messageForStatus:status]],
+                     @"OK", nil, nil);
+  [self reloadDevices];
+}
 
 - (void)buildMenu
 {
@@ -793,12 +845,17 @@ SNKindText (const SNAudioDevice *d)
   for (i = 0; i < [outputs count]; i++)
     if ([self deviceInRow:(NSInteger) i of:outputs]->kind == SNAudioKernel)
       kernel = YES;
-  [outputNote setStringValue:
-                [outputs count] > 1 && kernel
-              ? @"A Bluetooth headset takes the output when it connects. "
-              @"Choosing another built-in output needs the settings apps' "
-              @"administrator helper, which isn't there yet."
-              : @""];
+  if ([outputs count] > 1 && kernel && SNAudioMixerRunning ())
+    [outputNote setStringValue:
+                  @"Choose a device to play to it: sound that's playing "
+                @"moves at once. If it's unplugged, the built-in output "
+                @"plays until it's back."];
+  else if ([outputs count] > 1 && kernel)
+    [outputNote setStringValue:
+                  @"Choosing another output needs audiod, the system "
+                @"mixer, which isn't running."];
+  else
+    [outputNote setStringValue:@""];
 }
 
 - (void)showInput
@@ -839,9 +896,13 @@ SNKindText (const SNAudioDevice *d)
   for (i = 0; i < [inputs count]; i++)
     if ([self deviceInRow:(NSInteger) i of:inputs]->kind == SNAudioKernel)
       kernel = YES;
-  if (kernel && [inputs count] > 1)
-    [note appendFormat:@"%@Choosing another built-in input needs the "
-          @"administrator helper, which isn't there yet.",
+  if (kernel && [inputs count] > 1 && SNAudioMixerRunning ())
+    [note appendFormat:@"%@Choose a device to record from it: recording "
+          @"that's running moves at once. If it's unplugged, the built-in "
+          @"input records until it's back.", [note length] ? @" " : @""];
+  else if (kernel && [inputs count] > 1)
+    [note appendFormat:@"%@Choosing another input needs audiod, the "
+          @"system mixer, which isn't running.",
           [note length] ? @" " : @""];
   [inputNote setStringValue:note];
 }
