@@ -465,6 +465,50 @@ NBHelperSetSoundInput (const char *form, const char *device)
 }
 
 int
+NBHelperSoftwareInstall (const char *form, const char *staging, int location)
+{
+  mach_port_t port;
+  SHAuthForm f;
+  SHSoftwarePath p;
+  int status = NBHelperUnavailable;
+
+  if (strlen (staging) > SH_SOFTWARE_PATH_MAX)
+    return SH_ERR_INVALID;
+  port = NBHelperPort ();
+  if (port == MACH_PORT_NULL)
+    return NBHelperUnavailable;
+  memcpy (f, form, sizeof (f));
+  memset (p, 0, sizeof (p));
+  strlcpy (p, staging, sizeof (p));
+  if (sh_software_install (port, f, p, location, &status) != KERN_SUCCESS)
+    status = NBHelperUnavailable;
+  NBHelperRelease (port);
+  return status;
+}
+
+int
+NBHelperSoftwareRemove (const char *form, const char *name, int location)
+{
+  mach_port_t port;
+  SHAuthForm f;
+  SHSoftwareName n;
+  int status = NBHelperUnavailable;
+
+  if (strlen (name) > SH_SOFTWARE_NAME_MAX)
+    return SH_ERR_INVALID;
+  port = NBHelperPort ();
+  if (port == MACH_PORT_NULL)
+    return NBHelperUnavailable;
+  memcpy (f, form, sizeof (f));
+  memset (n, 0, sizeof (n));
+  strlcpy (n, name, sizeof (n));
+  if (sh_software_remove (port, f, n, location, &status) != KERN_SUCCESS)
+    status = NBHelperUnavailable;
+  NBHelperRelease (port);
+  return status;
+}
+
+int
 NBHelperSetSystemLocale (const char *form, const char *locale)
 {
   mach_port_t port;

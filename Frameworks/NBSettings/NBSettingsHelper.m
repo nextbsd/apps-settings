@@ -265,6 +265,23 @@ NBNetList (NSDictionary *settings, NSString *key)
                                 device ? [device UTF8String] : "");
 }
 
++ (int)installSoftwareFrom:(NSString *)staging
+                  location:(int)location
+             authorization:(NBAuthorization *)auth
+{
+  return NBHelperSoftwareInstall ([[auth externalForm] bytes],
+                                  [staging fileSystemRepresentation],
+                                  location);
+}
+
++ (int)removeSoftware:(NSString *)bundleName
+             location:(int)location
+        authorization:(NBAuthorization *)auth
+{
+  return NBHelperSoftwareRemove ([[auth externalForm] bytes],
+                                 [bundleName UTF8String], location);
+}
+
 + (int)setSystemLocale:(NSString *)locale
          authorization:(NBAuthorization *)auth
 {

@@ -206,6 +206,18 @@ enum
 + (int)setSoundInput:(NSString *)device
        authorization:(NBAuthorization *)auth;
 
+/* Right: org.nextbsd.settings.software (an administrator). Software.app's
+ * apps for This computer (location 1, /Local) and Network (2, /Network):
+ * install copies what `gmake install DESTDIR=staging` put in
+ * staging/Local (or Network) into place, owned by root; remove takes the
+ * bundle's name ("Chess.app"). */
++ (int)installSoftwareFrom:(NSString *)staging
+                  location:(int)location
+             authorization:(NBAuthorization *)auth;
++ (int)removeSoftware:(NSString *)bundleName
+             location:(int)location
+        authorization:(NBAuthorization *)auth;
+
 /* Update.app's operations. NextBSD is updated as a whole from its pkg
  * repository; check, download and install each start a job in the
  * helper and return at once (NBAuthorizationBusy while another runs),

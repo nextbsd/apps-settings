@@ -89,6 +89,14 @@ int NBHelperSetSystemLocale (const char *form, const char *locale);
  * built-in device. */
 int NBHelperSetSoundOutput (const char *form, const char *device);
 int NBHelperSetSoundInput (const char *form, const char *device);
+/* Software.app's apps for This computer and Network
+ * (nextbsd/apps-software#4); form as above. location: 1 /Local, 2
+ * /Network. Install copies what `gmake install DESTDIR=staging` put in
+ * staging/Local (or Network) into place; remove takes a bundle name. */
+int NBHelperSoftwareInstall (const char *form, const char *staging,
+                             int location);
+int NBHelperSoftwareRemove (const char *form, const char *name,
+                            int location);
 /* Update.app's operations; form as above. The jobs start and return at
  * once; NBHelperUpdateStatusGet follows them. */
 typedef struct
