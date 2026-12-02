@@ -319,17 +319,18 @@ SNKindText (const SNAudioDevice *d)
     return YES;
   if (table == outputTable)
     {
-      /* With audiod any output can be chosen; without it, only the one
-         playing now (the kernel's default can't follow a choice). */
+      /* With audiod any output can be chosen, a headset too; without
+         it, only the one playing now (the kernel's default can't follow
+         a choice). */
       d = [self deviceInRow:row of:outputs];
-      return d != NULL && (d->defaultOut
-                           || (SNAudioMixerRunning ()
-                               && d->kind != SNAudioBluetooth));
+      return d != NULL && (d->defaultOut || SNAudioMixerRunning ());
     }
   d = [self deviceInRow:row of:inputs];
   if (d == NULL)
     return NO;
-  if (SNAudioMixerRunning () && d->kind != SNAudioBluetooth)
+  /* With audiod any input can be chosen; a headset's is listed while
+     its hands-free link is up, and audiod opens its microphone. */
+  if (SNAudioMixerRunning ())
     return YES;
   /* A headset's microphone can be opened; any other choice closes one
      that is open. A kernel input can't be chosen yet (the helper). */
@@ -368,7 +369,10 @@ SNKindText (const SNAudioDevice *d)
   if (table == outputTable)
     {
       d = [self deviceInRow:[outputTable selectedRow] of:outputs];
-      if (d != NULL && !d->defaultOut && d->kind != SNAudioBluetooth)
+      /* With audiod a headset is chosen like any device; without it, a
+         headset takes /dev/dsp by itself when it connects. */
+      if (d != NULL && !d->defaultOut
+          && (d->kind != SNAudioBluetooth || SNAudioMixerRunning ()))
         [self chooseDevice:d output:YES];
       return;
     }
@@ -377,16 +381,11 @@ SNKindText (const SNAudioDevice *d)
   d = [self deviceInRow:[inputTable selectedRow] of:inputs];
   if (d == NULL)
     return;
-  if (d->kind != SNAudioBluetooth && SNAudioMixerRunning ())
+  if (SNAudioMixerRunning ())
     {
-      /* a kernel input closes a headset's microphone, as below */
-      for (i = 0; i < [inputs count]; i++)
-        {
-          SNAudioDevice *other = [self deviceInRow:(NSInteger) i of:inputs];
-
-          if (other->kind == SNAudioBluetooth && other->microphone)
-            (void) SNAudioSetMicrophone (audio, other, 0);
-        }
+      /* audiod opens a headset's microphone (hands-free) while the
+         headset is the input, and closes it when another input is
+         chosen (nextbsd/nextbsd#784). */
       if (!d->defaultIn)
         [self chooseDevice:d output:NO];
       return;

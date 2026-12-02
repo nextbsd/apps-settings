@@ -110,8 +110,9 @@ int SNAudioSetOutputMuted (SNAudio *audio, const SNAudioDevice *device,
 int SNAudioOutputHasVolume (const SNAudioDevice *device);
 int SNAudioOutputVolumeIsCoarse (const SNAudioDevice *device);
 
-/* An input's gain (0-100): a kernel device's recording level. A
-   headset's microphone gain is set on the headset, so ENODEV. */
+/* An input's gain (0-100): a kernel device's recording level; a
+   virtual device's or a headset's, its mixer's recording gain in 6 dB
+   steps (a headset's 100% is bluetoothd's 12 dB boost). */
 int SNAudioGetInputVolume (SNAudio *audio, const SNAudioDevice *device,
                            int *volume);
 int SNAudioSetInputVolume (SNAudio *audio, const SNAudioDevice *device,
