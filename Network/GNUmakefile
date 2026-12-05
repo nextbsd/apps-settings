@@ -23,7 +23,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 APP_NAME = Network
 Network_OBJC_FILES = main.m NWController.m NWJoinPanel.m NBDockExtra.m
 Network_HEADER_FILES = NWController.h NWJoinPanel.h NWSystem.h NWWiFi.h
-Network_RESOURCE_FILES = Resources/Network.png
+Network_RESOURCE_FILES = Resources/Network.png Resources/Network.help
 Network_APPLICATION_ICON = Network.png
 Network_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Network_SUBPROJECTS = ../Frameworks/NBSettings

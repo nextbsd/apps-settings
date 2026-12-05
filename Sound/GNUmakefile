@@ -20,7 +20,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 APP_NAME = Sound
 Sound_OBJC_FILES = main.m SNController.m SNLevelView.m SNDockExtra.m
 Sound_HEADER_FILES = SNController.h SNLevelView.h SNDockExtra.h SNAudio.h
-Sound_RESOURCE_FILES = Resources/Sound.png
+Sound_RESOURCE_FILES = Resources/Sound.png Resources/Sound.help
 Sound_APPLICATION_ICON = Sound.png
 Sound_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 # Choosing the output and input goes through SettingsHelper (nextbsd-userland

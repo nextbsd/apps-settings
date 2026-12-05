@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Language & Region Help: the book Help shows for Language & Region
+     (Help → Language & Region Help). The format is XLP; see
+     nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Language &amp; Region Help</title>
+</header>
+
+<chapter id="languages" name="Choosing your languages" keywords="language preferred primary translation add remove order">
+<p>Language &amp; Region sets the languages apps use and how dates,
+times, numbers and units are written. Its window has three tabs:
+<b>Languages</b>, <b>Region</b> and <b>System</b>.</p>
+
+<aside>
+  <related>
+    <ref id="region">Region and formats</ref>
+    <ref id="system">The terminal and the system language</ref>
+    <ref id="trouble">If something doesn't work</ref>
+  </related>
+</aside>
+
+<img src="languageregion-window.png" width="560"/>
+
+<p><b>Preferred languages</b> lists your languages in order, each with
+its name in that language. Apps use the first one in the list that
+they're translated into; the first is marked <b>Primary</b>.</p>
+<ul>
+  <li>To <b>add</b> a language, click <b>+</b>, choose one, and click
+  <b>Add</b>. Type in the search field to find it quickly.</li>
+  <li>To <b>remove</b> one, select it and click <b>−</b>. One language
+  always stays.</li>
+  <li>To <b>change the order</b>, drag a language up or down.</li>
+</ul>
+<p>Your languages are your own, so no password is needed.</p>
+</chapter>
+
+<chapter id="region" name="Region and formats" keywords="region country formats week calendar 24-hour time metric units temperature celsius fahrenheit preview">
+<p>On the <b>Region</b> tab, choose where you are. The region brings its
+own way of writing dates, times, numbers and money. You can then change
+any of these on its own:</p>
+<ul>
+  <li><b>First day of week</b>, for calendars.</li>
+  <li><b>Calendar</b>, such as Gregorian.</li>
+  <li><b>24-hour time</b>, or the 12-hour clock with AM and PM.</li>
+  <li><b>Measurement units</b>: Metric, US or UK.</li>
+  <li><b>Temperature</b>: Celsius or Fahrenheit.</li>
+</ul>
+<p>The <b>Preview</b> shows a date, a time, numbers, money and units the
+way they will look. Choosing another region puts all of these back to
+that region's own.</p>
+
+<p><b>Defaults</b> goes back to the system's language and formats.
+<b>Revert</b> puts everything back to what it was when you opened
+Language &amp; Region.</p>
+</chapter>
+
+<chapter id="system" name="The terminal and the system language" keywords="terminal command line locale lang login system language administrator">
+<p>The <b>System</b> tab shows the language and formats that Terminal
+and other command-line programs use. They follow your choices on the
+other tabs, and take effect the next time you log in.</p>
+
+<p><b>System language</b> is the language of every account that hasn't
+chosen its own, new accounts included. It is the whole computer's, so
+it is locked: click the lock at the bottom left and enter an
+administrator's name and password, then choose a language. It takes
+effect at each account's next login.</p>
+</chapter>
+
+<chapter id="trouble" name="If something doesn't work" keywords="problem language not changed app reopen login locked">
+<ul>
+  <li><b>An app is still in the old language</b>: apps that are open
+  keep their language, and may keep their formats, until you quit and
+  reopen them.</li>
+  <li><b>Terminal hasn't changed</b>: the terminal's language changes at
+  your next login.</li>
+  <li><b>An app isn't in your language at all</b>: it isn't translated
+  into it, so it uses the next language in your list that it has.</li>
+  <li><b>The system language can't be chosen</b>: the lock is closed.
+  Click it and enter an administrator's name and password.</li>
+  <li><b>"The terminal's language couldn't be saved"</b>: Language &amp;
+  Region couldn't write the file in your home folder that holds it.</li>
+</ul>
+</chapter>
+</document>

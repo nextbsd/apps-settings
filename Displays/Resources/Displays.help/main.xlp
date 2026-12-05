@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Displays Help: the book Help shows for Displays (Help → Displays
+     Help). The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Displays Help</title>
+</header>
+
+<chapter id="displays" name="Your display" keywords="display screen size resolution looks like larger text more space refresh rate">
+<p>Displays sets how big things look on your screen, and, with more than
+one display, how they work together. It also has Night Shift, which
+warms the screen's colours at night.</p>
+
+<aside>
+  <related>
+    <ref id="arrangement">Using more than one display</ref>
+    <ref id="night-shift">Night Shift</ref>
+    <ref id="trouble">If something doesn't work</ref>
+  </related>
+</aside>
+
+<img src="displays-window.png" width="680"/>
+
+<p>Under the display's name are its size in pixels and how big the
+screen looks now.</p>
+
+<p><b>Looks like</b> sets how big text and pictures look. Click a size
+between <b>Larger Text</b> and <b>More Space</b>. <b>Default for
+display</b> picks the size that suits the display best.</p>
+
+<p><b>Show all resolutions</b> lists every mode the display has, in
+pixels. Click one to run the display at it. <b>Refresh rate</b> sets how
+many times a second the screen is drawn, when the display offers more
+than one.</p>
+
+<p>After a change to the screen, Displays asks <b>Keep these display
+settings?</b> Click <b>Keep Changes</b>, or <b>Revert</b> to go back. If
+you don't answer within 15 seconds, the old settings come back by
+themselves, so a screen you can't see is never left that way.</p>
+</chapter>
+
+<chapter id="arrangement" name="Using more than one display" keywords="arrangement multiple displays monitor external main menu bar mirror extended optimize">
+<p>With two displays or more, the <b>Arrangement</b> group shows them as
+they stand on your desk. Drag a display to put it where it really is,
+so the pointer goes across from one to the other at the right edge.</p>
+
+<p>The <b>main display</b> has the menu bar and the Dock. To change it,
+drag the white menu bar to another display, or choose <b>Main
+Display</b> in its <b>Use as</b> menu.</p>
+
+<p>To change the settings of one display, choose it in <b>Settings
+for</b>. Its <b>Use as</b> menu makes it:</p>
+<ul>
+  <li><b>Extended Display</b>: a part of the desktop of its own;</li>
+  <li><b>Mirror for</b> another display: the same picture as that one.</li>
+</ul>
+
+<p><b>Mirror Displays</b> makes every display show the main one, for
+example for a projector. <b>Optimize for</b> chooses which display the
+picture is made to fit; the others show the same shape, with bars where
+theirs differs.</p>
+</chapter>
+
+<chapter id="night-shift" name="Night Shift" keywords="night shift warm colour color temperature schedule evening">
+<p>Night Shift makes the colours of every display warmer, which may be
+easier on your eyes at night.</p>
+<ul>
+  <li><b>On</b> keeps it on until you turn it off.</li>
+  <li><b>Scheduled</b> turns it on between the times you type in
+  <b>From</b> and <b>to</b>, on a 24-hour clock: 22:00 to 07:00 at
+  first.</li>
+  <li><b>Colour temperature</b> sets how warm it is, from <b>Less
+  Warm</b> to <b>More Warm</b>.</li>
+</ul>
+</chapter>
+
+<chapter id="trouble" name="If something doesn't work" keywords="problem black screen windowserver disconnected sizes">
+<ul>
+  <li><b>The screen went blank after a change</b>: wait. The old
+  settings come back in 15 seconds.</li>
+  <li><b>"WindowServer isn't running"</b>: Displays connects by itself
+  when it starts.</li>
+  <li><b>"This display offers no other sizes"</b>: the display reports
+  one size only, so there is nothing to choose.</li>
+  <li><b>"The display can't do that"</b>: the display didn't accept that
+  size or rate. Choose another one.</li>
+  <li><b>"The display was disconnected"</b>: plug it in again, and its
+  settings come back to the window.</li>
+  <li><b>"Only the user logged in at the display can change it"</b>:
+  change the displays from the account logged in at the screen, not from
+  another login.</li>
+</ul>
+</chapter>
+</document>

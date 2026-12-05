@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sound Help: the book Help shows for Sound (Help → Sound Help).
+     The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Sound Help</title>
+</header>
+
+<chapter id="sound" name="Sound settings" keywords="volume mute dock speakers">
+<p>Sound chooses where sound plays and records, and how loud. It has
+three tabs, <b>Sound Effects</b>, <b>Output</b> and <b>Input</b>, and
+opens on Output.</p>
+
+<img src="sound-window.png" width="600"/>
+
+<p>Below the tabs, whichever one is showing:</p>
+<ul>
+  <li><b>Output volume</b> sets how loud the output device plays. Moving
+  it turns <b>Mute</b> off.</li>
+  <li><b>Mute</b> silences the output.</li>
+  <li><b>Show volume in Dock</b> puts a volume control in the Dock.</li>
+</ul>
+<p>Everything works at once; there is nothing to save.</p>
+
+<related>
+  <ref id="output-input">Choosing a speaker or microphone</ref>
+  <ref id="alert-sound">The alert sound</ref>
+</related>
+</chapter>
+
+<chapter id="output-input" name="Choosing a speaker or microphone" keywords="output input device headphones headset bluetooth microphone level">
+<p><b>Output</b> lists the devices that can play sound, with their type:
+built-in, Bluetooth or virtual. Click one to play through it. Sound
+that's already playing moves to it at once. If the device is unplugged,
+the built-in output plays until it's back. The line under the list says
+which device is playing, and for a Bluetooth headset, its battery.</p>
+
+<p><b>Input</b> lists the devices that can record. Click one to record
+from it. <b>Input volume</b> sets how loud it records, and <b>Input
+level</b> moves as it hears you, so you can check the microphone
+works.</p>
+
+<h2>Bluetooth headsets</h2>
+<ul>
+  <li>A connected headset shows in Output. Its volume is the headset's
+  own, as when you use its buttons.</li>
+  <li>A headset's microphone shows in Input while it is connected for
+  calls (hands-free). Choosing it opens the microphone; the headset then
+  plays in headset quality, not stereo. Choose another input to hear it
+  in stereo again.</li>
+  <li>A headset's microphone level is set on the headset, so Input volume
+  is greyed out for it.</li>
+</ul>
+<related>
+  <ref id="sound-problems">If something doesn't work</ref>
+</related>
+</chapter>
+
+<chapter id="alert-sound" name="The alert sound" keywords="alert beep sound effects">
+<p><b>Sound Effects</b> lists the sounds you can hear when something needs
+your attention. Click one to choose it; it plays so you hear it.
+<b>Alert volume</b> sets how loud it is, and plays it again.</p>
+<p>The list holds the sounds in the <b>Sounds</b> folders of your
+Library and the system's Library. To add one of your own, put a WAV, AIFF
+or AU file in the Sounds folder of your home folder's Library.</p>
+<note>With no output device, you can still choose an alert sound. It is
+kept, and plays once a device is connected.</note>
+</chapter>
+
+<chapter id="sound-problems" name="If something doesn't work" keywords="problem no sound device not answering audiod">
+<ul>
+  <li><b>No sound output device</b>: nothing to play to is connected.
+  Headphones or a headset show in the list when they connect.</li>
+  <li><b>A device isn't answering</b>: its volume can't be changed until
+  it comes back, for example a headset that went out of range.</li>
+  <li><b>Choosing another output needs audiod</b>: the system mixer isn't
+  running, so Sound can show the devices but not switch between
+  them.</li>
+  <li><b>Couldn't switch</b>: the message says why, for example that only
+  the person at the computer's screen can change this.</li>
+  <li><b>Couldn't open the microphone</b> of a headset: it isn't
+  connected for calls. Reconnect it in Bluetooth and try again.</li>
+  <li><b>Show volume in Dock</b> is greyed out when the Dock's volume
+  control isn't installed.</li>
+</ul>
+<related>
+  <ref id="output-input">Choosing a speaker or microphone</ref>
+</related>
+</chapter>
+</document>

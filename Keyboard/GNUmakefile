@@ -20,7 +20,7 @@ Keyboard_OBJC_FILES = main.m KBController.m KBConnection.m \
 	KBXkbRegistry.m KBSourcePicker.m NBDockExtra.m
 Keyboard_HEADER_FILES = KBController.h KBConnection.h KBXkbRegistry.h \
 	KBSourcePicker.h KBShared.h
-Keyboard_RESOURCE_FILES = Resources/Keyboard.png
+Keyboard_RESOURCE_FILES = Resources/Keyboard.png Resources/Keyboard.help
 Keyboard_APPLICATION_ICON = Keyboard.png
 Keyboard_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Keyboard_INCLUDE_DIRS = -I../Shared

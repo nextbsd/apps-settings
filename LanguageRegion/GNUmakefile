@@ -25,7 +25,7 @@ LanguageRegion_OBJC_FILES = main.m LRController.m LRLocales.m \
 LanguageRegion_C_FILES = LRLoginConf.c
 LanguageRegion_HEADER_FILES = LRController.h LRLocales.h LRLanguagePicker.h \
 	LRLoginConf.h
-LanguageRegion_RESOURCE_FILES = Resources/LanguageRegion.png
+LanguageRegion_RESOURCE_FILES = Resources/LanguageRegion.png Resources/LanguageRegion.help
 LanguageRegion_APPLICATION_ICON = LanguageRegion.png
 LanguageRegion_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 LanguageRegion_CFLAGS = -Wall -Wextra

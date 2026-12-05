@@ -22,7 +22,7 @@ Screenshot_OBJC_FILES = main.m SSController.m SSOverlay.m SSToolbar.m \
 Screenshot_C_FILES = SSWindowServer.c SSRecorder.c
 Screenshot_HEADER_FILES = SSController.h SSOverlay.h SSToolbar.h \
 	SSThumbnail.h SSWindowServer.h SSRecorder.h SSRequest.h
-Screenshot_RESOURCE_FILES = Resources/Screenshot.png
+Screenshot_RESOURCE_FILES = Resources/Screenshot.png Resources/Screenshot.help
 Screenshot_APPLICATION_ICON = Screenshot.png
 Screenshot_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Screenshot_CFLAGS = -Wall -Wextra -Wno-unused-parameter

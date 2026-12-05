@@ -15,7 +15,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 APP_NAME = Trackpad
 Trackpad_OBJC_FILES = main.m TPController.m TPSettings.m
 Trackpad_HEADER_FILES = TPController.h TPSettings.h
-Trackpad_RESOURCE_FILES = Resources/Trackpad.png
+Trackpad_RESOURCE_FILES = Resources/Trackpad.png Resources/Trackpad.help
 Trackpad_APPLICATION_ICON = Trackpad.png
 Trackpad_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 

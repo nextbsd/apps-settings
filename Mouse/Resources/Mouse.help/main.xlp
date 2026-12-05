@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mouse Help: the book Help shows for Mouse (Help → Mouse Help).
+     The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Mouse Help</title>
+</header>
+
+<chapter id="mouse" name="Setting up your mouse" keywords="pointer tracking speed acceleration left right handed primary button double-click">
+<p>Mouse sets how the pointer and the buttons of your mouse behave. The
+top of the window names the mice that are connected. A change takes
+effect as soon as you make it: for a slider, when you let it go.</p>
+
+<aside>
+  <related>
+    <ref id="scrolling">Scrolling</ref>
+    <ref id="defaults-revert">Defaults and Revert</ref>
+    <ref id="trouble">If something doesn't work</ref>
+  </related>
+</aside>
+
+<img src="mouse-window.png" width="560"/>
+
+<ul>
+  <li><b>Tracking speed</b> sets how fast the pointer moves.</li>
+  <li><b>Pointer acceleration</b> makes the pointer go further when you
+  move the mouse faster. Turn it off and the pointer goes the same
+  distance however fast you move.</li>
+  <li><b>Primary button</b>: choose <b>Right</b> if you use the mouse with
+  your left hand. This swaps the buttons of the trackpad too.</li>
+  <li><b>Double-click speed</b> sets how quickly two clicks must follow
+  each other to count as a double-click.</li>
+</ul>
+
+<p>Your settings are kept for you, and come back each time you log in.</p>
+</chapter>
+
+<chapter id="scrolling" name="Scrolling" keywords="scroll wheel natural direction speed trackpad">
+<p>With <b>Natural scrolling</b> on, the content moves the way you turn
+the wheel, as it follows your fingers on a trackpad. Off, it moves the
+other way.</p>
+
+<p><b>Scroll speed</b> sets how far each turn of the wheel scrolls.</p>
+
+<note>The mouse and the trackpad share the scroll direction and speed.
+Changing them here changes them in Trackpad too.</note>
+</chapter>
+
+<chapter id="defaults-revert" name="Defaults and Revert" keywords="reset undo restore default">
+<p>The two buttons at the bottom of the window undo your changes:</p>
+<ul>
+  <li><b>Defaults</b> puts every setting back to NextBSD's own.</li>
+  <li><b>Revert</b> puts them back to what they were when you opened
+  Mouse.</li>
+</ul>
+</chapter>
+
+<chapter id="trouble" name="If something doesn't work" keywords="problem no mouse found windowserver error">
+<ul>
+  <li><b>"No mouse found"</b>: only the window's top shows. Connect a
+  mouse, or pair one in Bluetooth, and its settings appear.</li>
+  <li><b>"WindowServer isn't running"</b>: Mouse connects by itself when
+  it starts.</li>
+  <li><b>"Only the user logged in at the display can change it"</b>: you
+  can change the mouse only from the account that is logged in at the
+  screen, not from another login.</li>
+  <li><b>Double-clicks don't follow the new speed everywhere.</b> The
+  double-click speed is saved for apps, but the window system doesn't use
+  it yet and still counts two clicks within half a second as a
+  double-click.</li>
+</ul>
+</chapter>
+</document>

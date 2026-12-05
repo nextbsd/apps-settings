@@ -29,7 +29,7 @@ Bluetooth_HEADER_FILES = BTController.h BTDevice.h BTPairingPanel.h BTClient.h
 # extras (NBDockExtra).
 Bluetooth_INCLUDE_DIRS = -I../Shared
 vpath NBDockExtra.m ../Shared
-Bluetooth_RESOURCE_FILES = Resources/Bluetooth.png
+Bluetooth_RESOURCE_FILES = Resources/Bluetooth.png Resources/Bluetooth.help
 Bluetooth_APPLICATION_ICON = Bluetooth.png
 Bluetooth_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 

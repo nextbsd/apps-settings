@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Energy Help: the book Help shows for Energy (Help → Energy Help).
+     The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Energy Help</title>
+</header>
+
+<chapter id="energy" name="Saving energy" keywords="sleep display battery power adapter lock">
+<p>Energy sets when the display turns off and when the computer goes to
+sleep. On a laptop it also shows the battery, and keeps separate settings
+for when it runs on the battery and on the power adapter.</p>
+
+<aside>
+  <related>
+    <ref id="sleep">Display and sleep timers</ref>
+    <ref id="battery">The battery</ref>
+    <ref id="trouble">If something doesn't work</ref>
+  </related>
+</aside>
+
+
+<p>These settings are for the whole computer, so they are locked. To
+change them, click the lock at the bottom left, then enter an
+administrator's name and password. If you are an administrator without a
+password, Energy only asks you to allow the change. Click the lock again
+when you're done.</p>
+</chapter>
+
+<chapter id="sleep" name="Display and sleep timers" keywords="timer turn off display sleep never wake network wake on lan">
+<p>A laptop has an <b>On Battery</b> group and an <b>On Power Adapter</b>
+group; a computer without a battery has one, <b>Sleep</b>. In each:</p>
+<ul>
+  <li><b>Turn the display off after</b>: how long the computer can sit
+  unused before the screen goes dark.</li>
+  <li><b>Put the computer to sleep after</b>: how long before the whole
+  computer sleeps.</li>
+  <li><b>Wake for network access</b>: lets the computer wake up when
+  another one reaches it over the network. It is shown only when the
+  computer can do this.</li>
+</ul>
+<p>Choose <b>Never</b> to turn a timer off. A change takes effect as
+soon as you make it.</p>
+
+<p><b>Defaults</b> puts the timers back to NextBSD's own, and shows the
+battery in the Dock again. <b>Revert</b> puts everything back to what it
+was when you opened Energy. Both need the lock open, and ask for it if
+it isn't.</p>
+</chapter>
+
+<chapter id="battery" name="The battery" keywords="battery charge charging condition capacity cycle count dock">
+<p>On a laptop, the <b>Battery</b> group shows:</p>
+<ul>
+  <li>how full the battery is, whether it's charging, and how long until
+  it's full or empty;</li>
+  <li>whether the computer is running on the battery or the power
+  adapter;</li>
+  <li>the battery's <b>Condition</b>: <b>Normal</b>, or <b>Service
+  recommended</b> when it holds much less than it did when new, with its
+  maximum capacity and cycle count when the battery reports them.</li>
+</ul>
+<p><b>Show battery in Dock</b> shows or hides the battery in the Dock.
+It needs no lock.</p>
+</chapter>
+
+<chapter id="trouble" name="If something doesn't work" keywords="problem locked can't sleep helper administrator">
+<ul>
+  <li><b>The menus are dimmed</b>: the lock is closed. Click it and enter
+  an administrator's name and password.</li>
+  <li><b>"That account isn't an administrator's"</b> or <b>"The name or
+  password wasn't right"</b>: ask an administrator of this computer to
+  unlock it.</li>
+  <li><b>"Only the user at the screen can unlock"</b>: change these
+  settings from the account logged in at the computer's screen, not from
+  another login.</li>
+  <li><b>"This computer can't sleep yet"</b>: NextBSD can't put this
+  computer to sleep, so the sleep timer and Wake for network access are
+  dimmed. The display timer still works.</li>
+  <li><b>"The settings helper isn't available"</b>: the part of NextBSD
+  that makes the changes isn't running, so nothing can be changed.
+  Restarting the computer usually starts it again.</li>
+</ul>
+</chapter>
+</document>

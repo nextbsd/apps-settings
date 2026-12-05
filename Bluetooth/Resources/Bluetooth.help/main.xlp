@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bluetooth Help: the book Help shows for Bluetooth (Help →
+     Bluetooth Help). The format is XLP; see nextbsd/apps-help's
+     README. -->
+<document>
+<header>
+  <title>Bluetooth Help</title>
+</header>
+
+<chapter id="bluetooth" name="Bluetooth on this computer" keywords="bluetooth on off discoverable name address dock">
+<p>Bluetooth connects wireless devices, such as headphones, keyboards and
+mice, to your computer. The window has three parts: <b>Bluetooth</b>
+itself, <b>My Devices</b> (the ones you have paired) and <b>Nearby
+Devices</b> (the ones in range).</p>
+
+<aside>
+  <related>
+    <ref id="pairing">Pairing a new device</ref>
+    <ref id="my-devices">Using your devices</ref>
+    <ref id="trouble">If something doesn't work</ref>
+  </related>
+</aside>
+
+
+<p>Click <b>Turn Bluetooth On</b> or <b>Turn Bluetooth Off</b>. With
+Bluetooth on, the top of the window shows the name other devices see
+this computer as. While the window is open, other devices can find the
+computer, so they can ask to pair with it.</p>
+
+<p><b>Show Bluetooth in Dock</b> shows or hides Bluetooth in the Dock.</p>
+
+<p>No password is needed: anyone using the computer can pair and connect
+devices.</p>
+</chapter>
+
+<chapter id="pairing" name="Pairing a new device" keywords="pair pairing new device search nearby code pin passkey">
+<p>A device must be paired once before it can be used.</p>
+<ol>
+  <li>Put the device in pairing mode. Its instructions say how; often
+  you hold down its power or Bluetooth button until a light
+  flashes.</li>
+  <li>Wait for it to appear under <b>Nearby Devices</b>. Bluetooth
+  searches when the window opens; click <b>Search Again</b> to look
+  again.</li>
+  <li>Choose the device and click <b>Pair</b>, or double-click it.</li>
+  <li>If Bluetooth asks, check that the code matches the one on the
+  device, type the code the device shows, or type the code Bluetooth
+  shows on the device. For a PIN, headsets often use 0000 or 1234.</li>
+</ol>
+<p>The device then moves to <b>My Devices</b>.</p>
+
+<p>When a device asks to pair with this computer by itself, Bluetooth
+asks you whether to allow it.</p>
+</chapter>
+
+<chapter id="my-devices" name="Using your devices" keywords="connect disconnect remove battery headset headphones microphone sound audio automatically">
+<p><b>My Devices</b> lists your paired devices, with their kind, battery
+level when they report it, and whether they are connected. Choose one
+to:</p>
+<ul>
+  <li><b>Connect</b> or <b>Disconnect</b> it. Double-clicking it does the
+  same.</li>
+  <li><b>Remove</b> it. You'll have to pair it again to use it.</li>
+  <li>Turn <b>Connect automatically</b> on or off.</li>
+</ul>
+
+<p>For headphones and headsets:</p>
+<ul>
+  <li><b>Play sound on this device</b> sends the computer's sound to
+  it.</li>
+  <li><b>Use it as</b>: <b>Stereo headphones</b> gives the best sound.
+  <b>Headset with microphone</b> also uses its microphone, for calls,
+  with lower sound quality. This can be chosen while a headset that has
+  a microphone is connected.</li>
+</ul>
+</chapter>
+
+<chapter id="trouble" name="If something doesn't work" keywords="problem no controller unavailable not found pairing failed">
+<ul>
+  <li><b>"Bluetooth: No Controller"</b>: this computer has no Bluetooth
+  hardware that NextBSD can use. A USB Bluetooth adapter may help.</li>
+  <li><b>"Bluetooth: Unavailable"</b>: the part of NextBSD that runs
+  Bluetooth isn't running. Bluetooth connects by itself when it
+  starts.</li>
+  <li><b>"Bluetooth: Not Working"</b>: the Bluetooth hardware failed to
+  start. Restarting the computer may help.</li>
+  <li><b>"No devices found"</b>: make sure the device is in pairing mode
+  and close by, then click <b>Search Again</b>.</li>
+  <li><b>"Couldn't pair"</b>: the device refused, or didn't answer in
+  time. Put it in pairing mode again and try once more.</li>
+  <li><b>A device won't connect</b>: check that it is on and nearby. If
+  it still won't, remove it and pair it again.</li>
+</ul>
+</chapter>
+</document>
