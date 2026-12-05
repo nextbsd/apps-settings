@@ -22,7 +22,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 APP_NAME = UsersLogin
 UsersLogin_OBJC_FILES = main.m ULController.m ULAccounts.m ULAccountPanel.m
 UsersLogin_HEADER_FILES = ULController.h ULAccounts.h ULAccountPanel.h
-UsersLogin_RESOURCE_FILES = Resources/UsersLogin.png
+UsersLogin_RESOURCE_FILES = Resources/UsersLogin.png Resources/UsersLogin.help
 UsersLogin_APPLICATION_ICON = UsersLogin.png
 UsersLogin_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 UsersLogin_SUBPROJECTS = ../Frameworks/NBSettings

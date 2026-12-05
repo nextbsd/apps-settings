@@ -17,7 +17,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 APP_NAME = Energy
 Energy_OBJC_FILES = main.m ENController.m
 Energy_HEADER_FILES = ENController.h ENPower.h
-Energy_RESOURCE_FILES = Resources/Energy.png
+Energy_RESOURCE_FILES = Resources/Energy.png Resources/Energy.help
 Energy_APPLICATION_ICON = Energy.png
 Energy_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Energy_SUBPROJECTS = ../Frameworks/NBSettings

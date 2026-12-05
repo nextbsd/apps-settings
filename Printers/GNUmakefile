@@ -22,7 +22,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 APP_NAME = Printers
 Printers_OBJC_FILES = main.m PRController.m PRAddPanel.m PRCups.m
 Printers_HEADER_FILES = PRController.h PRAddPanel.h PRCups.h
-Printers_RESOURCE_FILES = Resources/Printers.png
+Printers_RESOURCE_FILES = Resources/Printers.png Resources/Printers.help
 Printers_APPLICATION_ICON = Printers.png
 Printers_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Printers_SUBPROJECTS = ../Frameworks/NBSettings

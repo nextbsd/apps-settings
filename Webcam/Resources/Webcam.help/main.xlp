@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Webcam Help: the book Help shows for Webcam (Help → Webcam Help).
+     The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Webcam Help</title>
+</header>
+
+<chapter id="webcam" name="Taking photos and videos" keywords="camera photo video record shutter countdown">
+<p>Webcam shows what your camera sees, and takes photos and videos of it.
+The picture fills the window; below it are the camera's name, the shutter
+button, <b>Countdown</b>, and <b>Photo</b> or <b>Video</b>. Your recent
+photos and videos are along the bottom.</p>
+
+<aside>
+  <h2>From the keyboard</h2>
+  <table>
+    <tr><td><kbd>⌘T</kbd> or <kbd>Return</kbd></td><td>Take a photo, or start or stop recording</td></tr>
+    <tr><td><kbd>⌘O</kbd></td><td>Open the selected photo or video</td></tr>
+  </table>
+</aside>
+
+
+<ul>
+  <li>Choose <b>Photo</b>, then click the shutter button, or choose
+  <b>Capture › Take Photo</b>. The picture flashes as the photo is
+  taken.</li>
+  <li>Choose <b>Video</b>, then click the shutter button to start
+  recording. The time recorded so far shows on the picture. Click it again
+  to stop.</li>
+  <li>With <b>Countdown</b> on, Webcam counts down from 3 before it takes
+  the photo or starts recording. Click the shutter button during the
+  countdown to call it off.</li>
+</ul>
+<note>Videos have no sound yet.</note>
+
+<related>
+  <ref id="captures">Finding your photos and videos</ref>
+  <ref id="webcam-options">Choosing a camera and options</ref>
+</related>
+</chapter>
+
+<chapter id="captures" name="Finding your photos and videos" keywords="images videos folder open show in workspace png jpeg">
+<p>Photos go to the <b>Images</b> folder in your home folder, and videos to
+<b>Videos</b>. Each is named with the date and time it was taken, such as
+“Photo 2026-11-22 at 14.05.09.png”.</p>
+<ul>
+  <li>The strip along the bottom of the window shows your most recent
+  photos and videos. Double-click one to open it.</li>
+  <li>Select one and choose <b>Capture › Open</b>, or <b>Capture › Show in
+  Workspace</b> to see it in its folder. Click one with the right button
+  for the same two.</li>
+</ul>
+<related>
+  <ref id="webcam-options">Saving photos as PNG or JPEG</ref>
+</related>
+</chapter>
+
+<chapter id="webcam-options" name="Choosing a camera and options" keywords="camera choose mirror png jpeg format">
+<ul>
+  <li>With more than one camera connected, choose one from the menu at the
+  bottom left. A camera you plug in or out shows there at once.</li>
+  <li><b>Options › Mirror Image</b> shows the picture as in a mirror. Photos and
+  videos are saved as you see them.</li>
+  <li><b>Options › Save Photos as PNG</b> or <b>JPEG</b> chooses the kind of
+  file photos are saved as. PNG keeps every detail; JPEG makes smaller
+  files.</li>
+</ul>
+</chapter>
+
+<chapter id="webcam-problems" name="If something doesn't work" keywords="problem no camera test pattern camerad">
+<ul>
+  <li><b>Test Pattern</b> in the title: there is no camera to use, and
+  Webcam shows a test picture instead. The picture says why: no camera is
+  connected, or the camera service (camerad) isn't running.</li>
+  <li><b>Can't use</b> a camera: the message says why. Try plugging it in
+  again, or choose another camera.</li>
+  <li>The shutter button only beeps: the camera hasn't sent a picture yet.
+  Wait for the picture to appear.</li>
+  <li><b>Couldn't be saved</b> or <b>Recording couldn't start</b>: Webcam
+  couldn't write to your Images or Videos folder. The message says
+  why.</li>
+  <li><b>No app is set to open</b> a photo or video: choose an app for that
+  kind of file in Workspace.</li>
+</ul>
+</chapter>
+</document>

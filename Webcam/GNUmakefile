@@ -24,7 +24,7 @@ Webcam_C_FILES = WCCapture.c WCCaptureCamerad.c WCCaptureTestPattern.c \
 	WCImage.c WCRecorder.c
 Webcam_HEADER_FILES = WCController.h WCPreviewView.h WCShutterButton.h \
 	WCStripView.h WCCapture.h WCImage.h WCRecorder.h
-Webcam_RESOURCE_FILES = Resources/Webcam.png
+Webcam_RESOURCE_FILES = Resources/Webcam.png Resources/Webcam.help
 Webcam_APPLICATION_ICON = Webcam.png
 Webcam_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Webcam_CFLAGS = -Wall -Wextra -Wno-unused-parameter

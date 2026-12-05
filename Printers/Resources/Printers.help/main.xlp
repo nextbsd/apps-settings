@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Printers Help: the book Help shows for Printers (Help → Printers
+     Help). The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Printers Help</title>
+</header>
+
+<chapter id="printers" name="Printers settings" keywords="printer queue jobs documents waiting status">
+<p>Printers lists the printers set up on this computer, with a ✓ by the
+default one. Select one to see its status, where it is, what kind it is,
+its address, and the documents waiting to print, with their owner and
+status.</p>
+
+<img src="printers-window.png" width="640"/>
+
+<p>Printers follows the printing system as it goes: documents appear and
+leave the queue by themselves.</p>
+
+<related>
+  <ref id="adding">Adding and removing a printer</ref>
+  <ref id="printer-options">The default printer, paper size and two-sided</ref>
+</related>
+</chapter>
+
+<chapter id="adding" name="Adding and removing a printer" keywords="add remove printer airprint ipp everywhere driverless address lock">
+<p>Adding and removing a printer needs an administrator. Click the lock
+at the bottom left first, or Printers asks when you click + or −.</p>
+<ul>
+  <li>Click <b>+</b>. Printers looks for printers nearby and lists them.
+  Choose one, or type a printer's <b>Address</b>, such as printer.local,
+  192.168.1.20 or an ipp:// address. Change its <b>Name</b> if you like,
+  give a <b>Location</b> if you want one, and click <b>Add</b>.</li>
+  <li>To remove a printer, select it and click <b>−</b>. Documents waiting
+  for it are cancelled.</li>
+</ul>
+<p>The first printer you add becomes the default printer.</p>
+<note>Only driverless printers can be added for now: those that work with
+IPP Everywhere or AirPrint. Others need drivers that aren't installed yet.</note>
+<related>
+  <ref id="printers-problems">If something doesn't work</ref>
+</related>
+</chapter>
+
+<chapter id="printer-options" name="The default printer, paper size and two-sided" keywords="default printer paper size a4 letter two-sided duplex defaults revert">
+<p>These settings are yours alone. They need no password, and work at
+once.</p>
+<ul>
+  <li><b>Default printer</b>, under the list, is the printer apps choose
+  first when you print.</li>
+  <li><b>Paper size</b> and <b>Two-sided</b> set what the selected printer
+  uses unless you choose otherwise when you print. They list only what
+  that printer offers; when it offers just one, the menu is greyed
+  out.</li>
+</ul>
+<p><b>Defaults</b> puts every printer's paper size and two-sided back to
+the printer's own. <b>Revert</b> puts the default printer, paper sizes
+and two-sided back to how they were when you opened Printers. Neither
+adds or removes printers.</p>
+</chapter>
+
+<chapter id="printers-problems" name="If something doesn't work" keywords="problem cupsd couldn't be added printing support">
+<ul>
+  <li><b>The printing system (cupsd) isn't answering</b>: printing may not
+  be installed. It comes with the nextbsd-printing-support package.</li>
+  <li><b>No printers are set up</b>: click + to add one.</li>
+  <li><b>No driverless printers found nearby</b>: the printer may be off,
+  or on another network. Type its address instead.</li>
+  <li>A printer <b>couldn't be added</b>: check that it is on, and that it
+  is a driverless (IPP Everywhere or AirPrint) printer.</li>
+  <li>The default printer or a setting <b>couldn't be saved</b>: Printers
+  couldn't write your printing settings in your home folder.</li>
+</ul>
+<related>
+  <ref id="adding">Adding and removing a printer</ref>
+</related>
+</chapter>
+</document>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keyboard Help: the book Help shows for Keyboard (Help → Keyboard
+     Help). The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Keyboard Help</title>
+</header>
+
+<chapter id="input-sources" name="Keyboard layouts" keywords="input sources layout language add remove switch">
+<p>Keyboard sets which keyboard layouts you type with, how keys repeat,
+and what some keys do. Its window has three tabs: <b>Input Sources</b>,
+<b>Keyboard</b> and <b>Shortcuts</b>. Each change takes effect at once.</p>
+
+<aside>
+  <related>
+    <ref id="switching">Switching layouts</ref>
+    <ref id="keys">Key repeat and modifier keys</ref>
+    <ref id="trouble">If something doesn't work</ref>
+  </related>
+</aside>
+
+<img src="keyboard-window.png" width="600"/>
+
+<p>The <b>Input Sources</b> list shows your layouts, up to four. A check
+mark shows the one in use. The <b>Input Menu</b> column shows the short
+name the Dock uses for it.</p>
+<ul>
+  <li>To <b>add</b> a layout, click <b>+</b>. Choose a layout, and a
+  variant of it if you want one, then click <b>Add</b>. Type in the
+  search field to find a layout by name.</li>
+  <li>To <b>remove</b> one, select it and click <b>−</b>. One layout
+  always stays.</li>
+  <li>To <b>use</b> one, double-click it, or select it and click
+  <b>Switch To</b>.</li>
+  <li>To <b>change the order</b>, drag a layout up or down.</li>
+</ul>
+</chapter>
+
+<chapter id="switching" name="Switching layouts" keywords="switch shortcut control space caps lock input menu dock">
+<p><b>Switch layouts with</b> picks the keys that go to the next layout
+in the list: <b>Control+Space</b>, <b>Command+Space</b>,
+<b>Option+Shift</b> or <b>Caps Lock</b>, or <b>None</b>.</p>
+
+<p><b>Show Input menu in Dock</b> puts the Input menu in the Dock, where
+you can see and change the layout in use. It shows only when you have
+two layouts or more.</p>
+
+<tip>When Caps Lock switches layouts, it no longer locks capitals, and
+the Caps Lock setting on the Keyboard tab can't be changed.</tip>
+</chapter>
+
+<chapter id="keys" name="Key repeat and modifier keys" keywords="repeat rate delay caps lock control escape command option alt windows pc">
+<p>On the <b>Keyboard</b> tab:</p>
+<ul>
+  <li><b>Key repeat rate</b> sets how fast a key you hold down repeats.
+  At <b>Off</b>, keys don't repeat.</li>
+  <li><b>Delay until repeat</b> sets how long you hold a key before it
+  starts repeating.</li>
+  <li><b>Try it</b>: hold down a key in this field to feel the new
+  settings.</li>
+  <li><b>Caps Lock key</b> makes Caps Lock work as a <b>Control</b> or an
+  <b>Escape</b> key, or do nothing at all.</li>
+  <li><b>Swap Command and Option</b> is for PC keyboards: the Alt key
+  beside the space bar becomes Command, and the Windows key becomes
+  Option, as on a Mac keyboard.</li>
+</ul>
+
+<p>The <b>Shortcuts</b> tab lists the keys the whole system uses, such as
+<kbd>⌘Tab</kbd> to go to the next app and <kbd>⌘Q</kbd> to quit one. They
+can't be changed yet. While you use a layout that isn't Latin, Command
+shortcuts type as if the first Latin layout in your list were in use.</p>
+
+<p><b>Defaults</b> puts every setting back to NextBSD's own. <b>Revert</b>
+puts them back to what they were when you opened Keyboard.</p>
+</chapter>
+
+<chapter id="trouble" name="If something doesn't work" keywords="problem error windowserver keymap">
+<ul>
+  <li><b>"WindowServer isn't running"</b>: the controls are dimmed.
+  Keyboard connects by itself when WindowServer starts.</li>
+  <li><b>"Only the user logged in at the display can change the keyboard
+  settings"</b>: change them from the account that is logged in at the
+  screen, not from another login.</li>
+  <li><b>"WindowServer couldn't make a keymap of that layout"</b>: that
+  layout can't be used. Choose another one.</li>
+  <li><b>The + button is dimmed</b>: you already have four layouts.
+  Remove one first.</li>
+  <li><b>Show Input menu in Dock is dimmed</b>: the Dock has no Input
+  menu to show.</li>
+</ul>
+</chapter>
+</document>

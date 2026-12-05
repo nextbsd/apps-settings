@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screenshot Help: the book Help shows for Screenshot
+     (Help → Screenshot Help). The format is XLP; see nextbsd/apps-help's
+     README. -->
+<document>
+<header>
+  <title>Screenshot Help</title>
+</header>
+
+<chapter id="screenshot" name="Taking a screenshot" keywords="screenshot picture screen capture print screen keys selection window clipboard">
+<p>Screenshot takes pictures of the screen, of a window or of part of the
+screen, and records the screen as a movie. The keys work in every app.</p>
+
+<aside>
+  <h2>From the keyboard</h2>
+  <table>
+    <tr><td><kbd>⇧⌘3</kbd> or <kbd>Print Screen</kbd></td><td>The whole screen, at once</td></tr>
+    <tr><td><kbd>⇧⌘4</kbd></td><td>Drag to choose part of the screen</td></tr>
+    <tr><td><kbd>⇧⌘4</kbd> then <kbd>Space</kbd></td><td>Choose a window instead</td></tr>
+    <tr><td><kbd>⇧⌘5</kbd></td><td>The Screenshot toolbar</td></tr>
+    <tr><td><kbd>Control</kbd> with any of them</td><td>Copy the picture instead of saving it</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Cancel</td></tr>
+  </table>
+  <tip>Menu shortcuts use the Command key. On a PC keyboard that is the Start (Windows) key.</tip>
+</aside>
+
+<p><kbd>⇧⌘5</kbd>, or opening Screenshot, shows the Screenshot toolbar:</p>
+
+<img src="screenshot-window.png" width="503"/>
+
+<p>With <kbd>⇧⌘4</kbd>, the screen dims and you drag across the part you
+want. Press <kbd>Space</kbd> to pick a window instead, and click it.</p>
+
+<p>A picture is saved on the Desktop, as a PNG file named with the date and
+time, such as “Screenshot 2026-11-27 at 21.04.07.png”. A thumbnail of it
+slides into the bottom right corner of the screen for a few seconds:</p>
+<ul>
+  <li>Click it to open the picture.</li>
+  <li>Drag it into a document or a folder to put the picture there.</li>
+  <li>Or let it go: the picture is already saved.</li>
+</ul>
+
+<related>
+  <ref id="toolbar">The Screenshot toolbar</ref>
+  <ref id="recording">Recording the screen</ref>
+</related>
+</chapter>
+
+<chapter id="toolbar" name="The Screenshot toolbar" keywords="toolbar options timer save to desktop documents clipboard pointer thumbnail">
+<p>Press <kbd>⇧⌘5</kbd>, or open Screenshot, to show the toolbar over the
+dimmed screen.</p>
+
+<p>From the left: <b>×</b> closes it. Then choose what to take: the
+<b>screen</b>, a <b>window</b> or a <b>selection</b>, or <b>record</b> the
+screen or a selection. Click <b>Capture</b> (or <b>Record</b>), or press
+<kbd>Return</kbd>.</p>
+<p>A selection is a dashed rectangle with its size in the middle. Drag
+its handles to resize it, drag inside it to move it, or drag anywhere
+else to draw a new one.</p>
+
+<h2>Options</h2>
+<ul>
+  <li><b>Save to</b>: the Desktop, Documents, the Clipboard, or another
+  folder you choose.</li>
+  <li><b>Timer</b>: none, 5 or 10 seconds before the picture is taken.</li>
+  <li><b>Microphone</b>: the sound for recordings, or none.</li>
+  <li><b>Show the Pointer</b> in the picture, <b>Show the Thumbnail</b>
+  after it, and <b>Remember the Last Selection</b> for next time.</li>
+</ul>
+<p>Screenshot keeps your choices for next time.</p>
+<related>
+  <ref id="recording">Recording the screen</ref>
+</related>
+</chapter>
+
+<chapter id="recording" name="Recording the screen" keywords="record recording movie video microphone stop">
+<ul>
+  <li>Press <kbd>⇧⌘5</kbd>, choose to record the screen or a selection, and
+  click <b>Record</b>.</li>
+  <li>While it records, a red dot, the time and a stop button show in the
+  Dock (in the menu bar in the Mac style, on the taskbar in the Windows
+  style). Click stop to end it. <kbd>⇧⌘5</kbd> while recording also shows
+  <b>Stop</b>.</li>
+  <li>The recording is saved as a QuickTime movie, such as “Screen
+  Recording 2026-11-27 at 21.04.07.mov”, where pictures go, or on the
+  Desktop when pictures go to the clipboard. It opens when you stop.</li>
+  <li>To record sound too, choose a microphone in <b>Options</b>.</li>
+</ul>
+<related>
+  <ref id="toolbar">The Screenshot toolbar</ref>
+</related>
+</chapter>
+
+<chapter id="screenshot-problems" name="If something doesn't work" keywords="problem not allowed couldn't be saved recording">
+<ul>
+  <li><b>Screen recording isn't allowed for Screenshot</b>: permission to
+  capture the screen was refused. Installed in /System/Applications,
+  Screenshot doesn't need to ask.</li>
+  <li><b>The screenshot couldn't be saved</b>: the folder in <b>Save to</b>
+  can't be written to. Choose another one in Options.</li>
+  <li><b>The recording couldn't start</b> or <b>couldn't be saved</b>: the
+  message says why. The recorder's messages are in
+  Library/Logs/Screenshot.log in your home folder.</li>
+</ul>
+<related>
+  <ref id="toolbar">The Screenshot toolbar</ref>
+</related>
+</chapter>
+</document>

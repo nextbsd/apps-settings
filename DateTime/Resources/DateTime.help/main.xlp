@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Date & Time Help: the book Help shows for Date & Time (Help →
+     Date & Time Help). The format is XLP; see nextbsd/apps-help's
+     README. -->
+<document>
+<header>
+  <title>Date &amp; Time Help</title>
+</header>
+
+<chapter id="date-time" name="Setting the date and time" keywords="date time clock network time server ntp automatic lock">
+<p>Date &amp; Time sets the computer's clock and time zone, and how the
+clock in the Dock looks. Its window has three tabs: <b>Date &amp;
+Time</b>, <b>Time Zone</b> and <b>Clock</b>.</p>
+
+<aside>
+  <related>
+    <ref id="time-zone">Choosing your time zone</ref>
+    <ref id="dock-clock">The clock in the Dock</ref>
+    <ref id="trouble">If something doesn't work</ref>
+  </related>
+</aside>
+
+<img src="datetime-window.png" width="560"/>
+
+<p>The date, time and time zone are the whole computer's, so they are
+locked. To change them, click the lock at the bottom left, then enter an
+administrator's name and password. If you are an administrator without a
+password, Date &amp; Time only asks you to allow the change.</p>
+
+<p>With <b>Set date and time automatically</b> on, the computer keeps
+its clock right by asking a <b>time server</b> on the internet. Choose
+one of the servers in the list, or type the name of another and press
+<kbd>Return</kbd>. Choosing a server turns this on.</p>
+
+<p>To set the clock by hand, turn <b>Set date and time automatically</b>
+off. Type the <b>Date</b> as year-month-day (2026-11-18) or the
+<b>Time</b> as hours:minutes:seconds on a 24-hour clock (14:05:00), then
+press <kbd>Return</kbd>.</p>
+</chapter>
+
+<chapter id="time-zone" name="Choosing your time zone" keywords="time zone city country region utc offset search">
+<p>The <b>Time Zone</b> tab shows the time zone in use and how far it is
+from UTC. Below it is every time zone, with its country and region.</p>
+
+<p>To change it, open the lock, then click your time zone in the list.
+Type a city, country or region in the search field to find it quickly.
+The clock changes at once.</p>
+</chapter>
+
+<chapter id="dock-clock" name="The clock in the Dock" keywords="dock clock analog digital 24-hour seconds date">
+<p>The <b>Clock</b> tab sets how the Dock shows the time. These settings
+are your own and need no password. The Dock's clock changes at once.</p>
+<ul>
+  <li><b>Show date and time in Dock</b> shows or hides the clock.</li>
+  <li><b>Style</b>: <b>Digital</b> or <b>Analog</b>.</li>
+  <li><b>Use a 24-hour clock</b>, <b>Show the seconds</b> and <b>Show the
+  date</b> change what a digital clock shows.</li>
+</ul>
+
+<p><b>Defaults</b> puts the clock back to its own settings, shows it in
+the Dock and turns <b>Set date and time automatically</b> on. The time
+zone stays as it is. <b>Revert</b> puts everything back to what it was
+when you opened Date &amp; Time.</p>
+</chapter>
+
+<chapter id="trouble" name="If something doesn't work" keywords="problem locked time server wrong date helper administrator">
+<ul>
+  <li><b>The controls are dimmed</b>: the lock is closed. Click it and
+  enter an administrator's name and password.</li>
+  <li><b>You can't type a date or time</b>: <b>Set date and time
+  automatically</b> is on. Turn it off to set the clock by hand.</li>
+  <li><b>"… isn't a time server's name or address"</b>: check the name
+  you typed, or choose one from the list.</li>
+  <li><b>"Type the date as year-month-day"</b>: the date or time wasn't
+  written the way Date &amp; Time reads it. Use 2026-11-18 and
+  14:05:00.</li>
+  <li><b>"Only the user at the screen can unlock"</b>: change these
+  settings from the account logged in at the computer's screen.</li>
+  <li><b>"The Dock's clock isn't installed"</b>: your clock settings are
+  kept for when it is.</li>
+  <li><b>"The settings helper isn't available"</b>: the part of NextBSD
+  that makes the changes isn't running, so the date, time and time zone
+  can't be changed.</li>
+</ul>
+</chapter>
+</document>

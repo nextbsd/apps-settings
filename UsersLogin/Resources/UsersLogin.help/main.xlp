@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Users & Login Help: the book Help shows for Users & Login
+     (Help → Users & Login Help). The format is XLP; see
+     nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Users &amp; Login Help</title>
+</header>
+
+<chapter id="users-login" name="Users &amp; Login settings" keywords="accounts users lock administrator unlock">
+<p>Users &amp; Login lists the accounts on this computer and sets how the
+login window looks. It has two tabs, <b>Users</b> and <b>Login
+Options</b>.</p>
+
+<img src="users-login-window.png" width="560"/>
+
+<h2>The lock</h2>
+<p>Most changes need an administrator. Click the lock at the bottom left
+and give an administrator's name and password, or yours if you are one.
+An administrator whose account has no password just clicks
+<b>Allow</b>. Click the lock again when you're done.</p>
+<p>With the lock closed you can still look at everything, and change your
+own password.</p>
+
+<related>
+  <ref id="accounts">Adding and changing accounts</ref>
+  <ref id="login-options">Login options</ref>
+</related>
+</chapter>
+
+<chapter id="accounts" name="Adding and changing accounts" keywords="add user delete password administrator admin home">
+<p>The <b>Users</b> tab lists each account with its name, its short name
+and whether it is an <b>Administrator</b> or <b>Standard</b>. Yours is
+marked “(you)”. Select one to change it.</p>
+<ul>
+  <li><b>Add User…</b> asks for the person's full name, a short name, a
+  password (typed twice) and whether they are an administrator. The short
+  name uses the letters A to Z, digits, “.”, “_” and “-”, and starts with
+  a letter. Leave the password empty for an account without one. The new
+  account's home folder is in <b>/Local/Users</b>.</li>
+  <li><b>Delete…</b> asks whether to keep the account's home folder or
+  delete it too. Anything the account has running stops. You can't delete
+  your own account, or the only administrator.</li>
+  <li><b>Change Password…</b> sets a new password. Leave it empty for no
+  password. To change your own with the lock closed, you give your old
+  password first.</li>
+  <li><b>Allow this user to administer this computer</b> makes the account
+  an administrator, or takes that away.</li>
+</ul>
+<related>
+  <ref id="users-login">The lock</ref>
+</related>
+</chapter>
+
+<chapter id="login-options" name="Login options" keywords="automatic login autologin login window restart shut down">
+<p>The <b>Login Options</b> tab sets what you see when the computer
+starts.</p>
+<ul>
+  <li><b>Automatic login</b> logs an account in at startup, with no login
+  window, or is <b>Off</b>. Only an account without a password can log in
+  automatically, so the others are greyed out.</li>
+  <li><b>Display login window as</b>: a <b>List of users</b> to click on,
+  or empty <b>Name and password</b> fields.</li>
+  <li><b>Show the Restart and Shut Down buttons</b> on the login
+  window.</li>
+</ul>
+<p><b>Defaults</b> sets the login window back to name and password, with
+the Restart and Shut Down buttons. <b>Revert</b> puts the login options
+back to how they were when you opened Users &amp; Login. Neither changes
+the accounts.</p>
+<note>Login options take effect the next time the login window
+opens.</note>
+</chapter>
+
+<chapter id="users-problems" name="If something doesn't work" keywords="problem greyed out directory server administrator">
+<ul>
+  <li><b>Buttons are greyed out</b>: click the lock first. <b>Delete…</b>
+  stays greyed out for your own account.</li>
+  <li><b>Only the user at the screen can unlock</b>: you're using Users
+  &amp; Login from another session, such as a remote login. Use it at the
+  computer itself.</li>
+  <li><b>That's the only administrator</b>: make another account an
+  administrator before you delete this one or take its administrator
+  rights away.</li>
+  <li><b>That account is logged in at the computer's screen</b>: it can't
+  be deleted while it's in use.</li>
+  <li><b>The old password wasn't right</b>: try again, or ask an
+  administrator to unlock and set a new one.</li>
+  <li><b>This computer is joined to the directory server</b>: the accounts
+  are managed on that server, so you can't add, delete or change them
+  here.</li>
+  <li><b>The settings helper isn't available</b>: the part of NextBSD that
+  makes these changes isn't running, so nothing can be changed.</li>
+</ul>
+</chapter>
+</document>

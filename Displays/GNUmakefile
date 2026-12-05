@@ -20,7 +20,7 @@ Displays_OBJC_FILES = main.m DSController.m DSDisplayConnection.m \
 	DSDisplay.m DSArrangementView.m DSConfirmPanel.m DSFakeDisplays.m
 Displays_HEADER_FILES = DSController.h DSDisplayConnection.h DSDisplay.h \
 	DSArrangementView.h DSConfirmPanel.h DSFakeDisplays.h
-Displays_RESOURCE_FILES = Resources/Displays.png
+Displays_RESOURCE_FILES = Resources/Displays.png Resources/Displays.help
 Displays_APPLICATION_ICON = Displays.png
 Displays_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 

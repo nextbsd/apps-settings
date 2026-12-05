@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trackpad Help: the book Help shows for Trackpad (Help → Trackpad
+     Help). The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Trackpad Help</title>
+</header>
+
+<chapter id="trackpad" name="Trackpad settings" keywords="touchpad laptop defaults revert">
+<p>Trackpad sets how your laptop's trackpad clicks, drags and scrolls.
+The name of the trackpad is shown at the top of the window.</p>
+
+
+<p>A change works at once, as soon as you click a box or let go of a
+slider. There is nothing to save: Trackpad keeps your settings, and they
+come back each time you log in.</p>
+
+<ul>
+  <li><b>Defaults</b> puts every setting back to how NextBSD comes.</li>
+  <li><b>Revert</b> puts them back to how they were when you opened
+  Trackpad.</li>
+</ul>
+
+<related>
+  <ref id="pointing">Pointing and clicking</ref>
+  <ref id="scrolling">Scrolling and gestures</ref>
+</related>
+</chapter>
+
+<chapter id="pointing" name="Pointing and clicking" keywords="tap click drag secondary right click tracking speed three finger">
+<p>The settings under <b>Point &amp; Click</b>:</p>
+<ul>
+  <li><b>Tap to click</b>: tap with one finger to click, and with two to
+  secondary click (right-click), instead of pressing the trackpad down.</li>
+  <li><b>Tap and drag</b>, with tap to click on: tap, then keep the finger
+  down to drag.</li>
+  <li><b>Three-finger drag</b>: drag windows and select text with three
+  fingers, without clicking. The three-finger swipes then take four
+  fingers.</li>
+  <li><b>Secondary click</b>: click with two fingers, click in the
+  bottom-right corner, or off.</li>
+  <li><b>Tracking speed</b>: how far the pointer moves when you move your
+  finger, from Slow to Fast.</li>
+</ul>
+<related>
+  <ref id="scrolling">Scrolling and gestures</ref>
+</related>
+</chapter>
+
+<chapter id="scrolling" name="Scrolling and gestures" keywords="scroll natural momentum speed swipe gestures windows">
+<p>The settings under <b>Scroll &amp; Zoom</b>:</p>
+<ul>
+  <li><b>Natural scrolling</b>: the content follows your fingers. This is
+  also the mouse's scroll direction.</li>
+  <li><b>Momentum scrolling</b>: scrolling carries on for a moment after
+  your fingers lift.</li>
+  <li><b>Scroll speed</b>, from Slow to Fast. It is the mouse's scroll
+  speed too.</li>
+</ul>
+<note>Pinch to zoom and smart zoom aren't available yet.</note>
+
+<h2>Swipes</h2>
+<table>
+  <tr><td><b>All windows</b></td><td>Swipe up with three fingers</td></tr>
+  <tr><td><b>App windows</b></td><td>Swipe down with three fingers</td></tr>
+</table>
+<p>The swipes are always on. With three-finger drag on, they take four
+fingers instead. Swiping between workspaces isn't available yet.</p>
+<related>
+  <ref id="pointing">Pointing and clicking</ref>
+</related>
+</chapter>
+
+<chapter id="trackpad-problems" name="If something doesn't work" keywords="problem no trackpad found windowserver error">
+<ul>
+  <li><b>No trackpad found</b>: the computer has no trackpad, or it isn't
+  connected. Its settings appear as soon as one is.</li>
+  <li><b>WindowServer isn't running</b>: the screen's server isn't there.
+  Trackpad connects by itself when it starts.</li>
+  <li><b>This WindowServer can't change trackpad settings</b>: the
+  WindowServer running is older than Trackpad and doesn't take these
+  settings.</li>
+  <li><b>Only the user logged in at the display can change it</b>: the
+  trackpad settings belong to the person using the screen, so another
+  account can't change them.</li>
+</ul>
+<p>When a change is refused, Trackpad says why, and the window shows the
+settings as they really are.</p>
+</chapter>
+</document>

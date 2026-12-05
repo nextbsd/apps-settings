@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Network Help: the book Help shows for Network (Help → Network
+     Help). The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Network Help</title>
+</header>
+
+<chapter id="network" name="Network settings" keywords="ethernet wifi status computer name hostname local apply revert lock">
+<p>Network shows how this computer connects, and sets its addresses and
+its name. Each way of connecting, such as Ethernet or Wi-Fi, is a
+<b>service</b>, listed at the left with a light for its status. Click one
+to see it at the right.</p>
+
+<img src="network-window.png" width="720"/>
+
+<p><b>Status</b> says in a word and a sentence what the service is doing,
+such as <b>Connected</b> with its IP address, <b>Cable Unplugged</b> or
+<b>Not Connected</b>.</p>
+
+<h2>The computer's name</h2>
+<p><b>Computer Name</b> is the name other people see. <b>Local
+Hostname</b> is how computers on your local network reach this one, as
+<i>name</i>.local. It can have letters, digits and hyphens, but not at
+either end.</p>
+
+<h2>Apply and Revert</h2>
+<p>Changes to the addresses and names wait until you click <b>Apply</b>.
+Applying needs an administrator: click the lock at the bottom left, or
+Network asks when you apply. <b>Revert</b> forgets the changes you
+haven't applied. If you close the window with changes not applied,
+Network asks whether to apply them.</p>
+
+<related>
+  <ref id="wifi">Joining a Wi-Fi network</ref>
+  <ref id="tcpip">Addresses and DNS</ref>
+</related>
+</chapter>
+
+<chapter id="wifi" name="Joining a Wi-Fi network" keywords="wifi wireless join password wpa enterprise disconnect dock">
+<p>Select the Wi-Fi service. <b>Network Name</b> shows the network you're
+on, and below it the networks nearby, with their signal and a lock when
+they need a password. Choose one to join it; Network asks for the
+password when there is one. Joining Wi-Fi needs no administrator.</p>
+<ul>
+  <li><b>Join Other Network…</b> joins a network that isn't listed. Type
+  its name and choose its security: None, WPA/WPA2/WPA3 Personal, or
+  WPA/WPA2 Enterprise. A Personal network's password is 8 to 63
+  characters.</li>
+  <li>For an <b>Enterprise</b> network, as at work or a university,
+  choose the authentication your network uses (PEAP, TTLS, or TLS with a
+  certificate) and type your user name and password. Give the
+  <b>Server Name</b> or a <b>CA Certificate</b> so Network can check it is
+  talking to the real network.</li>
+  <li><b>Disconnect</b> leaves the network. Wi-Fi doesn't join it again by
+  itself until you choose it.</li>
+  <li><b>Show Wi-Fi status in Dock</b> puts the Wi-Fi status in the Dock.
+  Its menu has <b>Open Network Settings…</b> to come back here.</li>
+</ul>
+<caution>Choosing <b>Don't check the server</b> lets anyone who uses the
+network's name collect your password. Use it only if you must.</caution>
+<related>
+  <ref id="network-problems">If something doesn't work</ref>
+</related>
+</chapter>
+
+<chapter id="tcpip" name="Addresses and DNS" keywords="ip address dhcp manual ipv4 ipv6 router subnet dns search domains hardware mac address">
+<p>Most networks give the computer its address by themselves, and you
+needn't change anything. The <b>TCP/IP</b> tab is for when you must.</p>
+<ul>
+  <li><b>Configure IPv4</b>: <b>Using DHCP</b> (the network gives the
+  address), <b>Using DHCP with manual address</b>, or <b>Manually</b>, where
+  you type the IPv4 address, subnet mask and router.</li>
+  <li><b>Configure IPv6</b>: <b>Automatically</b>, <b>Manually</b> with an
+  address, prefix length and router, or <b>Link-local only</b>.</li>
+  <li><b>DNS Servers</b> and <b>Search Domains</b>: leave them empty to use
+  what DHCP gives. Separate several with commas or spaces, up to eight of
+  each. The line below shows what's in use now.</li>
+</ul>
+<p>Click <b>Apply</b> to use the new settings.</p>
+<p>The <b>Hardware</b> tab shows the service's interface, its type and its
+hardware (MAC) address, and for Wi-Fi the network, channel, signal and
+security.</p>
+<related>
+  <ref id="network">Apply and Revert</ref>
+</related>
+</chapter>
+
+<chapter id="network-problems" name="If something doesn't work" keywords="problem self-assigned no ip address cable unplugged wland">
+<ul>
+  <li><b>Cable Unplugged</b>: check the Ethernet cable at both ends.</li>
+  <li><b>Self-Assigned IP</b> or <b>No IP Address</b>: the computer is
+  connected but the network hasn't given it an address. Check the router,
+  or set the address by hand.</li>
+  <li><b>Not Configured</b>: the service has IPv4 and IPv6 both turned off.
+  Choose a setting in the TCP/IP tab and apply.</li>
+  <li><b>There are no network services</b>: no network interface has
+  appeared yet. Services are made when one does.</li>
+  <li><b>Couldn't join</b> a Wi-Fi network: the message says why. <b>Wi-Fi
+  isn't available: wland isn't running</b> means the system's Wi-Fi service
+  has stopped.</li>
+  <li>When a setting you typed isn't right, such as an address in the
+  wrong form, Network says which before it applies anything.</li>
+</ul>
+<related>
+  <ref id="wifi">Joining a Wi-Fi network</ref>
+  <ref id="tcpip">Addresses and DNS</ref>
+</related>
+</chapter>
+</document>

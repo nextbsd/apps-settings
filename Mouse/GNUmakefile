@@ -16,7 +16,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 APP_NAME = Mouse
 Mouse_OBJC_FILES = main.m MSController.m MSSettings.m
 Mouse_HEADER_FILES = MSController.h MSSettings.h
-Mouse_RESOURCE_FILES = Resources/Mouse.png
+Mouse_RESOURCE_FILES = Resources/Mouse.png Resources/Mouse.help
 Mouse_APPLICATION_ICON = Mouse.png
 Mouse_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 
