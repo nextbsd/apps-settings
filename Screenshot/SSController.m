@@ -763,7 +763,19 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
   [self addOption:@"Remember the Last Selection" to:menu
            action:@selector (toggleOption:) value:SSRememberKey
                on:SSBoolDefault (SSRememberKey, YES)];
+  /* The app's menu, and its Help menu, are under the overlay. */
+  [menu addItem:[NSMenuItem separatorItem]];
+  [self addOption:@"Screenshot Help" to:menu
+           action:@selector (showScreenshotHelp:) value:nil on:NO];
   [NSMenu popUpContextMenu:menu withEvent:event forView:toolbar];
+}
+
+/* Help opens under the overlay, so that closes first. */
+- (void)showScreenshotHelp:(id)sender
+{
+  [self closeUI];
+  [self noteBusy];
+  [NSApp showHelp:sender];
 }
 
 - (void)setSaveTo:(id)sender
