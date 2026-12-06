@@ -13,6 +13,8 @@ mice, to your computer. The window has three parts: <b>Bluetooth</b>
 itself, <b>My Devices</b> (the ones you have paired) and <b>Nearby
 Devices</b> (the ones in range).</p>
 
+<img src="bluetooth-window.png" width="600"/>
+
 <aside>
   <related>
     <ref id="pairing">Pairing a new device</ref>
