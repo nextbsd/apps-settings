@@ -11,6 +11,8 @@
 sleep. On a laptop it also shows the battery, and keeps separate settings
 for when it runs on the battery and on the power adapter.</p>
 
+<img src="energy-window.png" width="560"/>
+
 <aside>
   <related>
     <ref id="sleep">Display and sleep timers</ref>
