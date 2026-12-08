@@ -8,7 +8,7 @@
 
 <chapter id="network" name="Network settings" keywords="ethernet wifi status computer name hostname local apply revert lock">
 <p>Network shows how this computer connects, and sets its addresses and
-its name. Each way of connecting, such as Ethernet or Wi-Fi, is a
+its name. Each way of connecting, such as Ethernet or WLAN, is a
 <b>service</b>, listed at the left with a light for its status. Click one
 to see it at the right.</p>
 
@@ -32,16 +32,16 @@ haven't applied. If you close the window with changes not applied,
 Network asks whether to apply them.</p>
 
 <related>
-  <ref id="wifi">Joining a Wi-Fi network</ref>
+  <ref id="wifi">Joining a WLAN network</ref>
   <ref id="tcpip">Addresses and DNS</ref>
 </related>
 </chapter>
 
-<chapter id="wifi" name="Joining a Wi-Fi network" keywords="wifi wireless join password wpa enterprise disconnect dock">
-<p>Select the Wi-Fi service. <b>Network Name</b> shows the network you're
+<chapter id="wifi" name="Joining a WLAN network" keywords="wlan wifi wi-fi wireless join password wpa enterprise disconnect dock">
+<p>Select the WLAN service. <b>Network Name</b> shows the network you're
 on, and below it the networks nearby, with their signal and a lock when
 they need a password. Choose one to join it; Network asks for the
-password when there is one. Joining Wi-Fi needs no administrator.</p>
+password when there is one. Joining WLAN needs no administrator.</p>
 <ul>
   <li><b>Join Other Network…</b> joins a network that isn't listed. Type
   its name and choose its security: None, WPA/WPA2/WPA3 Personal, or
@@ -52,9 +52,9 @@ password when there is one. Joining Wi-Fi needs no administrator.</p>
   certificate) and type your user name and password. Give the
   <b>Server Name</b> or a <b>CA Certificate</b> so Network can check it is
   talking to the real network.</li>
-  <li><b>Disconnect</b> leaves the network. Wi-Fi doesn't join it again by
+  <li><b>Disconnect</b> leaves the network. WLAN doesn't join it again by
   itself until you choose it.</li>
-  <li><b>Show Wi-Fi status in Dock</b> puts the Wi-Fi status in the Dock.
+  <li><b>Show WLAN status in Dock</b> puts the WLAN status in the Dock.
   Its menu has <b>Open Network Settings…</b> to come back here.</li>
 </ul>
 <caution>Choosing <b>Don't check the server</b> lets anyone who uses the
@@ -79,7 +79,7 @@ needn't change anything. The <b>TCP/IP</b> tab is for when you must.</p>
 </ul>
 <p>Click <b>Apply</b> to use the new settings.</p>
 <p>The <b>Hardware</b> tab shows the service's interface, its type and its
-hardware (MAC) address, and for Wi-Fi the network, channel, signal and
+hardware (MAC) address, and for WLAN the network, channel, signal and
 security.</p>
 <related>
   <ref id="network">Apply and Revert</ref>
@@ -96,14 +96,14 @@ security.</p>
   Choose a setting in the TCP/IP tab and apply.</li>
   <li><b>There are no network services</b>: no network interface has
   appeared yet. Services are made when one does.</li>
-  <li><b>Couldn't join</b> a Wi-Fi network: the message says why. <b>Wi-Fi
-  isn't available: wland isn't running</b> means the system's Wi-Fi service
+  <li><b>Couldn't join</b> a WLAN network: the message says why. <b>WLAN
+  isn't available: wland isn't running</b> means the system's WLAN service
   has stopped.</li>
   <li>When a setting you typed isn't right, such as an address in the
   wrong form, Network says which before it applies anything.</li>
 </ul>
 <related>
-  <ref id="wifi">Joining a Wi-Fi network</ref>
+  <ref id="wifi">Joining a WLAN network</ref>
   <ref id="tcpip">Addresses and DNS</ref>
 </related>
 </chapter>

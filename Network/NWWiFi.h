@@ -8,7 +8,7 @@
  * passphrase or WPA Enterprise (802.1X). Any local user may join a
  * network, so nothing here needs the helper.
  *
- * The Dock's Wi-Fi extra drives wland through wlan(8); Network calls it
+ * The Dock's WLAN extra drives wland through wlan(8); Network calls it
  * directly, so a passphrase or an 802.1X password never appears in a
  * command line. What wland has joined comes from its AirPort entry in
  * the dynamic store (NWSystem), as the Dock reads it.

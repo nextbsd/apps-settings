@@ -17,7 +17,7 @@ settings, install beside the other apps in `/System/Applications`:
 | `Mouse/`    | Mouse.app      | Tracking speed, pointer acceleration, primary button, double-click speed, natural scrolling, scroll speed |
 | `UsersLogin/` | Users & Login.app | The local accounts (add, delete, passwords, administrators), automatic login, the login window's list or name and password fields, its Restart and Shut Down buttons |
 | `Printers/` | Printers.app   | The printers with their status and waiting jobs, adding nearby driverless printers or one by address, removing them, the default printer, paper size and two-sided printing |
-| `Network/`  | Network.app    | The network services and their status, IPv4, IPv6, DNS servers and search domains, the hardware address, Wi-Fi networks and joining them (WPA Personal and Enterprise), the computer's name, the Dock's Wi-Fi extra |
+| `Network/`  | Network.app    | The network services and their status, IPv4, IPv6, DNS servers and search domains, the hardware address, WLAN networks and joining them (WPA Personal and Enterprise), the computer's name, the Dock's WLAN extra |
 | `LanguageRegion/` | Language & Region.app | Preferred languages, the region and its formats (first day of the week, calendar, 24-hour time, measurement units, temperature) with a preview, the terminal's locale, the system's language |
 | `Webcam/`   | Webcam.app     | The camera's live view, photos with a countdown and flash, video recordings, recent captures, the camera to use |
 | `Screenshot/` | Screenshot.app | Not a setting: pictures and recordings of the screen, the Command+Shift+5 toolbar and what the screenshot keys ask for (nextbsd/nextbsd#715) |
@@ -153,15 +153,15 @@ publishes. As on macOS, changes wait for Apply, which sends each changed
 service to the helper's `CommitNetworkPreferences` (its IPv4, IPv6 and
 DNS settings, which the helper writes, commits and applies, so ipconfigd
 configures the service again) and the names to `SetComputerName` (right
-`org.nextbsd.settings.network`). Wi-Fi needs no privilege: Network scans
+`org.nextbsd.settings.network`). WLAN needs no privilege: Network scans
 and joins through wland's MIG interface (`org.nextbsd.wlan`), with the
 build making the client stubs from a copy of nextbsd-userland's
 `src/WLAN/wlan.defs` (in `Network/mig`), and reads the joined network
 from wland's `State:/Network/Interface/<if>/AirPort` entry, as the Dock's
-Wi-Fi extra does. Turning Wi-Fi on and off, and the known networks, wait
-for wland calls that don't exist yet. Its **Show Wi-Fi status in Dock**
-checkbox turns the Dock's Wi-Fi extra on and off, and the extra's "Open
-Network Settings…" opens it on the Wi-Fi service.
+WLAN extra does. Turning WLAN on and off, and the known networks, wait
+for wland calls that don't exist yet. Its **Show WLAN status in Dock**
+checkbox turns the Dock's WLAN extra on and off, and the extra's "Open
+Network Settings…" opens it on the WLAN service.
 
 Webcam shows the camera's live view, as macOS's Photo Booth: photos (with
 an optional countdown and flash) go to `~/Images` as PNG or JPEG, and video
@@ -194,7 +194,7 @@ details and the interface for other apps.
 
 ## Show X in Dock
 
-The Dock (nextbsd/apps-dock) owns its status extras: Wi-Fi, Bluetooth,
+The Dock (nextbsd/apps-dock) owns its status extras: WLAN, Bluetooth,
 battery, sound, input and the clock. A settings app's **Show X in Dock**
 checkbox doesn't keep a setting of its own. It asks the Dock, through
 `Shared/NBDockExtra` (built into each app that has such a checkbox):

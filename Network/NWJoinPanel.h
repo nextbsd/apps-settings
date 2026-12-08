@@ -2,7 +2,7 @@
  * Copyright (C) 2026 Joseph Maloney <pkgdemonteam@gmail.com>
  * SPDX-License-Identifier: BSD-2-Clause
  *
- * NWJoinPanel: "Join a Wi-Fi network", as macOS's Join Other Network
+ * NWJoinPanel: "Join a WLAN network", as macOS's Join Other Network
  * sheet: the network's name, its security (none, WPA/WPA2/WPA3
  * Personal, WPA Enterprise), and what that needs:
  *   - Personal: the passphrase;

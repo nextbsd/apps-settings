@@ -11,14 +11,14 @@
  *   - what each service has now, from SCDynamicStore: its addresses,
  *     router and DNS (State:/Network/Service/<id>/...), its link
  *     (State:/Network/Interface/<if>/Link), whether it's the primary
- *     service (State:/Network/Global/IPv4), and for Wi-Fi the network
+ *     service (State:/Network/Global/IPv4), and for WLAN the network
  *     wland has joined (State:/Network/Interface/<if>/AirPort);
  *   - the computer's names, as hostnamed publishes them (Setup:/System
  *     and Setup:/Network/HostNames).
  * Plain C, compiled without GNUstep's headers (see the GNUmakefile):
  * GNUstep has a CoreFoundation of its own.
  *
- * Nothing secret is read: the Wi-Fi passphrases wland keeps in the same
+ * Nothing secret is read: the WLAN passphrases wland keeps in the same
  * file (KnownNetworks) are never looked at.
  */
 
@@ -52,7 +52,7 @@ enum
 typedef struct
 {
   char serviceID[64];
-  char name[64];		/* UserDefinedName: "Wi-Fi", "Ethernet" */
+  char name[64];		/* UserDefinedName: "WLAN", "Ethernet" */
   char device[16];		/* the interface: "wlan0", "em0" */
   char hardwareAddress[24];	/* "04:cf:4b:0d:11:eb", or "" */
   int wifi;			/* an IEEE 802.11 interface */
@@ -82,7 +82,7 @@ typedef struct
   char searchDomainsNow[NWListSize];
   int dhcp;			/* State:...DHCP: it has a lease */
 
-  /* Wi-Fi: the network wland has joined. */
+  /* WLAN: the network wland has joined. */
   int airport;			/* wland publishes this interface */
   int authenticated;		/* keyed: the 4-way handshake is done */
   char ssid[33];

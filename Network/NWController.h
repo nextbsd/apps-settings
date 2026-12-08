@@ -10,29 +10,29 @@
  *     status light: green connected, yellow connected without an
  *     address (or joining), red not connected, grey inactive;
  *   - the chosen service at the right: its status in a sentence; for
- *     Wi-Fi the network it has joined, the networks around (choosing one
+ *     WLAN the network it has joined, the networks around (choosing one
  *     joins it, asking for its password), Join Other Network (WPA
- *     Personal or Enterprise), Disconnect, and "Show Wi-Fi status in
+ *     Personal or Enterprise), Disconnect, and "Show WLAN status in
  *     Dock"; then three tabs: TCP/IP (IPv4 by DHCP, DHCP with a manual
  *     address, manually or off; IPv6 automatically, manually, link-local
  *     only or off), DNS (servers and search domains), and Hardware (the
- *     interface, its address, and for Wi-Fi the access point);
+ *     interface, its address, and for WLAN the access point);
  *   - the lock, Revert and Apply.
  *
  * As on macOS, changes to services and names wait until Apply, which
  * sends each changed service to SettingsHelper's
  * CommitNetworkPreferences and the names to SetComputerName (right
  * org.nextbsd.settings.network) once the lock is open; Revert forgets
- * them. Joining a Wi-Fi network needs no right: it goes to wland at once
- * (NWWiFi). "Show Wi-Fi status in Dock" asks the Dock, as the other
+ * them. Joining a WLAN network needs no right: it goes to wland at once
+ * (NWWiFi). "Show WLAN status in Dock" asks the Dock, as the other
  * settings apps' "Show X in Dock" checkboxes do (NBDockExtra).
  *
  * Everything is read again every second (NWSystem: SCPreferences and
  * the dynamic store), so a change made with scutil, by DHCP or by
- * another copy of the app shows at once. Opened from the Dock's Wi-Fi
- * extra, as from anywhere, it starts on the Wi-Fi service.
+ * another copy of the app shows at once. Opened from the Dock's WLAN
+ * extra, as from anywhere, it starts on the WLAN service.
  *
- * Wi-Fi on and off, and the known networks, aren't here yet: wland has
+ * WLAN on and off, and the known networks, aren't here yet: wland has
  * no calls for them.
  */
 
@@ -90,7 +90,7 @@
   NSString *pendingLocalName;
   BOOL localEdited;		/* typed, not made from the name */
 
-  /* Wi-Fi. */
+  /* WLAN. */
   NSString *wifiInterface;	/* wland's, or nil */
   NSArray *networks;		/* the last scan's, NSDictionaries */
   BOOL scanning;

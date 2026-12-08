@@ -34,7 +34,7 @@
 /* The lock and its sentence, beside Revert and Apply. */
 #define NWLockWidth (NWWindowWidth - 2 * NWMargin - 2 * NWButtonWidth - 16)
 
-/* A scan older than this is done again while Wi-Fi is shown. */
+/* A scan older than this is done again while WLAN is shown. */
 #define NWRescanAge 30.0
 /* wland gives a sweep this long (wlan(8)'s limit). */
 #define NWScanTimeout 15.0
@@ -571,7 +571,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   [window setContentView:content];
 
   [self reload];
-  /* Start on Wi-Fi, as macOS's Wi-Fi menu opens the pane; else on the
+  /* Start on WLAN, as macOS's WLAN menu opens the pane; else on the
      service in use; else the first. */
   for (i = 0; i < [self serviceCount] && selectedID == nil; i++)
     if ([self serviceAt:i]->wifi)
@@ -788,7 +788,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   return view;
 }
 
-/* The chosen service: its status, Wi-Fi, and the tabs. */
+/* The chosen service: its status, WLAN, and the tabs. */
 - (NSView *)detailView
 {
   NWFlippedView *view = AUTORELEASE ([[NWFlippedView alloc]
@@ -815,7 +815,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   [view addSubview:statusNote];
   y += 38;
 
-  /* Wi-Fi: shown only for a Wi-Fi service. */
+  /* WLAN: shown only for a WLAN service. */
   wifiBox = AUTORELEASE ([[NWFlippedView alloc]
                            initWithFrame:NSMakeRect (0, y, width,
                                                      NWWiFiHeight)]);
@@ -839,7 +839,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                                               NWRowStep, 110,
                                                               NWButtonHeight)]);
   [disconnectButton setTitle:@"Disconnect"];
-  [disconnectButton setToolTip:@"Leave the network. Wi-Fi doesn't join it "
+  [disconnectButton setToolTip:@"Leave the network. WLAN doesn't join it "
                                @"again by itself until you choose it."];
   [disconnectButton setTarget:self];
   [disconnectButton setAction:@selector (disconnect:)];
@@ -849,13 +849,13 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                                               2 * NWRowStep + 4,
                                                               300, 22)]);
   [showInDockButton setButtonType:NSSwitchButton];
-  [showInDockButton setTitle:@"Show Wi-Fi status in Dock"];
+  [showInDockButton setTitle:@"Show WLAN status in Dock"];
   [showInDockButton setTarget:self];
   [showInDockButton setAction:@selector (toggleShowInDock:)];
   [wifiBox addSubview:showInDockButton];
   [view addSubview:wifiBox];
 
-  /* -updateService moves it up when there's no Wi-Fi. */
+  /* -updateService moves it up when there's no WLAN. */
   tabView = AUTORELEASE ([[NSTabView alloc]
                            initWithFrame:NSMakeRect (0, y + NWWiFiHeight,
                                                      width,
@@ -1163,7 +1163,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   [statusLabel setStringValue:word];
   [statusNote setStringValue:sentence];
 
-  /* Wi-Fi's controls, and the tabs beneath them. */
+  /* WLAN's controls, and the tabs beneath them. */
   [wifiBox setHidden:!s->wifi];
   frame = [tabView frame];
   frame.origin.y = NSMinY ([wifiBox frame]) + (s->wifi ? NWWiFiHeight : 0);
@@ -1311,7 +1311,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
 
   [text appendFormat:@"Interface: %@\n", s->device[0] != '\0'
                        ? NWString (s->device) : @"none"];
-  [text appendFormat:@"Type: %@\n", s->wifi ? @"Wi-Fi (IEEE 802.11)"
+  [text appendFormat:@"Type: %@\n", s->wifi ? @"WLAN (IEEE 802.11)"
                                             : @"Ethernet"];
   [text appendFormat:@"Hardware address: %@\n",
         s->hardwareAddress[0] != '\0' ? NWString (s->hardwareAddress)
@@ -1451,7 +1451,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   [self reload];
 }
 
-/* ---- Wi-Fi ---- */
+/* ---- WLAN ---- */
 
 - (void)scan
 {
@@ -1619,7 +1619,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                     ? NSOnState : NSOffState];
   [showInDockButton setEnabled:installed];
   [showInDockButton setToolTip:installed ? nil
-                    : @"The Dock's Wi-Fi extra isn't installed."];
+                    : @"The Dock's WLAN extra isn't installed."];
 }
 
 /* ---- Apply and Revert ---- */
