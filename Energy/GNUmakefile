@@ -39,6 +39,7 @@ ADDITIONAL_LDFLAGS += -L$(SYSTEM_LIBDIR) -Wl,-rpath,$(SYSTEM_LIBDIR)
 Energy_GUI_LIBS += -lIOKit -lCoreFoundation -lnotify -llaunch \
 	-lsystem_kernel -lsystem_dispatch -lsystem_blocks
 
+include ../Shared/Preferences.make
 include $(GNUSTEP_MAKEFILES)/application.make
 
 $(SYSTEM_DIR)/ENPower.o: ENPower.c ENPower.h

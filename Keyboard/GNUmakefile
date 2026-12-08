@@ -35,4 +35,5 @@ SYSTEM_LIBDIR = /usr/lib/system
 ADDITIONAL_LDFLAGS += -L$(SYSTEM_LIBDIR) -Wl,-rpath,$(SYSTEM_LIBDIR)
 Keyboard_GUI_LIBS += -lnotify
 
+include ../Shared/Preferences.make
 include $(GNUSTEP_MAKEFILES)/application.make

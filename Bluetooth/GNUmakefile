@@ -55,6 +55,7 @@ ADDITIONAL_LDFLAGS += -L$(SYSTEM_LIBDIR) -Wl,-rpath,$(SYSTEM_LIBDIR)
 Bluetooth_GUI_LIBS += -lnotify -lSystemConfiguration -lCoreFoundation \
 	-llaunch -lsystem_kernel -lsystem_dispatch -lsystem_blocks
 
+include ../Shared/Preferences.make
 include $(GNUSTEP_MAKEFILES)/application.make
 
 $(MIG_DIR)/bluetoothUser.c $(MIG_DIR)/bluetoothUser.h: mig/bluetooth.defs \

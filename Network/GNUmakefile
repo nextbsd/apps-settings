@@ -55,6 +55,7 @@ ADDITIONAL_LDFLAGS += -L$(SYSTEM_LIBDIR) -Wl,-rpath,$(SYSTEM_LIBDIR)
 Network_GUI_LIBS += -lSystemConfiguration -lCoreFoundation -llaunch \
 	-lsystem_kernel -lsystem_dispatch -lsystem_blocks
 
+include ../Shared/Preferences.make
 include $(GNUSTEP_MAKEFILES)/application.make
 
 $(MIG_DIR)/wlanUser.c $(MIG_DIR)/wlanUser.h: mig/wlan.defs \

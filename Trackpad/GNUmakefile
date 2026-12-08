@@ -23,4 +23,5 @@ Trackpad_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 ADDITIONAL_OBJCFLAGS += $(shell pkg-config --cflags WindowServerClient 2>/dev/null)
 Trackpad_GUI_LIBS += $(shell pkg-config --libs WindowServerClient 2>/dev/null || echo -lWindowServerClient)
 
+include ../Shared/Preferences.make
 include $(GNUSTEP_MAKEFILES)/application.make
