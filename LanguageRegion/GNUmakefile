@@ -38,6 +38,7 @@ SYSTEM_LIBDIR = /usr/lib/system
 ADDITIONAL_LDFLAGS += -L$(SYSTEM_LIBDIR) -Wl,-rpath,$(SYSTEM_LIBDIR)
 LanguageRegion_GUI_LIBS += -llaunch -lsystem_kernel -lutil
 
+include ../Shared/Preferences.make
 include $(GNUSTEP_MAKEFILES)/application.make
 
 # Installed under its real name, replacing an earlier install of either.

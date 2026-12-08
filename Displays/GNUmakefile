@@ -32,4 +32,5 @@ endif
 ADDITIONAL_OBJCFLAGS += $(shell pkg-config --cflags WindowServerClient 2>/dev/null)
 Displays_GUI_LIBS += $(shell pkg-config --libs WindowServerClient 2>/dev/null || echo -lWindowServerClient)
 
+include ../Shared/Preferences.make
 include $(GNUSTEP_MAKEFILES)/application.make

@@ -1,9 +1,10 @@
 # apps-settings
 
 NextBSD's settings apps. Each top-level directory is a separate GNUstep
-application. For now they install in `~/Applications` with the other desktop
-apps, through [nextbsd-gnustep-apps](https://github.com/pkgdemon/nextbsd-gnustep-apps);
-they move to `/System/Applications` once they have been tested on their own:
+application. The settings apps install in the `Preferences` folder of the
+Applications directory (`/System/Applications/Preferences` in a NextBSD
+image, `Shared/Preferences.make`); Webcam and Screenshot, which aren't
+settings, install beside the other apps in `/System/Applications`:
 
 | Directory  | App            | What it sets                                   |
 |------------|----------------|------------------------------------------------|

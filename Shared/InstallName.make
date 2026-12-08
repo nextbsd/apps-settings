@@ -12,9 +12,10 @@
 # GNUSTEP_APPS already starts with DESTDIR when one is given, so this
 # works for a staged install (gmake install DESTDIR=...) too. The link
 # gnustep-make puts in GNUSTEP_TOOLS for the app is pointed at the
-# renamed bundle.
+# renamed bundle. An app with its own install folder (Preferences.make)
+# is renamed there.
 
-INSTALLED_APPS = $(GNUSTEP_APPS)
+INSTALLED_APPS = $(if $($(APP_NAME)_INSTALL_DIR),$($(APP_NAME)_INSTALL_DIR),$(GNUSTEP_APPS))
 INSTALLED_TOOL_LINK = $(GNUSTEP_TOOLS)/$(GNUSTEP_TARGET_LDIR)/$(APP_NAME)
 
 after-install::

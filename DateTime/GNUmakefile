@@ -35,6 +35,7 @@ SYSTEM_LIBDIR = /usr/lib/system
 ADDITIONAL_LDFLAGS += -L$(SYSTEM_LIBDIR) -Wl,-rpath,$(SYSTEM_LIBDIR)
 DateTime_GUI_LIBS += -llaunch -lsystem_kernel
 
+include ../Shared/Preferences.make
 include $(GNUSTEP_MAKEFILES)/application.make
 
 # Installed under its real name, replacing an earlier install of either.
