@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # Network.app: the network services and their TCP/IP and DNS settings,
-# Wi-Fi, and the computer's name (nextbsd/nextbsd#638). It reads configd
+# WLAN, and the computer's name (nextbsd/nextbsd#638). It reads configd
 # (SCPreferences and SCDynamicStore) as the user, changes services and
 # names through SettingsHelper (nextbsd-userland src/SettingsHelper),
-# whose client is ../Frameworks/NBSettings, and joins Wi-Fi networks
+# whose client is ../Frameworks/NBSettings, and joins WLAN networks
 # through wland (org.nextbsd.wlan). Installed like the other desktop
 # apps, in the USER domain (~/Applications) for now.
 #
@@ -27,7 +27,7 @@ Network_RESOURCE_FILES = Resources/Network.png Resources/Network.help
 Network_APPLICATION_ICON = Network.png
 Network_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Network_SUBPROJECTS = ../Frameworks/NBSettings
-# Shared/: the "Show Wi-Fi status in Dock" checkbox's side of the Dock's
+# Shared/: the "Show WLAN status in Dock" checkbox's side of the Dock's
 # extras (NBDockExtra).
 Network_INCLUDE_DIRS = -I../Frameworks/NBSettings -I../Shared
 vpath NBDockExtra.m ../Shared

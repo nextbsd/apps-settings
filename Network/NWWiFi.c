@@ -285,15 +285,15 @@ NWWiFiMessage (int status)
     case wlan_status_success_e:
       return "Done.";
     case wlan_status_invalid_parameter_e:
-      return "Wi-Fi didn't accept the network's settings.";
+      return "WLAN didn't accept the network's settings.";
     case wlan_status_interface_does_not_exist_e:
-      return "The Wi-Fi interface has gone away.";
+      return "The WLAN interface has gone away.";
     case wlan_status_no_supplicant_e:
-      return "Wi-Fi isn't ready (wpa_supplicant isn't running).";
+      return "WLAN isn't ready (wpa_supplicant isn't running).";
     case wlan_status_not_associated_e:
-      return "Wi-Fi isn't connected to a network.";
+      return "WLAN isn't connected to a network.";
     case wlan_status_operation_not_supported_e:
-      return "Wi-Fi can't do that.";
+      return "WLAN can't do that.";
     case wlan_status_enterprise_required_e:
       return "This is a WPA Enterprise network: join it with a user "
              "name and password (Join Other Network).";
@@ -310,8 +310,8 @@ NWWiFiMessage (int status)
       return "The private key file can be read by other users. Make it "
              "readable only by you (chmod 600).";
     case NWWiFiUnavailable:
-      return "Wi-Fi isn't available: wland isn't running.";
+      return "WLAN isn't available: wland isn't running.";
     default:
-      return "Wi-Fi couldn't do that.";
+      return "WLAN couldn't do that.";
     }
 }

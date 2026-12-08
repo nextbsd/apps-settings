@@ -157,7 +157,7 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
                 styleMask:NSTitledWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [panel setTitle:@"Join a Wi-Fi Network"];
+  [panel setTitle:@"Join a WLAN Network"];
   [panel setLevel:NSModalPanelWindowLevel];
   [panel setReleasedWhenClosed:NO];
   [panel setHidesOnDeactivate:NO];
@@ -177,7 +177,7 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
                                  NWPanelMargin, NWPanelWidth - NWPanelMargin
                                  - NWIconSize - 16 - NWPanelMargin, 48),
                      fixedNetwork
-                       ? [NSString stringWithFormat:@"The Wi-Fi network "
+                       ? [NSString stringWithFormat:@"The WLAN network "
                                    @"\"%@\" needs a %@.", ssid,
                                    security == NWJoinEnterprise
                                      ? @"user name and password"
@@ -488,7 +488,7 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
                                       NSUTF8StringEncoding] > 32)
     problem = @"A network's name is at most 32 bytes long.";
   else if (security == NWJoinPersonal && (length < 8 || length > 64))
-    problem = @"A Wi-Fi password is 8 to 63 characters long (or 64 "
+    problem = @"A WLAN password is 8 to 63 characters long (or 64 "
               @"hexadecimal digits).";
   else if (security == NWJoinEnterprise
            && [[userField stringValue] length] == 0)

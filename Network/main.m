@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: BSD-2-Clause
  *
  * Network.app: the network services and their TCP/IP and DNS settings,
- * Wi-Fi, and the computer's name, as macOS's Network.
+ * WLAN, and the computer's name, as macOS's Network.
  */
 
 #import <AppKit/AppKit.h>
