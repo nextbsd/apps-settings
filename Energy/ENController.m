@@ -7,16 +7,28 @@
 #import "NBSettingsHelper.h"
 #import <GNUstepBase/GNUstep.h>
 
-/* Layout, in points, as Displays'. */
-#define ENMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define ENMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define ENTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define ENBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
 #define ENWindowWidth 560.0
-#define ENRowGap 10.0
+#define ENRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define ENGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define ENBoxInset 16.0		/* METRICS_SPACE_16: a box's edge and content */
 #define ENLabelWidth 230.0	/* "Put the computer to sleep after:" */
 #define ENPopupWidth 150.0
-#define ENButtonWidth 100.0
-#define ENButtonHeight 26.0
+#define ENPopupHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define ENSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define ENButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define ENButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define ENButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+/* The bottom row is the lock's 30 high; its buttons sit centred in it, so
+   they end METRICS_CONTENT_BOTTOM_MARGIN from the window's bottom. */
+#define ENRowHeight 30.0
+#define ENButtonInset ((ENRowHeight - ENButtonHeight) / 2)
 /* The lock and its sentence, beside Defaults and Revert. */
-#define ENLockWidth (ENWindowWidth - 2 * ENMargin - 2 * ENButtonWidth - 16)
+#define ENLockWidth (ENWindowWidth - 2 * ENMargin - 2 * ENButtonWidth \
+                     - 2 * ENButtonGap)
 
 /* The popups' tags: which power source. */
 #define ENSourceAC 0
@@ -67,7 +79,7 @@ ENLabel (NSRect frame, NSString *text, NSFont *font)
 static NSTextField *
 ENRowLabel (CGFloat y, NSString *text)
 {
-  NSTextField *label = ENLabel (NSMakeRect (0, y + 3, ENLabelWidth, 20), text,
+  NSTextField *label = ENLabel (NSMakeRect (0, y + 1, ENLabelWidth, 20), text,
                                 nil);
   [label setAlignment:NSRightTextAlignment];
   return label;
@@ -89,7 +101,7 @@ ENGroup (NSString *title, NSView *inner, CGFloat width)
   [box setTitle:title];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (ENBoxInset, ENBoxInset)];
   [box setContentView:inner];
   [box sizeToFit];
   return box;
@@ -103,7 +115,7 @@ ENGroupInnerWidth (void)
   [box setTitle:@"X"];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (ENBoxInset, ENBoxInset)];
   return ENWindowWidth - 2 * ENMargin
     - (400 - NSWidth ([[box contentView] frame]));
 }
@@ -199,7 +211,7 @@ ENDuration (int minutes)
 
   auth = RETAIN ([NBAuthorization authorizationWithRight:ENRight]);
   lockView = [[NBLockView alloc]
-                initWithFrame:NSMakeRect (0, 0, ENLockWidth, 30)
+                initWithFrame:NSMakeRect (0, 0, ENLockWidth, ENRowHeight)
                 authorization:auth
                        reason:ENReason];
   [lockView setDelegate:self];
@@ -349,23 +361,23 @@ ENDuration (int minutes)
                                  width)];
   bottom = [self bottomRow];
 
-  height = ENMargin;
+  height = ENTopMargin;
   for (i = 0; i < [sections count]; i++)
-    height += NSHeight ([[sections objectAtIndex:i] frame]) + ENRowGap;
-  height += 6 + NSHeight ([bottom frame]) + ENMargin;
+    height += NSHeight ([[sections objectAtIndex:i] frame]) + ENGroupGap;
+  height += NSHeight ([bottom frame]) + ENBottomMargin - ENButtonInset;
 
   content = AUTORELEASE ([[ENFlippedView alloc]
                            initWithFrame:NSMakeRect (0, 0, ENWindowWidth,
                                                      height)]);
-  y = ENMargin;
+  y = ENTopMargin;
   for (i = 0; i < [sections count]; i++)
     {
       NSView *section = [sections objectAtIndex:i];
       [section setFrameOrigin:NSMakePoint (ENMargin, y)];
       [content addSubview:section];
-      y += NSHeight ([section frame]) + ENRowGap;
+      y += NSHeight ([section frame]) + ENGroupGap;
     }
-  [bottom setFrameOrigin:NSMakePoint (ENMargin, y + 6)];
+  [bottom setFrameOrigin:NSMakePoint (ENMargin, y)];
   [content addSubview:bottom];
 
   /* Keep the window's top left where it is. */
@@ -386,7 +398,7 @@ ENDuration (int minutes)
                                        initWithFrame:NSMakeRect (0, 0, width, 10)]);
   NSMutableString *charge, *condition;
   NSImageView *icon;
-  CGFloat y = 0, textX = 48 + 12, textW = width - textX;
+  CGFloat y = 0, textX = 48 + ENRowGap, textW = width - textX;
   int health = 0;
 
   icon = AUTORELEASE ([[NSImageView alloc]
@@ -409,7 +421,7 @@ ENDuration (int minutes)
   else if (!battery.onAC && battery.minutesToEmpty > 0)
     [charge appendFormat:@", %@ left", ENDuration (battery.minutesToEmpty)];
   [view addSubview:ENLabel (NSMakeRect (textX, y, textW, 20), charge,
-                            [NSFont boldSystemFontOfSize:14])];
+                            [NSFont boldSystemFontOfSize:13])];
   [view addSubview:ENLabel (NSMakeRect (textX, y + 20, textW, 16),
                             battery.onAC ? @"Running on the power adapter."
                                          : @"Running on the battery.",
@@ -442,14 +454,14 @@ ENDuration (int minutes)
     {
       NSButton *dock = AUTORELEASE ([[NSButton alloc]
                                       initWithFrame:NSMakeRect (textX, y, 260,
-                                                                22)]);
+                                                                ENSwitchHeight)]);
       [dock setButtonType:NSSwitchButton];
       [dock setTitle:@"Show battery in Dock"];
       [dock setState:dockHidden ? NSOffState : NSOnState];
       [dock setTarget:self];
       [dock setAction:@selector (toggleDock:)];
       [view addSubview:dock];
-      y += 22;
+      y += ENSwitchHeight;
     }
 
   [view setFrameSize:NSMakeSize (width, y)];
@@ -460,7 +472,8 @@ ENDuration (int minutes)
                        action:(SEL)action
 {
   NSPopUpButton *popup = AUTORELEASE ([[NSPopUpButton alloc]
-      initWithFrame:NSMakeRect (ENLabelWidth + 8, y, ENPopupWidth, 24)
+      initWithFrame:NSMakeRect (ENLabelWidth + 8, y, ENPopupWidth,
+                                ENPopupHeight)
           pullsDown:NO]);
   NSMutableArray *choices = [NSMutableArray array];
   NSUInteger i;
@@ -502,7 +515,7 @@ ENDuration (int minutes)
   [view addSubview:ENRowLabel (y, @"Turn the display off after:")];
   [view addSubview:[self timerPopup:s->displaySleep y:y source:source
                              action:@selector (chooseDisplaySleep:)]];
-  y += 24 + ENRowGap;
+  y += ENPopupHeight + ENRowGap;
 
   [view addSubview:ENRowLabel (y, @"Put the computer to sleep after:")];
   popup = [self timerPopup:s->systemSleep y:y source:source
@@ -511,10 +524,10 @@ ENDuration (int minutes)
   if (!settings.sleepSupported)
     [popup setEnabled:NO];
   [view addSubview:popup];
-  y += 24;
+  y += ENPopupHeight;
   if (!settings.sleepSupported)
     {
-      [view addSubview:ENLabel (NSMakeRect (ENLabelWidth + 8, y + 2,
+      [view addSubview:ENLabel (NSMakeRect (ENLabelWidth + 8, y + 4,
                                             width - ENLabelWidth - 8, 16),
                                 @"This computer can't sleep yet.",
                                 ENSmallFont ())];
@@ -526,7 +539,8 @@ ENDuration (int minutes)
     {
       NSButton *wake = AUTORELEASE ([[NSButton alloc]
           initWithFrame:NSMakeRect (ENLabelWidth + 8, y,
-                                    width - ENLabelWidth - 8, 22)]);
+                                    width - ENLabelWidth - 8,
+                                    ENSwitchHeight)]);
       [wake setButtonType:NSSwitchButton];
       [wake setTitle:@"Wake for network access"];
       [wake setState:s->wakeOnLAN ? NSOnState : NSOffState];
@@ -535,7 +549,7 @@ ENDuration (int minutes)
       [wake setAction:@selector (toggleWake:)];
       [wake setEnabled:[lockView isUnlocked] && settings.sleepSupported];
       [view addSubview:wake];
-      y += 22 + ENRowGap;
+      y += ENSwitchHeight + ENRowGap;
     }
 
   [view setFrameSize:NSMakeSize (width, y - ENRowGap)];
@@ -548,7 +562,7 @@ ENDuration (int minutes)
   CGFloat width = ENWindowWidth - 2 * ENMargin;
   ENFlippedView *row = AUTORELEASE ([[ENFlippedView alloc]
                                       initWithFrame:NSMakeRect (0, 0, width,
-                                                                30)]);
+                                                                ENRowHeight)]);
   NSButton *defaults, *revert;
 
   [lockView removeFromSuperview];
@@ -556,7 +570,8 @@ ENDuration (int minutes)
   [row addSubview:lockView];
 
   revert = AUTORELEASE ([[NSButton alloc]
-                          initWithFrame:NSMakeRect (width - ENButtonWidth, 2,
+                          initWithFrame:NSMakeRect (width - ENButtonWidth,
+                                                    ENButtonInset,
                                                     ENButtonWidth,
                                                     ENButtonHeight)]);
   [revert setTitle:@"Revert"];
@@ -566,7 +581,9 @@ ENDuration (int minutes)
 
   defaults = AUTORELEASE ([[NSButton alloc]
                             initWithFrame:NSMakeRect (width - 2 * ENButtonWidth
-                                                      - 8, 2, ENButtonWidth,
+                                                      - ENButtonGap,
+                                                      ENButtonInset,
+                                                      ENButtonWidth,
                                                       ENButtonHeight)]);
   [defaults setTitle:@"Defaults"];
   [defaults setTarget:self];

@@ -13,13 +13,21 @@
 #include <string.h>
 #include <unistd.h>
 
-/* Layout, in points. */
-#define BTMargin 20.0
-#define BTWindowWidth 600.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define BTMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define BTTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define BTBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define BTWindowWidth 620.0
 #define BTIconSize 48.0
-#define BTButtonHeight 26.0
-#define BTButtonGap 8.0
-#define BTRowGap 10.0
+#define BTButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define BTButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define BTButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+#define BTPopupHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define BTSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define BTLabelGap 8.0		/* METRICS_SPACE_8: a control and its label */
+#define BTRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define BTGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define BTBoxInset 16.0		/* METRICS_SPACE_16: a box's edge and content */
 #define BTTableHeight 118.0
 #define BTLabelWidth 80.0
 
@@ -110,7 +118,7 @@ BTGroup (NSString *title, NSView *inner, CGFloat width)
   [box setTitle:title];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (BTBoxInset, BTBoxInset)];
   [box setContentView:inner];
   [box sizeToFit];
   return box;
@@ -125,7 +133,7 @@ BTGroupInnerWidth (void)
   [box setTitle:@"X"];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (BTBoxInset, BTBoxInset)];
   return BTWindowWidth - 2 * BTMargin
     - (400 - NSWidth ([[box contentView] frame]));
 }
@@ -474,10 +482,10 @@ BTCompareNearby (id a, id b, void *context)
                         BTGroup (@"Nearby Devices", [self nearbySection:inner],
                                  width),
                         nil];
-  height = BTMargin;
+  height = BTTopMargin;
   for (i = 0; i < [sections count]; i++)
-    height += NSHeight ([[sections objectAtIndex:i] frame]) + BTRowGap;
-  height += BTMargin - BTRowGap;
+    height += NSHeight ([[sections objectAtIndex:i] frame]) + BTGroupGap;
+  height += BTBottomMargin - BTGroupGap;
 
   window = [[NSWindow alloc]
       initWithContentRect:NSMakeRect (200, 200, BTWindowWidth, height)
@@ -492,13 +500,13 @@ BTCompareNearby (id a, id b, void *context)
   content = AUTORELEASE ([[BTFlippedView alloc]
                            initWithFrame:NSMakeRect (0, 0, BTWindowWidth,
                                                      height)]);
-  y = BTMargin;
+  y = BTTopMargin;
   for (i = 0; i < [sections count]; i++)
     {
       NSView *section = [sections objectAtIndex:i];
       [section setFrameOrigin:NSMakePoint (BTMargin, y)];
       [content addSubview:section];
-      y += NSHeight ([section frame]) + BTRowGap;
+      y += NSHeight ([section frame]) + BTGroupGap;
     }
   [window setContentView:content];
 }
@@ -509,8 +517,8 @@ BTCompareNearby (id a, id b, void *context)
                                        initWithFrame:NSMakeRect (0, 0, width,
                                                                  BTIconSize)]);
   NSImageView *icon;
-  CGFloat buttonW = 170, textX = BTIconSize + 12;
-  CGFloat textW = width - textX - buttonW - 12;
+  CGFloat buttonW = 170, textX = BTIconSize + BTRowGap;
+  CGFloat textW = width - textX - buttonW - BTButtonGap;
 
   icon = AUTORELEASE ([[NSImageView alloc]
                         initWithFrame:NSMakeRect (0, 0, BTIconSize, BTIconSize)]);
@@ -520,25 +528,29 @@ BTCompareNearby (id a, id b, void *context)
   [view addSubview:icon];
 
   powerTitle = BTLabel (NSMakeRect (textX, 0, textW, 20), @"Bluetooth",
-                        [NSFont boldSystemFontOfSize:14]);
+                        [NSFont boldSystemFontOfSize:13]);
   [view addSubview:powerTitle];
   powerDetail = BTLabel (NSMakeRect (textX, 20, textW, 30), @"",
                          BTSmallFont ());
   [[powerDetail cell] setWraps:YES];
   [view addSubview:powerDetail];
 
-  powerButton = BTButton (NSMakeRect (width - buttonW, 10, buttonW,
+  powerButton = BTButton (NSMakeRect (width - buttonW,
+                                      (BTIconSize - BTButtonHeight) / 2,
+                                      buttonW,
                                       BTButtonHeight),
                           @"Turn Bluetooth Off", self,
                           @selector (togglePower:));
   [view addSubview:powerButton];
 
   /* As macOS's "Show Bluetooth in menu bar". */
-  dockSwitch = BTSwitch (NSMakeRect (textX, BTIconSize + 6, textW, 22),
+  dockSwitch = BTSwitch (NSMakeRect (textX, BTIconSize + BTLabelGap, textW,
+                                     BTSwitchHeight),
                          @"Show Bluetooth in Dock", self,
                          @selector (toggleDockExtra:));
   [view addSubview:dockSwitch];
-  [view setFrameSize:NSMakeSize (width, BTIconSize + 6 + 22)];
+  [view setFrameSize:NSMakeSize (width, BTIconSize + BTLabelGap
+                                + BTSwitchHeight)];
   [self dockExtraChanged:dockExtra];
   return view;
 }
@@ -570,36 +582,40 @@ BTCompareNearby (id a, id b, void *context)
   y += 16 + BTRowGap;
 
   /* Connect, Disconnect, Remove; Connect automatically on their right. */
-  connectButton = BTButton (NSMakeRect (0, y, 100, BTButtonHeight),
+  connectButton = BTButton (NSMakeRect (0, y, BTButtonWidth, BTButtonHeight),
                             @"Connect", self, @selector (connectDevice:));
   [view addSubview:connectButton];
-  x = 100 + BTButtonGap;
-  disconnectButton = BTButton (NSMakeRect (x, y, 100, BTButtonHeight),
+  x = BTButtonWidth + BTButtonGap;
+  disconnectButton = BTButton (NSMakeRect (x, y, BTButtonWidth,
+                                           BTButtonHeight),
                                @"Disconnect", self,
                                @selector (disconnectDevice:));
   [view addSubview:disconnectButton];
-  x += 100 + BTButtonGap;
-  removeButton = BTButton (NSMakeRect (x, y, 100, BTButtonHeight),
+  x += BTButtonWidth + BTButtonGap;
+  removeButton = BTButton (NSMakeRect (x, y, BTButtonWidth, BTButtonHeight),
                            @"Remove...", self, @selector (removeDevice:));
   [view addSubview:removeButton];
-  autoconnectSwitch = BTSwitch (NSMakeRect (width - 190, y + 2, 190, 22),
+  autoconnectSwitch = BTSwitch (NSMakeRect (width - 190, y + 1, 190,
+                                              BTSwitchHeight),
                                 @"Connect automatically", self,
                                 @selector (toggleAutoconnect:));
   [view addSubview:autoconnectSwitch];
   y += BTButtonHeight + BTRowGap;
 
   /* A headset's audio. */
-  audioSwitch = BTSwitch (NSMakeRect (0, y + 1, 210, 22),
+  audioSwitch = BTSwitch (NSMakeRect (0, y + 2, 210, BTSwitchHeight),
                           @"Play sound on this device", self,
                           @selector (toggleAudio:));
   [view addSubview:audioSwitch];
-  routeLabel = BTLabel (NSMakeRect (width - 220 - BTLabelWidth - 8, y + 3,
+  routeLabel = BTLabel (NSMakeRect (width - 220 - BTLabelWidth - BTLabelGap,
+                                    y + 1,
                                     BTLabelWidth, 20),
                         @"Use it as:", nil);
   [routeLabel setAlignment:NSRightTextAlignment];
   [view addSubview:routeLabel];
   routePopup = AUTORELEASE ([[NSPopUpButton alloc]
-                              initWithFrame:NSMakeRect (width - 220, y, 220, 24)
+                              initWithFrame:NSMakeRect (width - 220, y, 220,
+                                                        BTPopupHeight)
                                   pullsDown:NO]);
   [routePopup addItemWithTitle:@"Stereo headphones"];
   [[routePopup lastItem] setTag:BTRouteItemStereo];
@@ -608,7 +624,7 @@ BTCompareNearby (id a, id b, void *context)
   [routePopup setTarget:self];
   [routePopup setAction:@selector (chooseRoute:)];
   [view addSubview:routePopup];
-  y += 24;
+  y += BTPopupHeight;
 
   [view setFrameSize:NSMakeSize (width, y)];
   return view;
@@ -634,18 +650,21 @@ BTCompareNearby (id a, id b, void *context)
   y += BTTableHeight + BTRowGap;
 
   searchSpinner = AUTORELEASE ([[NSProgressIndicator alloc]
-                                 initWithFrame:NSMakeRect (0, y + 5, 16, 16)]);
+                                 initWithFrame:NSMakeRect (0, y + 2, 16, 16)]);
   [searchSpinner setStyle:NSProgressIndicatorSpinningStyle];
   [searchSpinner setIndeterminate:YES];
   [searchSpinner setDisplayedWhenStopped:NO];
   [view addSubview:searchSpinner];
-  searchStatus = BTLabel (NSMakeRect (24, y + 4, width - 24 - 2 * 110 - 16, 20),
+  searchStatus = BTLabel (NSMakeRect (24, y + 2, width - 24 - BTButtonWidth
+                                      - 120 - 2 * BTButtonGap, 16),
                           @"", BTSmallFont ());
   [view addSubview:searchStatus];
-  pairButton = BTButton (NSMakeRect (width - 100, y, 100, BTButtonHeight),
+  pairButton = BTButton (NSMakeRect (width - BTButtonWidth, y, BTButtonWidth,
+                                     BTButtonHeight),
                          @"Pair...", self, @selector (pairDevice:));
   [view addSubview:pairButton];
-  searchButton = BTButton (NSMakeRect (width - 100 - BTButtonGap - 120, y, 120,
+  searchButton = BTButton (NSMakeRect (width - BTButtonWidth - BTButtonGap
+                                       - 120, y, 120,
                                        BTButtonHeight),
                            @"Search Again", self, @selector (search:));
   [view addSubview:searchButton];

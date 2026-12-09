@@ -32,6 +32,10 @@ static NSString *const WLWlan = @"/usr/sbin/wlan";
 #define WLMargin 24.0
 #define WLPageWidth (WLWidth - WLRail - 1)
 #define WLButtonsTop (WLHeight - 20 - 20)
+#define WLGap 12.0		/* METRICS_SPACE_12: side by side */
+#define WLRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define WLSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define WLSmallSize 11.0	/* small print */
 
 /* ---- small helpers ---- */
 
@@ -420,7 +424,7 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
   [box setBorderType:NSLineBorder];
   [box setContentViewMargins:NSMakeSize (8, 6)];
   [[box contentView] addSubview:WLLabel (NSMakeRect (0, 0, WLPageWidth - 2 * WLMargin - 20, h - 14),
-                                         text, 12, NO, YES)];
+                                         text, WLSmallSize, NO, YES)];
   [page addSubview:box];
 }
 
@@ -518,7 +522,7 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
       @"Dock at the right, menus that float, miniaturize and close.",
       @"Dock at the bottom, one menu bar at the top, close at the left.",
       @"A taskbar with a Start menu, menus in each window, close at the right.", nil];
-  CGFloat w = floor ((WLPageWidth - 2 * WLMargin - 20) / 3);
+  CGFloat w = floor ((WLPageWidth - 2 * WLMargin - 2 * WLGap) / 3);
   NSUInteger i;
   NSButton *box;
 
@@ -528,7 +532,7 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
   for (i = 0; i < 3; i++)
     {
       WLStyleCard *card = AUTORELEASE ([[WLStyleCard alloc]
-          initWithFrame:NSMakeRect (WLMargin + i * (w + 10), 80, w, 178)
+          initWithFrame:NSMakeRect (WLMargin + i * (w + WLGap), 80, w, 178)
                  preset:i title:[names objectAtIndex:i] detail:[details objectAtIndex:i]]);
       [card setTarget:self];
       [card setAction:@selector (chooseStyle:)];
@@ -549,7 +553,8 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
       [page addSubview:look];
     }
   [page addSubview:WLLabel (NSMakeRect (WLMargin, 309, 84, 18), @"Keyboard:", 13, NO, YES)];
-  box = AUTORELEASE ([[NSButton alloc] initWithFrame:NSMakeRect (WLMargin + 92, 306, 320, 22)]);
+  box = AUTORELEASE ([[NSButton alloc] initWithFrame:NSMakeRect (WLMargin + 92, 308, 320,
+                                                                WLSwitchHeight)]);
   [box setButtonType:NSSwitchButton];
   [box setTitle:@"Make a PC keyboard act like a Mac keyboard"];
   [box setState:macKeys ? NSOnState : NSOffState];
@@ -584,9 +589,11 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
                                  initWithFrame:NSMakeRect (WLMargin + 92, 80, 220, 22) pullsDown:NO]);
   [languagePopUp addItemsWithTitles:langs];
   [page addSubview:languagePopUp];
-  [page addSubview:WLLabel (NSMakeRect (WLMargin, 117, 84, 18), @"Keyboard:", 13, NO, YES)];
+  [page addSubview:WLLabel (NSMakeRect (WLMargin, 80 + 22 + WLRowGap + 3, 84, 18),
+                            @"Keyboard:", 13, NO, YES)];
   layoutPopUp = AUTORELEASE ([[NSPopUpButton alloc]
-                               initWithFrame:NSMakeRect (WLMargin + 92, 114, 220, 22) pullsDown:NO]);
+                               initWithFrame:NSMakeRect (WLMargin + 92, 80 + 22 + WLRowGap,
+                                                         220, 22) pullsDown:NO]);
   [layoutPopUp addItemsWithTitles:layouts];
   for (i = 0; i < [codes count]; i++)
     {
@@ -710,7 +717,8 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
                                        [NSNumber numberWithFloat:60], nil]];
   zoneChosen = WLLabel (NSMakeRect (WLMargin, 312, w, 18),
                         zoneName ? [NSString stringWithFormat:@"Chosen: %@", zoneName]
-                                 : @"Not set. Pick a city, or search for one.", 12, NO, YES);
+                                 : @"Not set. Pick a city, or search for one.",
+                        WLSmallSize, NO, YES);
   [page addSubview:zoneChosen];
   [self filterZones:nil];
   [window makeFirstResponder:zoneSearch];
@@ -822,7 +830,7 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
                               initWithFrame:NSMakeRect (WLMargin + 92, 230, w - 92, 22)]);
   [passphrase setEnabled:NO];
   [page addSubview:passphrase];
-  netStatus = WLLabel (NSMakeRect (WLMargin, 262, w, 34), @"", 12, NO, YES);
+  netStatus = WLLabel (NSMakeRect (WLMargin, 262, w, 34), @"", WLSmallSize, NO, YES);
   [page addSubview:netStatus];
   [self scanNetworks];
 }
@@ -864,7 +872,7 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
   [iv setImageScaling:NSImageScaleProportionallyUpOrDown];
   [page addSubview:iv];
   [page addSubview:WLLabel (NSMakeRect (WLMargin + 44, y, 320, 18), title, 13, YES, NO)];
-  [page addSubview:WLLabel (NSMakeRect (WLMargin + 44, y + 17, 360, 18), text, 12, NO, YES)];
+  [page addSubview:WLLabel (NSMakeRect (WLMargin + 44, y + 17, 360, 18), text, WLSmallSize, NO, YES)];
 }
 
 - (void)buildFind

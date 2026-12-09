@@ -16,23 +16,36 @@
 #include "NWSystem.h"
 #include "NWWiFi.h"
 
-/* Layout, in points. */
-#define NWMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define NWMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define NWTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define NWBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
 #define NWWindowWidth 720.0
-#define NWNamesHeight 96.0
+#define NWNamesHeight 100.0
 #define NWListWidth 180.0
-#define NWBodyHeight 470.0
-#define NWDetailX (NWMargin + NWListWidth + 12)
+#define NWBodyHeight 496.0
+#define NWSideGap 12.0		/* METRICS_SPACE_12: side by side */
+#define NWDetailX (NWMargin + NWListWidth + NWSideGap)
 #define NWDetailWidth (NWWindowWidth - NWDetailX - NWMargin)
 #define NWLabelWidth 130.0
-#define NWFieldX (NWLabelWidth + 8)
-#define NWRowStep 30.0
-#define NWRowGap 10.0
-#define NWButtonWidth 100.0
-#define NWButtonHeight 26.0
-#define NWWiFiHeight 100.0
+#define NWFieldX (NWLabelWidth + 8)	/* METRICS_SPACE_8: label and control */
+#define NWFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define NWSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define NWRowGap 12.0		/* METRICS_BUTTON_VERT_INTERSPACE: form rows */
+#define NWGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define NWRowStep (NWFieldHeight + NWRowGap)
+#define NWButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define NWButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define NWButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+/* WLAN's popup, its buttons and the Dock switch, and the gap below. */
+#define NWWiFiHeight (2 * NWRowStep + NWSwitchHeight + NWGroupGap)
+/* The bottom row is the lock's 30 high; its buttons sit centred in it, so
+   they end METRICS_CONTENT_BOTTOM_MARGIN from the window's bottom. */
+#define NWBottomRowHeight 30.0
+#define NWButtonInset ((NWBottomRowHeight - NWButtonHeight) / 2)
 /* The lock and its sentence, beside Revert and Apply. */
-#define NWLockWidth (NWWindowWidth - 2 * NWMargin - 2 * NWButtonWidth - 16)
+#define NWLockWidth (NWWindowWidth - 2 * NWMargin - 2 * NWButtonWidth \
+                     - 2 * NWButtonGap)
 
 /* A scan older than this is done again while WLAN is shown. */
 #define NWRescanAge 30.0
@@ -74,7 +87,7 @@ NWLabel (NSRect frame, NSString *text, NSFont *font)
 static NSTextField *
 NWRowLabel (CGFloat y, NSString *text)
 {
-  NSTextField *label = NWLabel (NSMakeRect (0, y + 3, NWLabelWidth, 20), text,
+  NSTextField *label = NWLabel (NSMakeRect (0, y + 1, NWLabelWidth, 20), text,
                                 nil);
   [label setAlignment:NSRightTextAlignment];
   return label;
@@ -485,7 +498,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   NSTableColumn *column;
   NSBox *line;
   NSView *view;
-  CGFloat height, bodyY = NWMargin + NWNamesHeight + NWRowGap;
+  CGFloat height, bodyY = NWTopMargin + NWNamesHeight + NWGroupGap;
   char names[4][16];
   int i;
 
@@ -495,7 +508,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
 
   auth = RETAIN ([NBAuthorization authorizationWithRight:NWRight]);
   lockView = [[NBLockView alloc]
-                initWithFrame:NSMakeRect (0, 0, NWLockWidth, 30)
+                initWithFrame:NSMakeRect (0, 0, NWLockWidth, NWBottomRowHeight)
                 authorization:auth
                        reason:NWReason];
   [lockView setDelegate:self];
@@ -508,7 +521,8 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                            bundleName:@"WiFi"];
   [dockExtra setTarget:self action:@selector (dockExtraChanged:)];
 
-  height = bodyY + NWBodyHeight + NWRowGap + 30 + NWMargin;
+  height = bodyY + NWBodyHeight + NWGroupGap + NWBottomRowHeight
+    + NWBottomMargin - NWButtonInset;
   window = [[NSWindow alloc]
       initWithContentRect:NSMakeRect (200, 200, NWWindowWidth, height)
                 styleMask:NSTitledWindowMask | NSClosableWindowMask
@@ -524,10 +538,10 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                            initWithFrame:NSMakeRect (0, 0, NWWindowWidth,
                                                      height)]);
   view = [self namesView];
-  [view setFrameOrigin:NSMakePoint (NWMargin, NWMargin)];
+  [view setFrameOrigin:NSMakePoint (NWMargin, NWTopMargin)];
   [content addSubview:view];
   line = AUTORELEASE ([[NSBox alloc]
-                        initWithFrame:NSMakeRect (NWMargin, bodyY - 6,
+                        initWithFrame:NSMakeRect (NWMargin, bodyY - NWGroupGap / 2,
                                                   NWWindowWidth
                                                   - 2 * NWMargin, 1)]);
   [line setBoxType:NSBoxSeparator];
@@ -566,7 +580,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
 
   view = [self bottomRow];
   [view setFrameOrigin:NSMakePoint (NWMargin,
-                                    bodyY + NWBodyHeight + NWRowGap)];
+                                    bodyY + NWBodyHeight + NWGroupGap)];
   [content addSubview:view];
   [window setContentView:content];
 
@@ -772,13 +786,13 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                                                  NWNamesHeight)]);
 
   [view addSubview:NWRowLabel (y, @"Computer Name:")];
-  nameField = [self field:NSMakeRect (NWFieldX, y, 300, 24)];
+  nameField = [self field:NSMakeRect (NWFieldX, y, 300, NWFieldHeight)];
   [view addSubview:nameField];
   y += NWRowStep;
   [view addSubview:NWRowLabel (y, @"Local Hostname:")];
-  localField = [self field:NSMakeRect (NWFieldX, y, 220, 24)];
+  localField = [self field:NSMakeRect (NWFieldX, y, 220, NWFieldHeight)];
   [view addSubview:localField];
-  [view addSubview:NWLabel (NSMakeRect (NWFieldX + 224, y + 3, 60, 20),
+  [view addSubview:NWLabel (NSMakeRect (NWFieldX + 224, y + 1, 60, 20),
                             @".local", nil)];
   y += NWRowStep;
   localNote = NWLabel (NSMakeRect (NWFieldX, y, width - NWFieldX, 32), nil,
@@ -805,7 +819,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                                          14)]);
   [statusLight setEditable:NO];
   [view addSubview:statusLight];
-  statusLabel = NWLabel (NSMakeRect (NWFieldX + 20, y + 3, 220, 20), nil,
+  statusLabel = NWLabel (NSMakeRect (NWFieldX + 20, y + 1, 220, 20), nil,
                          [NSFont boldSystemFontOfSize:13]);
   [view addSubview:statusLabel];
   y += 26;
@@ -821,7 +835,8 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                                      NWWiFiHeight)]);
   [wifiBox addSubview:NWRowLabel (0, @"Network Name:")];
   networkPopup = AUTORELEASE ([[NSPopUpButton alloc]
-                                initWithFrame:NSMakeRect (NWFieldX, 0, 260, 24)
+                                initWithFrame:NSMakeRect (NWFieldX, 0, 260,
+                                                          NWFieldHeight)
                                     pullsDown:NO]);
   [networkPopup setTarget:self];
   [networkPopup setAction:@selector (chooseNetwork:)];
@@ -835,7 +850,8 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   [joinOtherButton setAction:@selector (joinOther:)];
   [wifiBox addSubview:joinOtherButton];
   disconnectButton = AUTORELEASE ([[NSButton alloc]
-                                    initWithFrame:NSMakeRect (NWFieldX + 178,
+                                    initWithFrame:NSMakeRect (NWFieldX + 170
+                                                              + NWButtonGap,
                                                               NWRowStep, 110,
                                                               NWButtonHeight)]);
   [disconnectButton setTitle:@"Disconnect"];
@@ -846,8 +862,9 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   [wifiBox addSubview:disconnectButton];
   showInDockButton = AUTORELEASE ([[NSButton alloc]
                                     initWithFrame:NSMakeRect (NWFieldX,
-                                                              2 * NWRowStep + 4,
-                                                              300, 22)]);
+                                                              2 * NWRowStep,
+                                                              300,
+                                                              NWSwitchHeight)]);
   [showInDockButton setButtonType:NSSwitchButton];
   [showInDockButton setTitle:@"Show WLAN status in Dock"];
   [showInDockButton setTarget:self];
@@ -887,7 +904,8 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
 
   [view addSubview:NWRowLabel (y, @"Configure IPv4:")];
   ipv4Popup = AUTORELEASE ([[NSPopUpButton alloc]
-                             initWithFrame:NSMakeRect (NWFieldX, y, 250, 24)
+                             initWithFrame:NSMakeRect (NWFieldX, y, 250,
+                                                       NWFieldHeight)
                                  pullsDown:NO]);
   [ipv4Popup addItemWithTitle:@"Using DHCP"];
   [ipv4Popup addItemWithTitle:@"Using DHCP with manual address"];
@@ -898,21 +916,22 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   [view addSubview:ipv4Popup];
   y += NWRowStep;
   [view addSubview:NWRowLabel (y, @"IPv4 Address:")];
-  ipv4Address = [self field:NSMakeRect (NWFieldX, y, 160, 24)];
+  ipv4Address = [self field:NSMakeRect (NWFieldX, y, 160, NWFieldHeight)];
   [view addSubview:ipv4Address];
   y += NWRowStep;
   [view addSubview:NWRowLabel (y, @"Subnet Mask:")];
-  ipv4Mask = [self field:NSMakeRect (NWFieldX, y, 160, 24)];
+  ipv4Mask = [self field:NSMakeRect (NWFieldX, y, 160, NWFieldHeight)];
   [view addSubview:ipv4Mask];
   y += NWRowStep;
   [view addSubview:NWRowLabel (y, @"Router:")];
-  ipv4Router = [self field:NSMakeRect (NWFieldX, y, 160, 24)];
+  ipv4Router = [self field:NSMakeRect (NWFieldX, y, 160, NWFieldHeight)];
   [view addSubview:ipv4Router];
-  y += NWRowStep + NWRowGap;
+  y += NWRowStep + NWGroupGap - NWRowGap;
 
   [view addSubview:NWRowLabel (y, @"Configure IPv6:")];
   ipv6Popup = AUTORELEASE ([[NSPopUpButton alloc]
-                             initWithFrame:NSMakeRect (NWFieldX, y, 250, 24)
+                             initWithFrame:NSMakeRect (NWFieldX, y, 250,
+                                                       NWFieldHeight)
                                  pullsDown:NO]);
   [ipv6Popup addItemWithTitle:@"Automatically"];
   [ipv6Popup addItemWithTitle:@"Manually"];
@@ -923,15 +942,15 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   [view addSubview:ipv6Popup];
   y += NWRowStep;
   [view addSubview:NWRowLabel (y, @"IPv6 Address:")];
-  ipv6Address = [self field:NSMakeRect (NWFieldX, y, 290, 24)];
+  ipv6Address = [self field:NSMakeRect (NWFieldX, y, 290, NWFieldHeight)];
   [view addSubview:ipv6Address];
   y += NWRowStep;
   [view addSubview:NWRowLabel (y, @"Prefix Length:")];
-  ipv6Prefix = [self field:NSMakeRect (NWFieldX, y, 60, 24)];
+  ipv6Prefix = [self field:NSMakeRect (NWFieldX, y, 60, NWFieldHeight)];
   [view addSubview:ipv6Prefix];
   y += NWRowStep;
   [view addSubview:NWRowLabel (y, @"Router:")];
-  ipv6Router = [self field:NSMakeRect (NWFieldX, y, 290, 24)];
+  ipv6Router = [self field:NSMakeRect (NWFieldX, y, 290, NWFieldHeight)];
   [view addSubview:ipv6Router];
   return view;
 }
@@ -943,11 +962,11 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   CGFloat width = NSWidth (frame) - NWFieldX - NWMargin, y = 12;
 
   [view addSubview:NWRowLabel (y, @"DNS Servers:")];
-  dnsField = [self field:NSMakeRect (NWFieldX, y, width, 24)];
+  dnsField = [self field:NSMakeRect (NWFieldX, y, width, NWFieldHeight)];
   [view addSubview:dnsField];
   y += NWRowStep;
   [view addSubview:NWRowLabel (y, @"Search Domains:")];
-  searchField = [self field:NSMakeRect (NWFieldX, y, width, 24)];
+  searchField = [self field:NSMakeRect (NWFieldX, y, width, NWFieldHeight)];
   [view addSubview:searchField];
   y += NWRowStep + 4;
   dnsNote = NWLabel (NSMakeRect (NWFieldX, y, width, 110), nil,
@@ -977,14 +996,15 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   CGFloat width = NWWindowWidth - 2 * NWMargin;
   NWFlippedView *row = AUTORELEASE ([[NWFlippedView alloc]
                                       initWithFrame:NSMakeRect (0, 0, width,
-                                                                30)]);
+                                                                NWBottomRowHeight)]);
 
   [lockView setFrameOrigin:NSMakePoint (0, 0)];
   [row addSubview:lockView];
 
   applyButton = AUTORELEASE ([[NSButton alloc]
                                initWithFrame:NSMakeRect (width - NWButtonWidth,
-                                                         2, NWButtonWidth,
+                                                         NWButtonInset,
+                                                         NWButtonWidth,
                                                          NWButtonHeight)]);
   [applyButton setTitle:@"Apply"];
   [applyButton setTarget:self];
@@ -994,7 +1014,8 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   revertButton = AUTORELEASE ([[NSButton alloc]
                                 initWithFrame:NSMakeRect (width
                                                           - 2 * NWButtonWidth
-                                                          - 8, 2,
+                                                          - NWButtonGap,
+                                                          NWButtonInset,
                                                           NWButtonWidth,
                                                           NWButtonHeight)]);
   [revertButton setTitle:@"Revert"];

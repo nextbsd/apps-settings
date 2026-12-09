@@ -13,17 +13,31 @@
 
 #include "DTSystem.h"
 
-/* Layout, in points, as Energy's. */
-#define DTMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871), as
+   Energy's. */
+#define DTMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define DTTabTopMargin 12.0	/* METRICS_SPACE_12: a tab view and the top */
+#define DTBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define DTTabInset 16.0		/* METRICS_SPACE_16: a tab's edge and content */
 #define DTWindowWidth 560.0
 #define DTTabHeight 340.0
 #define DTLabelWidth 130.0
-#define DTFieldX (DTLabelWidth + 8)
-#define DTRowGap 10.0
-#define DTButtonWidth 100.0
-#define DTButtonHeight 26.0
+#define DTFieldX (DTLabelWidth + 8)	/* METRICS_SPACE_8 */
+#define DTRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define DTGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define DTFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define DTSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define DTSwitchStep 20.0	/* METRICS_RADIO_BUTTON_LINE_SPACING */
+#define DTButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define DTButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define DTButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+/* The bottom row is the lock's 30 high; its buttons sit centred in it, so
+   they end METRICS_CONTENT_BOTTOM_MARGIN from the window's bottom. */
+#define DTRowHeight 30.0
+#define DTButtonInset ((DTRowHeight - DTButtonHeight) / 2)
 /* The lock and its sentence, beside Defaults and Revert. */
-#define DTLockWidth (DTWindowWidth - 2 * DTMargin - 2 * DTButtonWidth - 16)
+#define DTLockWidth (DTWindowWidth - 2 * DTMargin - 2 * DTButtonWidth \
+                     - 2 * DTButtonGap)
 
 /* ntpd comes back this long after a change (launchd's throttle is 10 s). */
 #define DTNetworkTimeSettle 15.0
@@ -98,7 +112,7 @@ DTLabel (NSRect frame, NSString *text, NSFont *font)
 static NSTextField *
 DTRowLabel (CGFloat y, NSString *text)
 {
-  NSTextField *label = DTLabel (NSMakeRect (0, y + 3, DTLabelWidth, 20), text,
+  NSTextField *label = DTLabel (NSMakeRect (0, y + 1, DTLabelWidth, 20), text,
                                 nil);
   [label setAlignment:NSRightTextAlignment];
   return label;
@@ -228,7 +242,7 @@ enum
 
   auth = RETAIN ([NBAuthorization authorizationWithRight:DTRight]);
   lockView = [[NBLockView alloc]
-                initWithFrame:NSMakeRect (0, 0, DTLockWidth, 30)
+                initWithFrame:NSMakeRect (0, 0, DTLockWidth, DTRowHeight)
                 authorization:auth
                        reason:DTReason];
   [lockView setDelegate:self];
@@ -257,7 +271,8 @@ enum
     ASSIGN (originalClock, own);
   }
 
-  height = DTMargin + DTTabHeight + DTRowGap + 30 + DTMargin;
+  height = DTTabTopMargin + DTTabHeight + DTGroupGap + DTRowHeight
+           + DTBottomMargin - DTButtonInset;
   window = [[NSWindow alloc]
       initWithContentRect:NSMakeRect (200, 200, DTWindowWidth, height)
                 styleMask:NSTitledWindowMask | NSClosableWindowMask
@@ -272,7 +287,7 @@ enum
                            initWithFrame:NSMakeRect (0, 0, DTWindowWidth,
                                                      height)]);
   tabView = AUTORELEASE ([[NSTabView alloc]
-                           initWithFrame:NSMakeRect (DTMargin, DTMargin,
+                           initWithFrame:NSMakeRect (DTMargin, DTTabTopMargin,
                                                      DTWindowWidth
                                                      - 2 * DTMargin,
                                                      DTTabHeight)]);
@@ -295,7 +310,8 @@ enum
 
   bottom = [self bottomRow];
   [bottom setFrameOrigin:NSMakePoint (DTMargin,
-                                      DTMargin + DTTabHeight + DTRowGap)];
+                                      DTTabTopMargin + DTTabHeight
+                                      + DTGroupGap)];
   [content addSubview:bottom];
   [window setContentView:content];
 
@@ -427,18 +443,20 @@ enum
 {
   DTFlippedView *view = AUTORELEASE ([[DTFlippedView alloc]
                                        initWithFrame:frame]);
-  CGFloat width = NSWidth (frame) - 2 * DTMargin, y = DTMargin;
+  CGFloat width = NSWidth (frame) - 2 * DTTabInset, y = DTTabInset;
   NSUInteger i;
 
-  automaticButton = DTCheckbox (NSMakeRect (DTMargin, y, width, 22),
+  automaticButton = DTCheckbox (NSMakeRect (DTTabInset, y, width,
+                                            DTSwitchHeight),
                                 @"Set date and time automatically",
                                 self, @selector (toggleAutomatic:));
   [view addSubview:automaticButton];
-  y += 22 + DTRowGap;
+  y += DTSwitchHeight + DTRowGap;
 
   [view addSubview:DTRowLabel (y, @"Time server:")];
   serverBox = AUTORELEASE ([[NSComboBox alloc]
-                             initWithFrame:NSMakeRect (DTFieldX, y, 240, 24)]);
+                             initWithFrame:NSMakeRect (DTFieldX, y, 240,
+                                                       DTFieldHeight)]);
   for (i = 0; DTServers[i] != nil; i++)
     [serverBox addItemWithObjectValue:DTServers[i]];
   [serverBox setCompletes:YES];
@@ -446,34 +464,36 @@ enum
   [serverBox setAction:@selector (chooseServer:)];
   [serverBox setDelegate:self];
   [view addSubview:serverBox];
-  y += 24 + 2 * DTRowGap;
+  y += DTFieldHeight + DTGroupGap;
 
   [view addSubview:DTRowLabel (y, @"Date:")];
   dateField = AUTORELEASE ([[NSTextField alloc]
-                             initWithFrame:NSMakeRect (DTFieldX, y, 110, 24)]);
+                             initWithFrame:NSMakeRect (DTFieldX, y, 110,
+                                                       DTFieldHeight)]);
   [dateField setTarget:self];
   [dateField setAction:@selector (setDateAndTime:)];
   [view addSubview:dateField];
-  [view addSubview:DTLabel (NSMakeRect (DTFieldX + 118, y + 5, 140, 16),
+  [view addSubview:DTLabel (NSMakeRect (DTFieldX + 118, y + 3, 140, 16),
                             @"year-month-day", DTSmallFont ())];
-  y += 24 + DTRowGap;
+  y += DTFieldHeight + DTRowGap;
 
   [view addSubview:DTRowLabel (y, @"Time:")];
   timeField = AUTORELEASE ([[NSTextField alloc]
-                             initWithFrame:NSMakeRect (DTFieldX, y, 110, 24)]);
+                             initWithFrame:NSMakeRect (DTFieldX, y, 110,
+                                                       DTFieldHeight)]);
   [timeField setTarget:self];
   [timeField setAction:@selector (setDateAndTime:)];
   [view addSubview:timeField];
-  [view addSubview:DTLabel (NSMakeRect (DTFieldX + 118, y + 5, 140, 16),
+  [view addSubview:DTLabel (NSMakeRect (DTFieldX + 118, y + 3, 140, 16),
                             @"24-hour, hh:mm:ss", DTSmallFont ())];
-  y += 24 + DTRowGap;
+  y += DTFieldHeight + DTRowGap;
 
   dateNote = DTLabel (NSMakeRect (DTFieldX, y, width - DTFieldX, 32), nil,
                       DTSmallFont ());
   [view addSubview:dateNote];
   y += 32 + DTRowGap;
 
-  zoneNote = DTLabel (NSMakeRect (DTMargin, y, width, 16), nil,
+  zoneNote = DTLabel (NSMakeRect (DTTabInset, y, width, 16), nil,
                       DTSmallFont ());
   [view addSubview:zoneNote];
   return view;
@@ -483,7 +503,7 @@ enum
 {
   DTFlippedView *view = AUTORELEASE ([[DTFlippedView alloc]
                                        initWithFrame:frame]);
-  CGFloat width = NSWidth (frame) - 2 * DTMargin, y = DTMargin - 6;
+  CGFloat width = NSWidth (frame) - 2 * DTTabInset, y = DTTabInset - 6;
   NSScrollView *scroll;
   NSTableColumn *column;
   NSString *const ids[] = { @"city", @"country", @"comment" };
@@ -491,22 +511,22 @@ enum
   const CGFloat widths[] = { 130, 130, 180 };
   int i;
 
-  zoneLabel = DTLabel (NSMakeRect (DTMargin, y, width, 20), nil,
+  zoneLabel = DTLabel (NSMakeRect (DTTabInset, y, width, 20), nil,
                        [NSFont boldSystemFontOfSize:13]);
   [view addSubview:zoneLabel];
   y += 20 + DTRowGap;
 
   searchField = AUTORELEASE ([[NSSearchField alloc]
-                               initWithFrame:NSMakeRect (DTMargin, y, width,
-                                                         24)]);
+                               initWithFrame:NSMakeRect (DTTabInset, y, width,
+                                                         DTFieldHeight)]);
   [searchField setDelegate:self];
   [view addSubview:searchField];
-  y += 24 + DTRowGap;
+  y += DTFieldHeight + DTRowGap;
 
   scroll = AUTORELEASE ([[NSScrollView alloc]
-                          initWithFrame:NSMakeRect (DTMargin, y, width,
+                          initWithFrame:NSMakeRect (DTTabInset, y, width,
                                                     NSHeight (frame) - y
-                                                    - DTMargin + 6)]);
+                                                    - DTTabInset + 6)]);
   [scroll setHasVerticalScroller:YES];
   [scroll setBorderType:NSBezelBorder];
   zoneTable = AUTORELEASE ([[NSTableView alloc]
@@ -535,7 +555,7 @@ enum
 {
   DTFlippedView *view = AUTORELEASE ([[DTFlippedView alloc]
                                        initWithFrame:frame]);
-  CGFloat width = NSWidth (frame) - 2 * DTMargin, y = DTMargin;
+  CGFloat width = NSWidth (frame) - 2 * DTTabInset, y = DTTabInset;
   NSEnumerator *e;
   NSString *dir;
 
@@ -548,41 +568,46 @@ enum
         fileExistsAtPath:[dir stringByAppendingPathComponent:
                                 @"DockExtras/Clock.dockextra"]];
 
-  showInDockButton = DTCheckbox (NSMakeRect (DTMargin, y, width, 22),
+  showInDockButton = DTCheckbox (NSMakeRect (DTTabInset, y, width,
+                                             DTSwitchHeight),
                                  @"Show date and time in Dock", self,
                                  @selector (toggleShowInDock:));
   [showInDockButton setEnabled:clockInstalled];
   [view addSubview:showInDockButton];
-  y += 22 + DTRowGap;
+  y += DTSwitchHeight + DTRowGap;
 
   [view addSubview:DTRowLabel (y, @"Style:")];
   stylePopup = AUTORELEASE ([[NSPopUpButton alloc]
-                              initWithFrame:NSMakeRect (DTFieldX, y, 140, 24)
+                              initWithFrame:NSMakeRect (DTFieldX, y, 140,
+                                                        DTFieldHeight)
                                   pullsDown:NO]);
   [stylePopup addItemWithTitle:@"Digital"];
   [stylePopup addItemWithTitle:@"Analog"];
   [stylePopup setTarget:self];
   [stylePopup setAction:@selector (chooseStyle:)];
   [view addSubview:stylePopup];
-  y += 24 + DTRowGap;
+  y += DTFieldHeight + DTRowGap;
 
-  hour24Button = DTCheckbox (NSMakeRect (DTFieldX, y, 260, 22),
+  hour24Button = DTCheckbox (NSMakeRect (DTFieldX, y, 260,
+                                          DTSwitchHeight),
                              @"Use a 24-hour clock", self,
                              @selector (toggleClock:));
   [view addSubview:hour24Button];
-  y += 22 + 4;
-  secondsButton = DTCheckbox (NSMakeRect (DTFieldX, y, 260, 22),
+  y += DTSwitchStep;
+  secondsButton = DTCheckbox (NSMakeRect (DTFieldX, y, 260,
+                                          DTSwitchHeight),
                               @"Show the seconds", self,
                               @selector (toggleClock:));
   [view addSubview:secondsButton];
-  y += 22 + 4;
-  showDateButton = DTCheckbox (NSMakeRect (DTFieldX, y, 260, 22),
+  y += DTSwitchStep;
+  showDateButton = DTCheckbox (NSMakeRect (DTFieldX, y, 260,
+                                          DTSwitchHeight),
                                @"Show the date", self,
                                @selector (toggleClock:));
   [view addSubview:showDateButton];
-  y += 22 + 2 * DTRowGap;
+  y += DTSwitchHeight + DTGroupGap;
 
-  [view addSubview:DTLabel (NSMakeRect (DTMargin, y, width, 32),
+  [view addSubview:DTLabel (NSMakeRect (DTTabInset, y, width, 32),
                             clockInstalled
                               ? @"The Dock's clock changes at once. These "
                                 @"settings need no password."
@@ -598,14 +623,15 @@ enum
   CGFloat width = DTWindowWidth - 2 * DTMargin;
   DTFlippedView *row = AUTORELEASE ([[DTFlippedView alloc]
                                       initWithFrame:NSMakeRect (0, 0, width,
-                                                                30)]);
+                                                                DTRowHeight)]);
   NSButton *defaults, *revert;
 
   [lockView setFrameOrigin:NSMakePoint (0, 0)];
   [row addSubview:lockView];
 
   revert = AUTORELEASE ([[NSButton alloc]
-                          initWithFrame:NSMakeRect (width - DTButtonWidth, 2,
+                          initWithFrame:NSMakeRect (width - DTButtonWidth,
+                                                    DTButtonInset,
                                                     DTButtonWidth,
                                                     DTButtonHeight)]);
   [revert setTitle:@"Revert"];
@@ -615,7 +641,9 @@ enum
 
   defaults = AUTORELEASE ([[NSButton alloc]
                             initWithFrame:NSMakeRect (width - 2 * DTButtonWidth
-                                                      - 8, 2, DTButtonWidth,
+                                                      - DTButtonGap,
+                                                      DTButtonInset,
+                                                      DTButtonWidth,
                                                       DTButtonHeight)]);
   [defaults setTitle:@"Defaults"];
   [defaults setTarget:self];

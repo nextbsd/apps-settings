@@ -9,9 +9,19 @@
 #include <math.h>
 #include <string.h>
 
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
 #define BTPanelWidth 460.0
 #define BTPanelHeight 190.0
-#define BTTextX 84.0
+#define BTPanelMargin 24.0	/* METRICS_CONTENT_SIDE_MARGIN */
+#define BTPanelTop 15.0		/* METRICS_CONTENT_TOP_MARGIN */
+#define BTPanelBottom 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define BTPanelIcon 48.0
+#define BTTextX (BTPanelMargin + BTPanelIcon + 16)	/* METRICS_SPACE_16 */
+#define BTTitleGap 8.0		/* METRICS_TITLE_MESSAGE_GAP */
+#define BTFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define BTButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define BTButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define BTButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
 /* As long as `bluetooth pair` follows a pairing. */
 #define BTPairTimeout 150.0
 #define BTPollInterval 0.25
@@ -137,7 +147,7 @@ BTAllDigits (NSString *s)
 {
   NSView *content;
   NSImageView *icon;
-  CGFloat textW = BTPanelWidth - BTTextX - 20;
+  CGFloat textW = BTPanelWidth - BTTextX - BTPanelMargin;
 
   _panel = [[NSPanel alloc]
       initWithContentRect:NSMakeRect (0, 0, BTPanelWidth, BTPanelHeight)
@@ -151,17 +161,22 @@ BTAllDigits (NSString *s)
   content = [_panel contentView];
 
   icon = AUTORELEASE ([[NSImageView alloc]
-                        initWithFrame:NSMakeRect (20, BTPanelHeight - 72, 48, 48)]);
+                        initWithFrame:NSMakeRect (BTPanelMargin,
+                                                  BTPanelHeight - BTPanelTop
+                                                  - BTPanelIcon,
+                                                  BTPanelIcon, BTPanelIcon)]);
   [icon setImage:[NSApp applicationIconImage]];
   [icon setImageScaling:NSScaleProportionally];
   [icon setEditable:NO];
   [content addSubview:icon];
 
-  _title = BTPanelLabel (NSMakeRect (BTTextX, BTPanelHeight - 42, textW, 22),
-                         [NSFont boldSystemFontOfSize:14]);
+  _title = BTPanelLabel (NSMakeRect (BTTextX, BTPanelHeight - BTPanelTop - 22,
+                                    textW, 22),
+                         [NSFont boldSystemFontOfSize:13]);
   [content addSubview:_title];
 
-  _message = BTPanelLabel (NSMakeRect (BTTextX, BTPanelHeight - 82, textW, 36),
+  _message = BTPanelLabel (NSMakeRect (BTTextX, BTPanelHeight - BTPanelTop - 22
+                                      - BTTitleGap - 36, textW, 36),
                            nil);
   [[_message cell] setWraps:YES];
   [content addSubview:_message];
@@ -171,8 +186,8 @@ BTAllDigits (NSString *s)
   [content addSubview:_code];
 
   _entry = AUTORELEASE ([[NSTextField alloc]
-                          initWithFrame:NSMakeRect (BTTextX, BTPanelHeight - 116,
-                                                    180, 24)]);
+                          initWithFrame:NSMakeRect (BTTextX, BTPanelHeight - 115,
+                                                    180, BTFieldHeight)]);
   [_entry setTarget:self];
   [_entry setAction:@selector (pair:)];
   [content addSubview:_entry];
@@ -182,15 +197,19 @@ BTAllDigits (NSString *s)
   [content addSubview:_expires];
 
   _spinner = AUTORELEASE ([[NSProgressIndicator alloc]
-                            initWithFrame:NSMakeRect (20, 20, 16, 16)]);
+                            initWithFrame:NSMakeRect (BTPanelMargin,
+                                                      BTPanelBottom + 2, 16, 16)]);
   [_spinner setStyle:NSProgressIndicatorSpinningStyle];
   [_spinner setIndeterminate:YES];
   [_spinner setDisplayedWhenStopped:NO];
   [content addSubview:_spinner];
 
   _pair = AUTORELEASE ([[NSButton alloc]
-                         initWithFrame:NSMakeRect (BTPanelWidth - 20 - 100, 16,
-                                                   100, 26)]);
+                         initWithFrame:NSMakeRect (BTPanelWidth - BTPanelMargin
+                                                   - BTButtonWidth,
+                                                   BTPanelBottom,
+                                                   BTButtonWidth,
+                                                   BTButtonHeight)]);
   [_pair setTitle:@"Pair"];
   [_pair setKeyEquivalent:@"\r"];
   [_pair setTarget:self];
@@ -198,8 +217,12 @@ BTAllDigits (NSString *s)
   [content addSubview:_pair];
 
   _cancel = AUTORELEASE ([[NSButton alloc]
-                           initWithFrame:NSMakeRect (BTPanelWidth - 20 - 100 - 12
-                                                     - 100, 16, 100, 26)]);
+                           initWithFrame:NSMakeRect (BTPanelWidth - BTPanelMargin
+                                                     - 2 * BTButtonWidth
+                                                     - BTButtonGap,
+                                                     BTPanelBottom,
+                                                     BTButtonWidth,
+                                                     BTButtonHeight)]);
   [_cancel setTitle:@"Cancel"];
   [_cancel setKeyEquivalent:@"\e"];
   [_cancel setTarget:self];

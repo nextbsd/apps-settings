@@ -10,20 +10,30 @@
 
 #include <cups/cups.h>
 
-/* Layout, in points, as Date & Time's. */
-#define PRMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define PRMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define PRTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define PRBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
 #define PRWindowWidth 640.0
 #define PRListWidth 210.0
 #define PRTopHeight 340.0
 #define PRDetailX (PRMargin + PRListWidth + 16)
 #define PRDetailWidth (PRWindowWidth - PRDetailX - PRMargin)
 #define PRLabelWidth 88.0
-#define PRFieldX (PRLabelWidth + 8)
-#define PRRowGap 10.0
-#define PRButtonWidth 100.0
-#define PRButtonHeight 26.0
+#define PRFieldX (PRLabelWidth + 8)	/* METRICS_SPACE_8: label and control */
+#define PRPopupHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define PRRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define PRGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define PRButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define PRButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define PRButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+/* The bottom row is the lock's 30 high; its buttons sit centred in it, so
+   they end METRICS_CONTENT_BOTTOM_MARGIN from the window's bottom. */
+#define PRRowHeight 30.0
+#define PRButtonInset ((PRRowHeight - PRButtonHeight) / 2)
 /* The lock and its sentence, beside Defaults and Revert. */
-#define PRLockWidth (PRWindowWidth - 2 * PRMargin - 2 * PRButtonWidth - 16)
+#define PRLockWidth (PRWindowWidth - 2 * PRMargin - 2 * PRButtonWidth \
+                     - 2 * PRButtonGap)
 
 static NSString *const PRRight = @"org.nextbsd.settings.printers";
 static NSString *const PRReason = @"add and remove printers";
@@ -73,7 +83,7 @@ PRLabel (NSRect frame, NSString *text, NSFont *font)
 static NSTextField *
 PRRowLabel (CGFloat y, NSString *text)
 {
-  NSTextField *label = PRLabel (NSMakeRect (0, y + 3, PRLabelWidth, 20), text,
+  NSTextField *label = PRLabel (NSMakeRect (0, y + 1, PRLabelWidth, 20), text,
                                 nil);
   [label setAlignment:NSRightTextAlignment];
   return label;
@@ -89,7 +99,7 @@ PRSmallFont (void)
 static NSTextField *
 PRValue (CGFloat y, CGFloat width)
 {
-  NSTextField *value = PRLabel (NSMakeRect (PRFieldX, y + 3, width - PRFieldX,
+  NSTextField *value = PRLabel (NSMakeRect (PRFieldX, y + 1, width - PRFieldX,
                                             20), nil, nil);
   [value setSelectable:YES];
   return value;
@@ -185,7 +195,7 @@ PRJobStateText (int state)
 
   auth = RETAIN ([NBAuthorization authorizationWithRight:PRRight]);
   lockView = [[NBLockView alloc]
-                initWithFrame:NSMakeRect (0, 0, PRLockWidth, 30)
+                initWithFrame:NSMakeRect (0, 0, PRLockWidth, PRRowHeight)
                 authorization:auth
                        reason:PRReason];
   [lockView setDelegate:self];
@@ -208,8 +218,8 @@ PRJobStateText (int state)
     }
   ASSIGN (originalOptions, options);
 
-  height = PRMargin + PRTopHeight + PRRowGap + 26 + 2 * PRRowGap + 30
-    + PRMargin;
+  height = PRTopMargin + PRTopHeight + PRGroupGap + PRPopupHeight
+    + PRGroupGap + PRRowHeight + PRBottomMargin - PRButtonInset;
   window = [[NSWindow alloc]
       initWithContentRect:NSMakeRect (200, 200, PRWindowWidth, height)
                 styleMask:NSTitledWindowMask | NSClosableWindowMask
@@ -224,29 +234,29 @@ PRJobStateText (int state)
                            initWithFrame:NSMakeRect (0, 0, PRWindowWidth,
                                                      height)]);
   view = [self listView];
-  [view setFrameOrigin:NSMakePoint (PRMargin, PRMargin)];
+  [view setFrameOrigin:NSMakePoint (PRMargin, PRTopMargin)];
   [content addSubview:view];
 
   detailView = RETAIN ([self detailView]);
-  [detailView setFrameOrigin:NSMakePoint (PRDetailX, PRMargin)];
+  [detailView setFrameOrigin:NSMakePoint (PRDetailX, PRTopMargin)];
   [content addSubview:detailView];
-  emptyNote = PRLabel (NSMakeRect (PRDetailX, PRMargin + PRTopHeight / 2 - 30,
+  emptyNote = PRLabel (NSMakeRect (PRDetailX, PRTopMargin + PRTopHeight / 2 - 30,
                                    PRDetailWidth, 40), nil, nil);
   [emptyNote setAlignment:NSCenterTextAlignment];
   [content addSubview:emptyNote];
 
   /* The default printer, under both. */
-  y = PRMargin + PRTopHeight + PRRowGap;
-  [content addSubview:PRLabel (NSMakeRect (PRMargin, y + 3, 110, 20),
+  y = PRTopMargin + PRTopHeight + PRGroupGap;
+  [content addSubview:PRLabel (NSMakeRect (PRMargin, y + 1, 110, 20),
                                @"Default printer:", nil)];
   defaultPopup = AUTORELEASE ([[NSPopUpButton alloc]
                                 initWithFrame:NSMakeRect (PRMargin + 118, y,
-                                                          280, 26)
+                                                          280, PRPopupHeight)
                                     pullsDown:NO]);
   [defaultPopup setTarget:self];
   [defaultPopup setAction:@selector (chooseDefault:)];
   [content addSubview:defaultPopup];
-  y += 26 + 2 * PRRowGap;
+  y += PRPopupHeight + PRGroupGap;
 
   view = [self bottomRow];
   [view setFrameOrigin:NSMakePoint (PRMargin, y)];
@@ -532,25 +542,27 @@ PRJobStateText (int state)
   [jobTable setDelegate:(id)self];
   [scroll setDocumentView:jobTable];
   [view addSubview:scroll];
-  y += 82 + 2 * PRRowGap;
+  y += 82 + PRGroupGap;
 
   [view addSubview:PRRowLabel (y, @"Paper size:")];
   mediaPopup = AUTORELEASE ([[NSPopUpButton alloc]
                               initWithFrame:NSMakeRect (PRFieldX, y,
-                                                        width - PRFieldX, 26)
+                                                        width - PRFieldX,
+                                                        PRPopupHeight)
                                   pullsDown:NO]);
   [mediaPopup setTarget:self];
   [mediaPopup setAction:@selector (chooseOption:)];
   [view addSubview:mediaPopup];
-  y += 26 + 6;
+  y += PRPopupHeight + PRRowGap;
   [view addSubview:PRRowLabel (y, @"Two-sided:")];
   sidesPopup = AUTORELEASE ([[NSPopUpButton alloc]
-                              initWithFrame:NSMakeRect (PRFieldX, y, 200, 26)
+                              initWithFrame:NSMakeRect (PRFieldX, y, 200,
+                                                        PRPopupHeight)
                                   pullsDown:NO]);
   [sidesPopup setTarget:self];
   [sidesPopup setAction:@selector (chooseOption:)];
   [view addSubview:sidesPopup];
-  y += 26 + 6;
+  y += PRPopupHeight + 8;	/* METRICS_SPACE_8: its note */
   [view addSubview:PRLabel (NSMakeRect (PRFieldX, y, width - PRFieldX, 16),
                             @"Yours alone: no password needed.", PRSmallFont ())];
   return AUTORELEASE (view);
@@ -562,14 +574,15 @@ PRJobStateText (int state)
   CGFloat width = PRWindowWidth - 2 * PRMargin;
   PRFlippedView *row = AUTORELEASE ([[PRFlippedView alloc]
                                       initWithFrame:NSMakeRect (0, 0, width,
-                                                                30)]);
+                                                                PRRowHeight)]);
   NSButton *defaults, *revert;
 
   [lockView setFrameOrigin:NSMakePoint (0, 0)];
   [row addSubview:lockView];
 
   revert = AUTORELEASE ([[NSButton alloc]
-                          initWithFrame:NSMakeRect (width - PRButtonWidth, 2,
+                          initWithFrame:NSMakeRect (width - PRButtonWidth,
+                                                    PRButtonInset,
                                                     PRButtonWidth,
                                                     PRButtonHeight)]);
   [revert setTitle:@"Revert"];
@@ -579,7 +592,9 @@ PRJobStateText (int state)
 
   defaults = AUTORELEASE ([[NSButton alloc]
                             initWithFrame:NSMakeRect (width - 2 * PRButtonWidth
-                                                      - 8, 2, PRButtonWidth,
+                                                      - PRButtonGap,
+                                                      PRButtonInset,
+                                                      PRButtonWidth,
                                                       PRButtonHeight)]);
   [defaults setTitle:@"Defaults"];
   [defaults setTarget:self];

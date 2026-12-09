@@ -7,13 +7,20 @@
 #import "PRCups.h"
 #import <GNUstepBase/GNUstep.h>
 
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
 #define PRAddWidth 520.0
 #define PRAddHeight 430.0
-#define PRAddMargin 20.0
-#define PRAddGap 8.0
+#define PRAddMargin 24.0	/* METRICS_CONTENT_SIDE_MARGIN */
+#define PRAddTop 15.0		/* METRICS_CONTENT_TOP_MARGIN */
+#define PRAddBottom 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define PRAddGap 8.0		/* METRICS_SPACE_8: a control and its label */
+#define PRAddRowGap 16.0	/* METRICS_SPACE_16: controls stacked */
+#define PRAddGroupGap 20.0	/* METRICS_SPACE_20: two groups */
 #define PRAddLabelWidth 80.0
-#define PRAddButtonWidth 96.0
-#define PRAddButtonHeight 28.0
+#define PRAddFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define PRAddButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define PRAddButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define PRAddButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
 
 /* How long one look for printers waits for DNS-SD, and how often. */
 #define PRSearchMsec 3000
@@ -188,13 +195,13 @@ PRAddLabel (NSRect frame, NSString *text)
   [panel setReleasedWhenClosed:NO];
   content = [panel contentView];
 
-  y = PRAddHeight - PRAddMargin - 20;
+  y = PRAddHeight - PRAddTop - 20;
   [content addSubview:PRAddLabel (NSMakeRect (PRAddMargin, y, width, 20),
                                   @"Printers nearby:")];
 
   /* From the bottom up: buttons, the three fields, the note. */
-  tableBottom = PRAddMargin + PRAddButtonHeight + 16 + 3 * (24 + PRAddGap)
-    + 4 + 16 + PRAddGap;
+  tableBottom = PRAddBottom + PRAddButtonHeight + PRAddGroupGap
+    + 3 * PRAddFieldHeight + 2 * PRAddRowGap + PRAddGroupGap + 16 + 4;
   scroll = AUTORELEASE ([[NSScrollView alloc]
                           initWithFrame:NSMakeRect (PRAddMargin, tableBottom,
                                                     width,
@@ -228,26 +235,26 @@ PRAddLabel (NSRect frame, NSString *text)
   [scroll setDocumentView:nearbyTable];
   [content addSubview:scroll];
 
-  y = tableBottom - PRAddGap / 2 - 16;
+  y = tableBottom - 4 - 16;
   searchNote = PRAddLabel (NSMakeRect (PRAddMargin, y, width, 16), @"");
   [searchNote setFont:[NSFont systemFontOfSize:[NSFont smallSystemFontSize]]];
   [content addSubview:searchNote];
 
-  y -= 4 + 24 + PRAddGap;
+  y -= PRAddGroupGap + PRAddFieldHeight;
   addressField = [self fieldWithLabel:@"Address:" y:y
                           placeholder:@"printer.local, 192.168.1.20 or "
                                       @"ipp://…"];
-  y -= 24 + PRAddGap;
+  y -= PRAddFieldHeight + PRAddRowGap;
   nameField = [self fieldWithLabel:@"Name:" y:y placeholder:@""];
-  y -= 24 + PRAddGap;
+  y -= PRAddFieldHeight + PRAddRowGap;
   locationField = [self fieldWithLabel:@"Location:" y:y
                            placeholder:@"Optional"];
 
   cancel = AUTORELEASE ([[NSButton alloc]
                           initWithFrame:NSMakeRect (PRAddWidth - PRAddMargin
                                                     - 2 * PRAddButtonWidth
-                                                    - PRAddGap,
-                                                    PRAddMargin,
+                                                    - PRAddButtonGap,
+                                                    PRAddBottom,
                                                     PRAddButtonWidth,
                                                     PRAddButtonHeight)]);
   [cancel setTitle:@"Cancel"];
@@ -259,7 +266,7 @@ PRAddLabel (NSRect frame, NSString *text)
   addButton = AUTORELEASE ([[NSButton alloc]
                              initWithFrame:NSMakeRect (PRAddWidth - PRAddMargin
                                                        - PRAddButtonWidth,
-                                                       PRAddMargin,
+                                                       PRAddBottom,
                                                        PRAddButtonWidth,
                                                        PRAddButtonHeight)]);
   [addButton setTitle:@"Add"];
@@ -275,12 +282,13 @@ PRAddLabel (NSRect frame, NSString *text)
 - (NSTextField *)fieldWithLabel:(NSString *)text y:(CGFloat)y
                     placeholder:(NSString *)placeholder
 {
-  NSTextField *label = PRAddLabel (NSMakeRect (PRAddMargin, y + 3,
+  NSTextField *label = PRAddLabel (NSMakeRect (PRAddMargin, y + 1,
                                                PRAddLabelWidth, 20), text);
   NSTextField *field = AUTORELEASE ([[NSTextField alloc]
       initWithFrame:NSMakeRect (PRAddMargin + PRAddLabelWidth + PRAddGap, y,
                                 PRAddWidth - 2 * PRAddMargin
-                                - PRAddLabelWidth - PRAddGap, 24)]);
+                                - PRAddLabelWidth - PRAddGap,
+                                PRAddFieldHeight)]);
 
   [label setAlignment:NSRightTextAlignment];
   [[panel contentView] addSubview:label];

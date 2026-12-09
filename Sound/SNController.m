@@ -13,11 +13,18 @@
 #include <string.h>
 #include <unistd.h>
 
-/* Layout, in points. */
-#define SNMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define SNMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define SNTopMargin 12.0	/* METRICS_SPACE_12: a tab view and the top */
+#define SNBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
 #define SNWindowWidth 600.0
-#define SNTabHeight 300.0
-#define SNRowGap 10.0
+#define SNTabHeight 324.0
+#define SNTabInset 16.0		/* METRICS_SPACE_16: an edge and its content */
+#define SNRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define SNGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define SNLabelGap 8.0		/* METRICS_SPACE_8: a control and its label */
+#define SNRowHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define SNSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
 #define SNLabelWidth 120.0
 #define SNTableHeight 150.0
 
@@ -481,7 +488,8 @@ SNKindText (const SNAudioDevice *d)
                              @"Input", nil];
   NSUInteger i;
 
-  height = SNMargin + SNTabHeight + SNRowGap + 24 + 6 + 22 + SNMargin;
+  height = SNTopMargin + SNTabHeight + SNGroupGap + SNRowHeight + SNRowGap
+    + SNSwitchHeight + SNBottomMargin;
   window = [[NSWindow alloc]
       initWithContentRect:NSMakeRect (200, 200, SNWindowWidth, height)
                 styleMask:NSTitledWindowMask | NSClosableWindowMask
@@ -496,7 +504,7 @@ SNKindText (const SNAudioDevice *d)
                                                      height)]);
 
   tabs = AUTORELEASE ([[NSTabView alloc]
-                        initWithFrame:NSMakeRect (SNMargin, SNMargin, width,
+                        initWithFrame:NSMakeRect (SNMargin, SNTopMargin, width,
                                                   SNTabHeight)]);
   [tabs setDelegate:self];
   inner = [tabs contentRect].size;
@@ -514,23 +522,24 @@ SNKindText (const SNAudioDevice *d)
   /* macOS opens on Output. */
   [tabs selectTabViewItemAtIndex:1];
   [content addSubview:tabs];
-  y = SNMargin + SNTabHeight + SNRowGap;
+  y = SNTopMargin + SNTabHeight + SNGroupGap;
 
-  [content addSubview:SNLabel (NSMakeRect (SNMargin, y + 3, SNLabelWidth, 20),
+  [content addSubview:SNLabel (NSMakeRect (SNMargin, y + 1, SNLabelWidth, 20),
                                @"Output volume:", nil)];
-  volumeSlider = SNSlider (NSMakeRect (SNMargin + SNLabelWidth, y + 1,
-                                       width - SNLabelWidth - 90, 22),
+  volumeSlider = SNSlider (NSMakeRect (SNMargin + SNLabelWidth, y,
+                                       width - SNLabelWidth - 90,
+                                       SNRowHeight),
                            self, @selector (volumeChanged:));
   [content addSubview:volumeSlider];
-  muteSwitch = SNSwitch (NSMakeRect (SNWindowWidth - SNMargin - 76, y + 1,
-                                     76, 22),
+  muteSwitch = SNSwitch (NSMakeRect (SNWindowWidth - SNMargin - 76, y + 2,
+                                     76, SNSwitchHeight),
                          @"Mute", self, @selector (muteChanged:));
   [content addSubview:muteSwitch];
-  y += 24 + 6;
+  y += SNRowHeight + SNRowGap;
 
   /* As macOS's "Show volume in menu bar". */
   dockSwitch = SNSwitch (NSMakeRect (SNMargin + SNLabelWidth, y,
-                                     width - SNLabelWidth, 22),
+                                     width - SNLabelWidth, SNSwitchHeight),
                          @"Show volume in Dock", self,
                          @selector (toggleDockExtra:));
   [content addSubview:dockSwitch];
@@ -545,32 +554,34 @@ SNKindText (const SNAudioDevice *d)
                                        initWithFrame:NSMakeRect (0, 0,
                                                                  size.width,
                                                                  size.height)]);
-  CGFloat width = size.width - 2 * 12, y = 12;
+  CGFloat width = size.width - 2 * SNTabInset, y = SNTabInset;
   NSString *sound = [self alertSound];
   NSUInteger row;
 
-  [view addSubview:SNLabel (NSMakeRect (12, y, width, 18),
+  [view addSubview:SNLabel (NSMakeRect (SNTabInset, y, width, 18),
                             @"Select an alert sound:", nil)];
-  y += 22;
-  alertTable = SNTable (view, NSMakeRect (12, y, width, SNTableHeight + 20),
+  y += 18 + SNLabelGap;
+  alertTable = SNTable (view, NSMakeRect (SNTabInset, y, width,
+                                          SNTableHeight + 20),
                         [NSArray arrayWithObjects:
                                    @"name", @"Name",
                                    [NSNumber numberWithFloat:width - 24], nil],
                         self);
   [alertTable setHeaderView:nil];
-  y += SNTableHeight + 20 + SNRowGap + 4;
+  y += SNTableHeight + 20 + SNRowGap;
 
-  [view addSubview:SNLabel (NSMakeRect (12, y + 3, SNLabelWidth, 20),
+  [view addSubview:SNLabel (NSMakeRect (SNTabInset, y + 1, SNLabelWidth, 20),
                             @"Alert volume:", nil)];
-  alertSlider = SNSlider (NSMakeRect (12 + SNLabelWidth, y + 1,
-                                      width - SNLabelWidth, 22),
+  alertSlider = SNSlider (NSMakeRect (SNTabInset + SNLabelWidth, y,
+                                      width - SNLabelWidth, SNRowHeight),
                           self, @selector (alertVolumeChanged:));
   /* Play it when the slider is let go, not all the way. */
   [alertSlider setContinuous:NO];
   [alertSlider setFloatValue:[self alertVolume] * 100.0];
   [view addSubview:alertSlider];
-  y += 24 + 8;
-  effectsNote = SNLabel (NSMakeRect (12, y, width, 34), @"", SNSmallFont ());
+  y += SNRowHeight + SNLabelGap;
+  effectsNote = SNLabel (NSMakeRect (SNTabInset, y, width, 34), @"",
+                         SNSmallFont ());
   [[effectsNote cell] setWraps:YES];
   [view addSubview:effectsNote];
 
@@ -592,12 +603,13 @@ SNKindText (const SNAudioDevice *d)
                                        initWithFrame:NSMakeRect (0, 0,
                                                                  size.width,
                                                                  size.height)]);
-  CGFloat width = size.width - 2 * 12, y = 12, kindW = 120;
+  CGFloat width = size.width - 2 * SNTabInset, y = SNTabInset, kindW = 120;
 
-  [view addSubview:SNLabel (NSMakeRect (12, y, width, 18),
+  [view addSubview:SNLabel (NSMakeRect (SNTabInset, y, width, 18),
                             @"Select a device for sound output:", nil)];
-  y += 22;
-  outputTable = SNTable (view, NSMakeRect (12, y, width, SNTableHeight),
+  y += 18 + SNLabelGap;
+  outputTable = SNTable (view, NSMakeRect (SNTabInset, y, width,
+                                           SNTableHeight),
                          [NSArray arrayWithObjects:
                                     @"name", @"Name",
                                     [NSNumber numberWithFloat:
@@ -605,12 +617,14 @@ SNKindText (const SNAudioDevice *d)
                                     @"kind", @"Type",
                                     [NSNumber numberWithFloat:kindW], nil],
                          self);
-  y += SNTableHeight + 8;
-  outputDetail = SNLabel (NSMakeRect (12, y, width, 34), @"", SNSmallFont ());
+  y += SNTableHeight + SNLabelGap;
+  outputDetail = SNLabel (NSMakeRect (SNTabInset, y, width, 34), @"",
+                          SNSmallFont ());
   [[outputDetail cell] setWraps:YES];
   [view addSubview:outputDetail];
   y += 34 + 4;
-  outputNote = SNLabel (NSMakeRect (12, y, width, 34), @"", SNSmallFont ());
+  outputNote = SNLabel (NSMakeRect (SNTabInset, y, width, 34), @"",
+                        SNSmallFont ());
   [[outputNote cell] setWraps:YES];
   [view addSubview:outputNote];
   return view;
@@ -622,13 +636,13 @@ SNKindText (const SNAudioDevice *d)
                                        initWithFrame:NSMakeRect (0, 0,
                                                                  size.width,
                                                                  size.height)]);
-  CGFloat width = size.width - 2 * 12, y = 12, kindW = 120;
+  CGFloat width = size.width - 2 * SNTabInset, y = SNTabInset, kindW = 120;
   CGFloat tableH = SNTableHeight - 48;
 
-  [view addSubview:SNLabel (NSMakeRect (12, y, width, 18),
+  [view addSubview:SNLabel (NSMakeRect (SNTabInset, y, width, 18),
                             @"Select a device for sound input:", nil)];
-  y += 22;
-  inputTable = SNTable (view, NSMakeRect (12, y, width, tableH),
+  y += 18 + SNLabelGap;
+  inputTable = SNTable (view, NSMakeRect (SNTabInset, y, width, tableH),
                         [NSArray arrayWithObjects:
                                    @"name", @"Name",
                                    [NSNumber numberWithFloat:
@@ -636,31 +650,35 @@ SNKindText (const SNAudioDevice *d)
                                    @"kind", @"Type",
                                    [NSNumber numberWithFloat:kindW], nil],
                         self);
-  y += tableH + 6;
-  inputDetail = SNLabel (NSMakeRect (12, y, width, 18), @"", SNSmallFont ());
+  y += tableH + SNLabelGap;
+  inputDetail = SNLabel (NSMakeRect (SNTabInset, y, width, 18), @"",
+                         SNSmallFont ());
   [view addSubview:inputDetail];
   y += 18 + SNRowGap;
 
-  inputVolumeLabel = SNLabel (NSMakeRect (12, y + 3, SNLabelWidth, 20),
+  inputVolumeLabel = SNLabel (NSMakeRect (SNTabInset, y + 1, SNLabelWidth,
+                                          20),
                               @"Input volume:", nil);
   [view addSubview:inputVolumeLabel];
-  inputSlider = SNSlider (NSMakeRect (12 + SNLabelWidth, y + 1,
-                                      width - SNLabelWidth, 22),
+  inputSlider = SNSlider (NSMakeRect (SNTabInset + SNLabelWidth, y,
+                                      width - SNLabelWidth, SNRowHeight),
                           self, @selector (inputVolumeChanged:));
   [view addSubview:inputSlider];
-  y += 24 + 6;
+  y += SNRowHeight + SNRowGap;
 
-  [view addSubview:SNLabel (NSMakeRect (12, y + 1, SNLabelWidth, 20),
+  [view addSubview:SNLabel (NSMakeRect (SNTabInset, y + 1, SNLabelWidth, 20),
                             @"Input level:", nil)];
   levelView = AUTORELEASE ([[SNLevelView alloc]
-                             initWithFrame:NSMakeRect (12 + SNLabelWidth + 2,
+                             initWithFrame:NSMakeRect (SNTabInset
+                                                       + SNLabelWidth + 2,
                                                        y + 5,
                                                        width - SNLabelWidth - 4,
                                                        12)]);
   [view addSubview:levelView];
-  y += 22 + 8;
+  y += SNRowHeight + SNLabelGap;
 
-  inputNote = SNLabel (NSMakeRect (12, y, width, 46), @"", SNSmallFont ());
+  inputNote = SNLabel (NSMakeRect (SNTabInset, y, width, 46), @"",
+                       SNSmallFont ());
   [[inputNote cell] setWraps:YES];
   [view addSubview:inputNote];
   return view;

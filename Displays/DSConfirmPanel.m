@@ -8,8 +8,20 @@
 
 #include <math.h>
 
+/* Laid out as an alert: AppearanceMetrics.h (nextbsd/nextbsd#871). */
 #define DSPanelWidth 420.0
-#define DSPanelHeight 132.0
+#define DSPanelHeight 140.0
+#define DSIconLeft 24.0		/* METRICS_ICON_LEFT */
+#define DSIconTop 24.0		/* METRICS_ICON_TOP */
+#define DSIconSide 48.0
+#define DSTextLeft 104.0	/* METRICS_TEXT_LEFT */
+#define DSTitleGap 8.0		/* METRICS_TITLE_MESSAGE_GAP */
+#define DSSideMargin 24.0	/* METRICS_CONTENT_SIDE_MARGIN */
+#define DSBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define DSButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define DSButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define DSKeepWidth 120.0	/* "Keep Changes" */
+#define DSButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
 
 @interface DSConfirmPanel (Private)
 - (void)build;
@@ -110,17 +122,23 @@
   content = [_panel contentView];
 
   icon = AUTORELEASE ([[NSImageView alloc]
-                        initWithFrame:NSMakeRect (20, DSPanelHeight - 72, 48, 48)]);
+                        initWithFrame:NSMakeRect (DSIconLeft,
+                                                  DSPanelHeight - DSIconTop
+                                                  - DSIconSide,
+                                                  DSIconSide, DSIconSide)]);
   [icon setImage:[NSApp applicationIconImage]];
   [icon setImageScaling:NSScaleProportionally];
   [icon setEditable:NO];
   [content addSubview:icon];
 
   title = AUTORELEASE ([[NSTextField alloc]
-                         initWithFrame:NSMakeRect (84, DSPanelHeight - 42,
-                                                   DSPanelWidth - 104, 22)]);
+                         initWithFrame:NSMakeRect (DSTextLeft,
+                                                   DSPanelHeight - DSIconTop
+                                                   - 20,
+                                                   DSPanelWidth - DSTextLeft
+                                                   - DSSideMargin, 20)]);
   [title setStringValue:@"Keep these display settings?"];
-  [title setFont:[NSFont boldSystemFontOfSize:14]];
+  [title setFont:[NSFont boldSystemFontOfSize:13]];
   [title setEditable:NO];
   [title setSelectable:NO];
   [title setBordered:NO];
@@ -129,8 +147,13 @@
   [content addSubview:title];
 
   _countdown = AUTORELEASE ([[NSTextField alloc]
-                              initWithFrame:NSMakeRect (84, DSPanelHeight - 80,
-                                                        DSPanelWidth - 104, 34)]);
+                              initWithFrame:NSMakeRect (DSTextLeft,
+                                                        DSPanelHeight
+                                                        - DSIconTop - 20
+                                                        - DSTitleGap - 34,
+                                                        DSPanelWidth
+                                                        - DSTextLeft
+                                                        - DSSideMargin, 34)]);
   [_countdown setEditable:NO];
   [_countdown setSelectable:NO];
   [_countdown setBordered:NO];
@@ -139,8 +162,10 @@
   [content addSubview:_countdown];
 
   keep = AUTORELEASE ([[NSButton alloc]
-                        initWithFrame:NSMakeRect (DSPanelWidth - 20 - 120, 16,
-                                                  120, 26)]);
+                        initWithFrame:NSMakeRect (DSPanelWidth - DSSideMargin
+                                                  - DSKeepWidth,
+                                                  DSBottomMargin, DSKeepWidth,
+                                                  DSButtonHeight)]);
   [keep setTitle:@"Keep Changes"];
   [keep setKeyEquivalent:@"\r"];
   [keep setTarget:self];
@@ -148,8 +173,12 @@
   [content addSubview:keep];
 
   revert = AUTORELEASE ([[NSButton alloc]
-                          initWithFrame:NSMakeRect (DSPanelWidth - 20 - 120 - 12
-                                                    - 100, 16, 100, 26)]);
+                          initWithFrame:NSMakeRect (DSPanelWidth - DSSideMargin
+                                                    - DSKeepWidth - DSButtonGap
+                                                    - DSButtonWidth,
+                                                    DSBottomMargin,
+                                                    DSButtonWidth,
+                                                    DSButtonHeight)]);
   [revert setTitle:@"Revert"];
   [revert setKeyEquivalent:@"\e"];
   [revert setTarget:self];

@@ -9,14 +9,38 @@
 
 #include <math.h>
 
-/* As NBAuthorizationPanel's. */
+/* As NBAuthorizationPanel's; spacing from AppearanceMetrics.h
+   (nextbsd/nextbsd#871). */
 #define ULPanelWidth 460.0
-#define ULPanelMargin 20.0
+#define ULPanelMargin 24.0	/* METRICS_CONTENT_SIDE_MARGIN, METRICS_ICON_TOP */
+#define ULPanelBottom 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
 #define ULIconSize 48.0
 #define ULLabelWidth 120.0
-#define ULTextX (ULPanelMargin + ULIconSize + 16)
-#define ULFieldX (ULTextX + ULLabelWidth + 8)
+#define ULTextX (ULPanelMargin + ULIconSize + 16)	/* METRICS_SPACE_16 */
+#define ULFieldX (ULTextX + ULLabelWidth + 8)	/* METRICS_SPACE_8 */
 #define ULFieldWidth (ULPanelWidth - ULFieldX - ULPanelMargin)
+#define ULTitleHeight 22.0
+#define ULTitleGap 8.0		/* METRICS_TITLE_MESSAGE_GAP */
+#define ULMessageHeight 36.0
+#define ULErrorHeight 18.0
+#define ULLabelGap 8.0		/* METRICS_SPACE_8 */
+#define ULRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define ULGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define ULFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define ULSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define ULButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define ULButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define ULOKWidth 140.0		/* "Change Password" */
+#define ULButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+#define ULFieldStep (ULFieldHeight + ULRowGap)
+/* The panel's top to the first field's bottom: the title, the message,
+   then the fields. */
+#define ULFieldsTop (ULPanelMargin + ULTitleHeight + ULTitleGap \
+                     + ULMessageHeight + ULGroupGap + ULFieldHeight)
+/* The panel's bottom to the last control's bottom: the buttons, then the
+   error line. */
+#define ULButtonsTop (ULPanelBottom + ULButtonHeight + ULGroupGap \
+                      + ULErrorHeight + ULLabelGap)
 
 static NSTextField *
 ULLabel (NSRect frame, NSString *text, NSFont *font)
@@ -51,7 +75,9 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
                                 forWindow:(NSWindow *)window
 {
   ULAccountPanel *p = AUTORELEASE ([[self alloc] init]);
-  CGFloat height = 330, y = height - 104;
+  CGFloat height = ULFieldsTop + 3 * ULFieldStep + ULRowGap + ULSwitchHeight
+                   + ULButtonsTop;
+  CGFloat y = height - ULFieldsTop;
 
   ASSIGN (p->taken, names);
   [p newPanelWithHeight:height title:@"Add a user"
@@ -59,22 +85,22 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
                         @"the password empty for an account without one."];
   p->fullName = [p field:[NSTextField class] label:@"Full name:" y:y];
   [p->fullName setDelegate:p];
-  y -= 32;
+  y -= ULFieldStep;
   p->shortName = [p field:[NSTextField class] label:@"Short name:" y:y];
   [p->shortName setDelegate:p];
-  y -= 32;
+  y -= ULFieldStep;
   p->password = [p field:[NSSecureTextField class] label:@"Password:" y:y];
-  y -= 32;
+  y -= ULFieldStep;
   p->verify = [p field:[NSSecureTextField class] label:@"Verify:" y:y];
-  y -= 32;
+  y -= ULRowGap + ULSwitchHeight;
   p->adminBox = AUTORELEASE ([[NSButton alloc]
                                initWithFrame:NSMakeRect (ULFieldX - 2, y,
                                                          ULFieldWidth + 2,
-                                                         22)]);
+                                                         ULSwitchHeight)]);
   [p->adminBox setButtonType:NSSwitchButton];
   [p->adminBox setTitle:@"Administrator"];
   [[p->panel contentView] addSubview:p->adminBox];
-  [p buttons:@"Create User" y:y - 24];
+  [p buttons:@"Create User" y:y];
 
   if ([p runOver:window first:p->fullName] != NSOKButton)
     return nil;
@@ -92,7 +118,9 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
                          forWindow:(NSWindow *)window
 {
   ULAccountPanel *p = AUTORELEASE ([[self alloc] init]);
-  CGFloat height = askOld ? 262 : 230, y = height - 104;
+  CGFloat height = ULFieldsTop + (askOld ? 2 : 1) * ULFieldStep
+                   + ULButtonsTop;
+  CGFloat y = height - ULFieldsTop;
   NSMutableDictionary *answer;
 
   [p newPanelWithHeight:height
@@ -104,11 +132,11 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
     {
       p->oldPassword = [p field:[NSSecureTextField class]
                           label:@"Old password:" y:y];
-      y -= 32;
+      y -= ULFieldStep;
     }
   p->password = [p field:[NSSecureTextField class] label:@"New password:"
                        y:y];
-  y -= 32;
+  y -= ULFieldStep;
   p->verify = [p field:[NSSecureTextField class] label:@"Verify:" y:y];
   [p buttons:@"Change Password" y:y];
 
@@ -173,9 +201,12 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
   [icon setEditable:NO];
   [[panel contentView] addSubview:icon];
   [[panel contentView] addSubview:
-      ULLabel (NSMakeRect (ULTextX, height - 42, textW, 22), title,
-               [NSFont boldSystemFontOfSize:14])];
-  label = ULLabel (NSMakeRect (ULTextX, height - 80, textW, 36), text,
+      ULLabel (NSMakeRect (ULTextX, height - ULPanelMargin - ULTitleHeight,
+                           textW, ULTitleHeight), title,
+               [NSFont boldSystemFontOfSize:13])];
+  label = ULLabel (NSMakeRect (ULTextX, height - ULPanelMargin - ULTitleHeight
+                               - ULTitleGap - ULMessageHeight, textW,
+                               ULMessageHeight), text,
                    [NSFont systemFontOfSize:[NSFont smallSystemFontSize]]);
   [[label cell] setWraps:YES];
   [[panel contentView] addSubview:label];
@@ -185,30 +216,33 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
 {
   NSTextField *label, *field;
 
-  label = ULLabel (NSMakeRect (ULTextX, y + 2, ULLabelWidth, 20), text, nil);
+  label = ULLabel (NSMakeRect (ULTextX, y + 1, ULLabelWidth, 20), text, nil);
   [label setAlignment:NSRightTextAlignment];
   [[panel contentView] addSubview:label];
   field = AUTORELEASE ([[class alloc]
                          initWithFrame:NSMakeRect (ULFieldX, y, ULFieldWidth,
-                                                   24)]);
+                                                   ULFieldHeight)]);
   [[panel contentView] addSubview:field];
   return field;
 }
 
-/* The error line, then Cancel and the default button. */
+/* The error line under the last control (its bottom at y), then Cancel
+   and the default button. */
 - (void)buttons:(NSString *)ok y:(CGFloat)y
 {
   NSButton *b;
 
-  error = ULLabel (NSMakeRect (ULTextX, y - 26, ULPanelWidth - ULTextX
-                               - ULPanelMargin, 18), @"",
+  error = ULLabel (NSMakeRect (ULTextX, y - ULLabelGap - ULErrorHeight,
+                               ULPanelWidth - ULTextX - ULPanelMargin,
+                               ULErrorHeight), @"",
                    [NSFont systemFontOfSize:[NSFont smallSystemFontSize]]);
   [error setTextColor:[NSColor redColor]];
   [[panel contentView] addSubview:error];
 
   b = AUTORELEASE ([[NSButton alloc]
                      initWithFrame:NSMakeRect (ULPanelWidth - ULPanelMargin
-                                               - 140, 16, 140, 26)]);
+                                               - ULOKWidth, ULPanelBottom,
+                                               ULOKWidth, ULButtonHeight)]);
   [b setTitle:ok];
   [b setKeyEquivalent:@"\r"];
   [b setTarget:self];
@@ -216,7 +250,10 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
   [[panel contentView] addSubview:b];
   b = AUTORELEASE ([[NSButton alloc]
                      initWithFrame:NSMakeRect (ULPanelWidth - ULPanelMargin
-                                               - 252, 16, 100, 26)]);
+                                               - ULOKWidth - ULButtonGap
+                                               - ULButtonWidth, ULPanelBottom,
+                                               ULButtonWidth,
+                                               ULButtonHeight)]);
   [b setTitle:@"Cancel"];
   [b setKeyEquivalent:@"\e"];
   [b setTarget:self];

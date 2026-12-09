@@ -11,14 +11,20 @@
 #include <math.h>
 #include <string.h>
 
-/* Layout, in points. */
-#define DSMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define DSMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define DSTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define DSBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
 #define DSWindowWidth 680.0
 #define DSIconSize 48.0
-#define DSButtonWidth 112.0
-#define DSButtonHeight 28.0
-#define DSButtonGap 8.0
-#define DSRowGap 10.0
+#define DSButtonWidth 112.0	/* >= METRICS_BUTTON_MIN_WIDTH */
+#define DSButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define DSButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+#define DSRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define DSGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define DSBoxInset 16.0		/* METRICS_SPACE_16: a box's edge and content */
+#define DSPopupHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define DSSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
 #define DSArrangementHeight 160.0
 #define DSResolutionRows 6
 #define DSLabelWidth 130.0	/* "Refresh rate:" and the like */
@@ -63,7 +69,7 @@ DSLabel (NSRect frame, NSString *text, NSFont *font)
 static NSTextField *
 DSRowLabel (CGFloat y, NSString *text)
 {
-  NSTextField *label = DSLabel (NSMakeRect (0, y + 3, DSLabelWidth, 20), text,
+  NSTextField *label = DSLabel (NSMakeRect (0, y + 1, DSLabelWidth, 20), text,
                                 nil);
   [label setAlignment:NSRightTextAlignment];
   return label;
@@ -85,7 +91,7 @@ DSGroup (NSString *title, NSView *inner, CGFloat width)
   [box setTitle:title];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (DSBoxInset, DSBoxInset)];
   [box setContentView:inner];
   [box sizeToFit];
   return box;
@@ -100,7 +106,7 @@ DSGroupInnerWidth (void)
   [box setTitle:@"X"];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (DSBoxInset, DSBoxInset)];
   return DSWindowWidth - 2 * DSMargin
     - (400 - NSWidth ([[box contentView] frame]));
 }
@@ -488,24 +494,24 @@ DSParseTime (NSString *text)
                                  [self nightShiftSection:inner],
                                  DSWindowWidth - 2 * DSMargin)];
 
-  height = DSMargin;
+  height = DSTopMargin;
   for (i = 0; i < [sections count]; i++)
-    height += NSHeight ([[sections objectAtIndex:i] frame]) + DSRowGap;
+    height += NSHeight ([[sections objectAtIndex:i] frame]) + DSGroupGap;
   if (note != nil)
     height += 30;
-  height += DSMargin - DSRowGap;
+  height += DSBottomMargin - DSGroupGap;
   height = MAX (height, 120);
 
   content = AUTORELEASE ([[DSFlippedView alloc]
                            initWithFrame:NSMakeRect (0, 0, DSWindowWidth,
                                                      height)]);
-  y = DSMargin;
+  y = DSTopMargin;
   for (i = 0; i < [sections count]; i++)
     {
       NSView *section = [sections objectAtIndex:i];
       [section setFrameOrigin:NSMakePoint (DSMargin, y)];
       [content addSubview:section];
-      y += NSHeight ([section frame]) + DSRowGap;
+      y += NSHeight ([section frame]) + DSGroupGap;
     }
   if (note != nil)
     [content addSubview:DSLabel (NSMakeRect (DSMargin, y,
@@ -549,14 +555,15 @@ DSParseTime (NSString *text)
   y += DSArrangementHeight + DSRowGap;
 
   mirror = AUTORELEASE ([[NSButton alloc]
-                          initWithFrame:NSMakeRect (0, y, 220, 22)]);
+                          initWithFrame:NSMakeRect (0, y, 220,
+                                                    DSSwitchHeight)]);
   [mirror setButtonType:NSSwitchButton];
   [mirror setTitle:@"Mirror Displays"];
   [mirror setState:[self isMirroring] ? NSOnState : NSOffState];
   [mirror setTarget:self];
   [mirror setAction:@selector (toggleMirror:)];
   [view addSubview:mirror];
-  y += 22;
+  y += DSSwitchHeight;
 
   /*
    * Which display the mirrored picture is made for, as macOS's
@@ -567,7 +574,8 @@ DSParseTime (NSString *text)
   if ([self isMirroring])
     {
       NSPopUpButton *optimize = AUTORELEASE ([[NSPopUpButton alloc]
-          initWithFrame:NSMakeRect (DSLabelWidth + 8, y + DSRowGap, 260, 24)
+          initWithFrame:NSMakeRect (DSLabelWidth + 8, y + DSRowGap, 260,
+                                    DSPopupHeight)
               pullsDown:NO]);
       NSUInteger i;
 
@@ -584,7 +592,7 @@ DSParseTime (NSString *text)
       [optimize setTarget:self];
       [optimize setAction:@selector (chooseOptimizeFor:)];
       [view addSubview:optimize];
-      y += 24;
+      y += DSPopupHeight;
     }
 
   [view setFrameSize:NSMakeSize (width, y)];
@@ -614,7 +622,8 @@ DSParseTime (NSString *text)
   if (several)
     {
       NSPopUpButton *choose = AUTORELEASE ([[NSPopUpButton alloc]
-          initWithFrame:NSMakeRect (DSLabelWidth + 8, y, 260, 24) pullsDown:NO]);
+          initWithFrame:NSMakeRect (DSLabelWidth + 8, y, 260, DSPopupHeight)
+              pullsDown:NO]);
 
       [view addSubview:DSRowLabel (y, @"Settings for:")];
       for (i = 0; i < [displays count]; i++)
@@ -628,7 +637,7 @@ DSParseTime (NSString *text)
       [choose setTarget:self];
       [choose setAction:@selector (chooseDisplay:)];
       [view addSubview:choose];
-      y += 24 + DSRowGap + 4;
+      y += DSPopupHeight + DSRowGap;
     }
 
   /* The display: its icon, name, panel, role and size. */
@@ -638,7 +647,7 @@ DSParseTime (NSString *text)
   [icon setImageScaling:NSScaleProportionally];
   [icon setEditable:NO];
   [view addSubview:icon];
-  textX = DSIconSize + 12;
+  textX = DSIconSize + DSRowGap;
   textW = width - textX;
 
   panelText = [NSMutableString stringWithFormat:@"%u x %u pixels",
@@ -667,18 +676,19 @@ DSParseTime (NSString *text)
     looksText = [NSString stringWithFormat:@"%@. %@", roleText, looksText];
 
   [view addSubview:DSLabel (NSMakeRect (textX, y, textW, 20), [display name],
-                            [NSFont boldSystemFontOfSize:14])];
+                            [NSFont boldSystemFontOfSize:13])];
   [view addSubview:DSLabel (NSMakeRect (textX, y + 20, textW, 16), panelText,
                             DSSmallFont ())];
   [view addSubview:DSLabel (NSMakeRect (textX, y + 36, textW, 16), looksText,
                             DSSmallFont ())];
-  y += DSIconSize + DSRowGap + 4;
+  y += DSIconSize + DSRowGap;
 
   /* What it's for: main, extended, or a mirror of another. */
   if (several)
     {
       NSPopUpButton *useAs = AUTORELEASE ([[NSPopUpButton alloc]
-          initWithFrame:NSMakeRect (DSLabelWidth + 8, y, 260, 24) pullsDown:NO]);
+          initWithFrame:NSMakeRect (DSLabelWidth + 8, y, 260, DSPopupHeight)
+              pullsDown:NO]);
 
       [view addSubview:DSRowLabel (y, @"Use as:")];
       [useAs setAutoenablesItems:NO];
@@ -712,7 +722,7 @@ DSParseTime (NSString *text)
       [useAs setTarget:self];
       [useAs setAction:@selector (chooseUseAs:)];
       [view addSubview:useAs];
-      y += 24 + DSRowGap;
+      y += DSPopupHeight + DSRowGap;
     }
 
   /* Looks like: Default for display, then Larger Text ... More Space,
@@ -722,9 +732,9 @@ DSParseTime (NSString *text)
       NSButton *defaultButton;
 
       [view addSubview:DSLabel (NSMakeRect (0, y, 200, 20), @"Looks like:", bold)];
-      y += 24;
+      y += 20 + 8;	/* METRICS_SPACE_8: a heading and its control */
       defaultButton = AUTORELEASE ([[NSButton alloc]
-          initWithFrame:NSMakeRect (0, y, 360, 22)]);
+          initWithFrame:NSMakeRect (0, y, 360, DSSwitchHeight)]);
       [defaultButton setButtonType:NSSwitchButton];
       [defaultButton setTitle:defaultSize != nil
           ? [NSString stringWithFormat:@"Default for display (%@)",
@@ -734,7 +744,7 @@ DSParseTime (NSString *text)
       [defaultButton setTarget:self];
       [defaultButton setAction:@selector (chooseDefault:)];
       [view addSubview:defaultButton];
-      y += 22 + DSRowGap;
+      y += DSSwitchHeight + DSRowGap;
     }
 
   if (showAll && [panelModes count] > 0)
@@ -803,7 +813,8 @@ DSParseTime (NSString *text)
           [table scrollRowToVisible:selectedRow];
         }
       [view addSubview:scroll];
-      [view addSubview:DSLabel (NSMakeRect (336, y, width - 336, 64),
+      [view addSubview:DSLabel (NSMakeRect (320 + DSRowGap, y,
+                                            width - 320 - DSRowGap, 64),
                                 @"The modes the display has, in pixels. "
                                 @"Choosing one runs the display at it.",
                                 DSSmallFont ())];
@@ -867,7 +878,7 @@ DSParseTime (NSString *text)
   if ([panelModes count] > 0)
     {
       NSButton *all = AUTORELEASE ([[NSButton alloc]
-          initWithFrame:NSMakeRect (0, y, 260, 22)]);
+          initWithFrame:NSMakeRect (0, y, 260, DSSwitchHeight)]);
       NSPopUpButton *rates;
       NSMutableArray *list = [NSMutableArray array];
       NSInteger selectedIndex = -1;
@@ -879,7 +890,7 @@ DSParseTime (NSString *text)
       [all setTarget:self];
       [all setAction:@selector (toggleShowAll:)];
       [view addSubview:all];
-      y += 22 + DSRowGap;
+      y += DSSwitchHeight + DSRowGap;
 
       /* The rates of the size the display runs at, highest first. */
       for (i = 0; i < [panelModes count]; i++)
@@ -899,7 +910,8 @@ DSParseTime (NSString *text)
 
       [view addSubview:DSRowLabel (y, @"Refresh rate:")];
       rates = AUTORELEASE ([[NSPopUpButton alloc]
-          initWithFrame:NSMakeRect (DSLabelWidth + 8, y, 160, 24) pullsDown:NO]);
+          initWithFrame:NSMakeRect (DSLabelWidth + 8, y, 160, DSPopupHeight)
+              pullsDown:NO]);
       for (i = 0; i < [list count]; i++)
         {
           unsigned mhz = [[list objectAtIndex:i] unsignedIntValue];
@@ -926,7 +938,7 @@ DSParseTime (NSString *text)
       [rates setTarget:self];
       [rates setAction:@selector (chooseRefresh:)];
       [view addSubview:rates];
-      y += 24;
+      y += DSPopupHeight;
     }
   else
     y -= DSRowGap;
@@ -958,7 +970,7 @@ DSParseTime (NSString *text)
 
   [view addSubview:DSRowLabel (y, @"Night Shift:")];
   popup = AUTORELEASE ([[NSPopUpButton alloc]
-      initWithFrame:NSMakeRect (x, y, 180, 24) pullsDown:NO]);
+      initWithFrame:NSMakeRect (x, y, 180, DSPopupHeight) pullsDown:NO]);
   [popup addItemWithTitle:@"Off"];
   [[popup lastItem] setRepresentedObject:@"Off"];
   [popup addItemWithTitle:@"On"];
@@ -974,7 +986,7 @@ DSParseTime (NSString *text)
   [popup setTarget:self];
   [popup setAction:@selector (chooseNightShift:)];
   [view addSubview:popup];
-  y += 24 + DSRowGap;
+  y += DSPopupHeight + DSRowGap;
 
   if ([popup indexOfSelectedItem] == 2)
     {
@@ -986,29 +998,29 @@ DSParseTime (NSString *text)
 
       [view addSubview:DSRowLabel (y, @"From:")];
       field = AUTORELEASE ([[NSTextField alloc]
-                             initWithFrame:NSMakeRect (x, y + 1, 64, 22)]);
+                             initWithFrame:NSMakeRect (x, y, 64, DSPopupHeight)]);
       [field setStringValue:from];
       [[field cell] setSendsActionOnEndEditing:YES];
       [field setTarget:self];
       [field setAction:@selector (setScheduleFrom:)];
       [view addSubview:field];
-      [view addSubview:DSLabel (NSMakeRect (x + 72, y + 3, 24, 20), @"to", nil)];
+      [view addSubview:DSLabel (NSMakeRect (x + 72, y + 1, 24, 20), @"to", nil)];
       field = AUTORELEASE ([[NSTextField alloc]
-                             initWithFrame:NSMakeRect (x + 100, y + 1, 64, 22)]);
+                             initWithFrame:NSMakeRect (x + 100, y, 64, DSPopupHeight)]);
       [field setStringValue:to];
       [[field cell] setSendsActionOnEndEditing:YES];
       [field setTarget:self];
       [field setAction:@selector (setScheduleTo:)];
       [view addSubview:field];
-      [view addSubview:DSLabel (NSMakeRect (x + 172, y + 3, width - x - 172, 20),
+      [view addSubview:DSLabel (NSMakeRect (x + 172, y + 1, width - x - 172, 20),
                                 @"24-hour time", DSSmallFont ())];
-      y += 24 + DSRowGap;
+      y += DSPopupHeight + DSRowGap;
     }
 
   /* Less Warm at the left: the slider runs the other way from kelvin. */
   [view addSubview:DSRowLabel (y, @"Colour temperature:")];
   slider = AUTORELEASE ([[NSSlider alloc]
-                          initWithFrame:NSMakeRect (x, y + 2, 300, 20)]);
+                          initWithFrame:NSMakeRect (x, y + 1, 300, 20)]);
   [slider setMinValue:DSWarmest];
   [slider setMaxValue:DSCoolest];
   [slider setDoubleValue:(DSWarmest + DSCoolest) - kelvin];
@@ -1016,7 +1028,7 @@ DSParseTime (NSString *text)
   [slider setTarget:self];
   [slider setAction:@selector (setWarmth:)];
   [view addSubview:slider];
-  y += 24;
+  y += 22;
   less = DSLabel (NSMakeRect (x, y, 100, 16), @"Less Warm", DSSmallFont ());
   more = DSLabel (NSMakeRect (x + 200, y, 100, 16), @"More Warm", DSSmallFont ());
   [more setAlignment:NSRightTextAlignment];

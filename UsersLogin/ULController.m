@@ -8,17 +8,31 @@
 #import "NBSettingsHelper.h"
 #import <GNUstepBase/GNUstep.h>
 
-/* Layout, in points, as Date & Time's. */
-#define ULMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871), as
+   Date & Time's. */
+#define ULMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define ULTabTopMargin 12.0	/* METRICS_SPACE_12: a tab view and the top */
+#define ULBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define ULTabInset 16.0		/* METRICS_SPACE_16: a tab's edge and content */
 #define ULWindowWidth 560.0
-#define ULTabHeight 340.0
+#define ULTabHeight 344.0
 #define ULLabelWidth 170.0
-#define ULFieldX (ULLabelWidth + 8)
-#define ULRowGap 10.0
-#define ULButtonWidth 100.0
-#define ULButtonHeight 26.0
+#define ULFieldX (ULLabelWidth + 8)	/* METRICS_SPACE_8 */
+#define ULRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define ULGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define ULFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define ULSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define ULSwitchStep 20.0	/* METRICS_RADIO_BUTTON_LINE_SPACING */
+#define ULButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define ULButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define ULButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+/* The bottom row is the lock's 30 high; its buttons sit centred in it, so
+   they end METRICS_CONTENT_BOTTOM_MARGIN from the window's bottom. */
+#define ULRowHeight 30.0
+#define ULButtonInset ((ULRowHeight - ULButtonHeight) / 2)
 /* The lock and its sentence, beside Defaults and Revert. */
-#define ULLockWidth (ULWindowWidth - 2 * ULMargin - 2 * ULButtonWidth - 16)
+#define ULLockWidth (ULWindowWidth - 2 * ULMargin - 2 * ULButtonWidth \
+                     - 2 * ULButtonGap)
 
 static NSString *const ULRight = @"org.nextbsd.settings.users";
 static NSString *const ULOwnPasswordRight
@@ -54,7 +68,7 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
 static NSTextField *
 ULRowLabel (CGFloat y, NSString *text)
 {
-  NSTextField *label = ULLabel (NSMakeRect (0, y + 3, ULLabelWidth, 20), text,
+  NSTextField *label = ULLabel (NSMakeRect (0, y + 1, ULLabelWidth, 20), text,
                                 nil);
   [label setAlignment:NSRightTextAlignment];
   return label;
@@ -146,7 +160,7 @@ enum
 
   auth = RETAIN ([NBAuthorization authorizationWithRight:ULRight]);
   lockView = [[NBLockView alloc]
-                initWithFrame:NSMakeRect (0, 0, ULLockWidth, 30)
+                initWithFrame:NSMakeRect (0, 0, ULLockWidth, ULRowHeight)
                 authorization:auth
                        reason:ULReason];
   [lockView setDelegate:self];
@@ -159,7 +173,8 @@ enum
   originalNameFields = [options showNameFields];
   originalPowerButtons = [options showPowerButtons];
 
-  height = ULMargin + ULTabHeight + ULRowGap + 30 + ULMargin;
+  height = ULTabTopMargin + ULTabHeight + ULGroupGap + ULRowHeight
+           + ULBottomMargin - ULButtonInset;
   window = [[NSWindow alloc]
       initWithContentRect:NSMakeRect (200, 200, ULWindowWidth, height)
                 styleMask:NSTitledWindowMask | NSClosableWindowMask
@@ -174,7 +189,7 @@ enum
                            initWithFrame:NSMakeRect (0, 0, ULWindowWidth,
                                                      height)]);
   tabView = AUTORELEASE ([[NSTabView alloc]
-                           initWithFrame:NSMakeRect (ULMargin, ULMargin,
+                           initWithFrame:NSMakeRect (ULMargin, ULTabTopMargin,
                                                      ULWindowWidth
                                                      - 2 * ULMargin,
                                                      ULTabHeight)]);
@@ -193,7 +208,8 @@ enum
 
   bottom = [self bottomRow];
   [bottom setFrameOrigin:NSMakePoint (ULMargin,
-                                      ULMargin + ULTabHeight + ULRowGap)];
+                                      ULTabTopMargin + ULTabHeight
+                                      + ULGroupGap)];
   [content addSubview:bottom];
   [window setContentView:content];
 
@@ -299,7 +315,7 @@ enum
 {
   ULFlippedView *view = AUTORELEASE ([[ULFlippedView alloc]
                                        initWithFrame:frame]);
-  CGFloat width = NSWidth (frame) - 2 * ULMargin, y = ULMargin - 6;
+  CGFloat width = NSWidth (frame) - 2 * ULTabInset, y = ULTabInset - 6;
   NSScrollView *scroll;
   NSTableColumn *column;
   NSString *const ids[] = { @"fullName", @"name", @"kind" };
@@ -308,7 +324,7 @@ enum
   int i;
 
   scroll = AUTORELEASE ([[NSScrollView alloc]
-                          initWithFrame:NSMakeRect (ULMargin, y, width,
+                          initWithFrame:NSMakeRect (ULTabInset, y, width,
                                                     170)]);
   [scroll setHasVerticalScroller:YES];
   [scroll setBorderType:NSBezelBorder];
@@ -331,27 +347,28 @@ enum
   [view addSubview:scroll];
   y += 170 + ULRowGap;
 
-  addButton = ULButton (NSMakeRect (ULMargin, y, 110, ULButtonHeight),
+  addButton = ULButton (NSMakeRect (ULTabInset, y, 110, ULButtonHeight),
                         @"Add User…", -1, self, @selector (addUser:));
   [view addSubview:addButton];
-  deleteButton = ULButton (NSMakeRect (ULMargin + 118, y, 110,
+  deleteButton = ULButton (NSMakeRect (ULTabInset + 110 + ULButtonGap, y,
+                                       110,
                                        ULButtonHeight),
                            @"Delete…", -1, self, @selector (deleteUser:));
   [view addSubview:deleteButton];
-  passwordButton = ULButton (NSMakeRect (ULMargin + width - 160, y, 160,
+  passwordButton = ULButton (NSMakeRect (ULTabInset + width - 160, y, 160,
                                          ULButtonHeight),
                              @"Change Password…", -1, self,
                              @selector (changePassword:));
   [view addSubview:passwordButton];
   y += ULButtonHeight + ULRowGap;
 
-  adminButton = ULButton (NSMakeRect (ULMargin, y, width, 22),
+  adminButton = ULButton (NSMakeRect (ULTabInset, y, width, ULSwitchHeight),
                           @"Allow this user to administer this computer",
                           NSSwitchButton, self, @selector (toggleAdmin:));
   [view addSubview:adminButton];
-  y += 22 + ULRowGap;
+  y += ULSwitchHeight + ULRowGap;
 
-  userNote = ULLabel (NSMakeRect (ULMargin, y, width, 48), nil,
+  userNote = ULLabel (NSMakeRect (ULTabInset, y, width, 48), nil,
                       ULSmallFont ());
   [[userNote cell] setWraps:YES];
   [view addSubview:userNote];
@@ -362,47 +379,47 @@ enum
 {
   ULFlippedView *view = AUTORELEASE ([[ULFlippedView alloc]
                                        initWithFrame:frame]);
-  CGFloat width = NSWidth (frame) - 2 * ULMargin, y = ULMargin;
+  CGFloat width = NSWidth (frame) - 2 * ULTabInset, y = ULTabInset;
 
   [view addSubview:ULRowLabel (y, @"Automatic login:")];
   autoLoginPopup = AUTORELEASE ([[NSPopUpButton alloc]
                                   initWithFrame:NSMakeRect (ULFieldX, y, 220,
-                                                            24)
+                                                            ULFieldHeight)
                                       pullsDown:NO]);
   [autoLoginPopup setAutoenablesItems:NO];
   [autoLoginPopup setTarget:self];
   [autoLoginPopup setAction:@selector (chooseAutoLogin:)];
   [view addSubview:autoLoginPopup];
-  y += 24 + 4;
+  y += ULFieldHeight + 4;
   autoLoginNote = ULLabel (NSMakeRect (ULFieldX, y, width - ULFieldX
-                                       + ULMargin, 32),
+                                       + ULTabInset, 32),
                            @"Only an account without a password can log in "
                            @"automatically.", ULSmallFont ());
   [[autoLoginNote cell] setWraps:YES];
   [view addSubview:autoLoginNote];
-  y += 32 + 2 * ULRowGap;
+  y += 32 + ULGroupGap;
 
   [view addSubview:ULRowLabel (y - 2, @"Display login window as:")];
-  listButton = ULButton (NSMakeRect (ULFieldX, y, 240, 22),
+  listButton = ULButton (NSMakeRect (ULFieldX, y, 240, ULSwitchHeight),
                          @"List of users", NSRadioButton, self,
                          @selector (chooseLoginWindow:));
   [view addSubview:listButton];
-  y += 22 + 4;
-  fieldsButton = ULButton (NSMakeRect (ULFieldX, y, 240, 22),
+  y += ULSwitchStep;
+  fieldsButton = ULButton (NSMakeRect (ULFieldX, y, 240, ULSwitchHeight),
                            @"Name and password", NSRadioButton, self,
                            @selector (chooseLoginWindow:));
   [view addSubview:fieldsButton];
-  y += 22 + 2 * ULRowGap;
+  y += ULSwitchHeight + ULGroupGap;
 
   powerButton = ULButton (NSMakeRect (ULFieldX, y, width - ULFieldX
-                                      + ULMargin, 22),
+                                      + ULTabInset, ULSwitchHeight),
                           @"Show the Restart and Shut Down buttons",
                           NSSwitchButton, self,
                           @selector (chooseLoginWindow:));
   [view addSubview:powerButton];
-  y += 22 + 3 * ULRowGap;
+  y += ULSwitchHeight + ULGroupGap;
 
-  optionsNote = ULLabel (NSMakeRect (ULMargin, y, width, 32),
+  optionsNote = ULLabel (NSMakeRect (ULTabInset, y, width, 32),
                          @"Login options take effect the next time the "
                          @"login window opens.", ULSmallFont ());
   [[optionsNote cell] setWraps:YES];
@@ -416,14 +433,15 @@ enum
   CGFloat width = ULWindowWidth - 2 * ULMargin;
   ULFlippedView *row = AUTORELEASE ([[ULFlippedView alloc]
                                       initWithFrame:NSMakeRect (0, 0, width,
-                                                                30)]);
+                                                                ULRowHeight)]);
 
   [lockView setFrameOrigin:NSMakePoint (0, 0)];
   [row addSubview:lockView];
-  [row addSubview:ULButton (NSMakeRect (width - ULButtonWidth, 2,
+  [row addSubview:ULButton (NSMakeRect (width - ULButtonWidth, ULButtonInset,
                                         ULButtonWidth, ULButtonHeight),
                             @"Revert", -1, self, @selector (revert:))];
-  [row addSubview:ULButton (NSMakeRect (width - 2 * ULButtonWidth - 8, 2,
+  [row addSubview:ULButton (NSMakeRect (width - 2 * ULButtonWidth
+                                        - ULButtonGap, ULButtonInset,
                                         ULButtonWidth, ULButtonHeight),
                             @"Defaults", -1, self,
                             @selector (useDefaults:))];

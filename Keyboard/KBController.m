@@ -16,12 +16,19 @@
    <notify.h> needs headers that aren't installed. */
 extern uint32_t notify_post (const char *name);
 
-/* Layout, in points. */
-#define KBMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define KBMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define KBTabTopMargin 12.0	/* METRICS_SPACE_12: a tab view and the top */
+#define KBBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
 #define KBWindowWidth 600.0
-#define KBButtonWidth 112.0
-#define KBButtonHeight 28.0
-#define KBRowGap 10.0
+#define KBButtonWidth 112.0	/* >= METRICS_BUTTON_MIN_WIDTH */
+#define KBButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define KBButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+#define KBRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define KBGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define KBBoxInset 16.0		/* METRICS_SPACE_16: a box's edge and content */
+#define KBPopupHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define KBSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
 #define KBLabelWidth 150.0	/* "Delay until repeat:" and the like */
 #define KBSourceRows 4
 
@@ -89,7 +96,7 @@ KBLabel (NSRect frame, NSString *text, NSFont *font)
 static NSTextField *
 KBRowLabel (CGFloat y, NSString *text)
 {
-  NSTextField *label = KBLabel (NSMakeRect (0, y + 3, KBLabelWidth, 20), text,
+  NSTextField *label = KBLabel (NSMakeRect (0, y + 1, KBLabelWidth, 20), text,
                                 nil);
   [label setAlignment:NSRightTextAlignment];
   return label;
@@ -120,7 +127,7 @@ KBGroup (NSString *title, NSView *inner, CGFloat width)
   [box setTitle:title];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (KBBoxInset, KBBoxInset)];
   [box setContentView:inner];
   [box sizeToFit];
   return box;
@@ -135,7 +142,7 @@ KBGroupInnerWidth (CGFloat width)
   [box setTitle:@"X"];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (KBBoxInset, KBBoxInset)];
   return width - (400 - NSWidth ([[box contentView] frame]));
 }
 
@@ -564,8 +571,8 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   for (i = 0; i < [tabs count]; i++)
     pageHeight = MAX (pageHeight, NSHeight ([[tabs objectAtIndex:i] frame]));
 
-  bottom = KBMargin + KBButtonHeight + KBRowGap;
-  height = bottom + pageHeight + insetH + KBMargin - 6;
+  bottom = KBBottomMargin + KBButtonHeight + KBGroupGap;
+  height = bottom + pageHeight + insetH + KBTabTopMargin;
   window = [[NSWindow alloc]
       initWithContentRect:NSMakeRect (200, 200, KBWindowWidth, height)
                 styleMask:NSTitledWindowMask | NSClosableWindowMask
@@ -594,16 +601,17 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
     }
   [content addSubview:tabView];
 
-  statusLabel = KBLabel (NSMakeRect (KBMargin, KBMargin + 4,
+  statusLabel = KBLabel (NSMakeRect (KBMargin, KBBottomMargin,
                                      KBWindowWidth - 2 * KBMargin
-                                     - 2 * KBButtonWidth - 16, 20),
+                                     - 2 * KBButtonWidth - 2 * KBButtonGap,
+                                     20),
                          @"", KBSmallFont ());
   [content addSubview:statusLabel];
 
   revertButton = AUTORELEASE ([[NSButton alloc]
                                 initWithFrame:NSMakeRect (KBWindowWidth - KBMargin
                                                           - KBButtonWidth,
-                                                          KBMargin,
+                                                          KBBottomMargin,
                                                           KBButtonWidth,
                                                           KBButtonHeight)]);
   [revertButton setTitle:@"Revert"];
@@ -615,8 +623,8 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
                                   initWithFrame:NSMakeRect (KBWindowWidth
                                                             - KBMargin
                                                             - 2 * KBButtonWidth
-                                                            - 8,
-                                                            KBMargin,
+                                                            - KBButtonGap,
+                                                            KBBottomMargin,
                                                             KBButtonWidth,
                                                             KBButtonHeight)]);
   [defaultsButton setTitle:@"Defaults"];
@@ -631,23 +639,23 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   KBFlippedView *view = AUTORELEASE ([[KBFlippedView alloc]
                                        initWithFrame:NSMakeRect (0, 0, width,
                                                                  10)]);
-  CGFloat y = 12;
+  CGFloat y = KBBoxInset;
   NSUInteger i;
 
   for (i = 0; i < [groups count]; i++)
     {
       NSView *group = [groups objectAtIndex:i];
-      [group setFrameOrigin:NSMakePoint (12, y)];
+      [group setFrameOrigin:NSMakePoint (KBBoxInset, y)];
       [view addSubview:group];
-      y += NSHeight ([group frame]) + KBRowGap;
+      y += NSHeight ([group frame]) + KBGroupGap;
     }
-  [view setFrameSize:NSMakeSize (width, y + 2)];
+  [view setFrameSize:NSMakeSize (width, y - KBGroupGap + KBBoxInset)];
   return view;
 }
 
 - (NSView *)inputSourcesTab:(CGFloat)width
 {
-  CGFloat groupWidth = width - 24;
+  CGFloat groupWidth = width - 2 * KBBoxInset;
   CGFloat inner = KBGroupInnerWidth (groupWidth);
   KBFlippedView *list, *switching;
   NSScrollView *scroll;
@@ -740,21 +748,23 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   switching = AUTORELEASE ([[KBFlippedView alloc]
                              initWithFrame:NSMakeRect (0, 0, inner, 10)]);
   [switching addSubview:KBRowLabel (y, @"Switch layouts with:")];
-  shortcutPopup = KBPopUp (NSMakeRect (KBLabelWidth + 8, y, 200, 24),
+  shortcutPopup = KBPopUp (NSMakeRect (KBLabelWidth + 8, y, 200,
+                                       KBPopupHeight),
                            KBShortcutTitles, KBCount (KBShortcutValues), self,
                            @selector (chooseShortcut:));
   [switching addSubview:shortcutPopup];
-  y += 24 + KBRowGap;
+  y += KBPopupHeight + KBRowGap;
   showMenuSwitch = AUTORELEASE ([[NSButton alloc]
                                   initWithFrame:NSMakeRect (KBLabelWidth + 8, y,
                                                             inner - KBLabelWidth
-                                                            - 8, 22)]);
+                                                            - 8,
+                                                            KBSwitchHeight)]);
   [showMenuSwitch setButtonType:NSSwitchButton];
   [showMenuSwitch setTitle:@"Show Input menu in Dock"];
   [showMenuSwitch setTarget:self];
   [showMenuSwitch setAction:@selector (toggleShowMenu:)];
   [switching addSubview:showMenuSwitch];
-  y += 22 + 2;
+  y += KBSwitchHeight + 2;
   [switching addSubview:KBHelp (NSMakeRect (KBLabelWidth + 8 + 20, y,
                                             inner - KBLabelWidth - 28, 18),
                                 @"It shows when there are two layouts or "
@@ -771,7 +781,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
 
 - (NSView *)keyboardTab:(CGFloat)width
 {
-  CGFloat groupWidth = width - 24;
+  CGFloat groupWidth = width - 2 * KBBoxInset;
   CGFloat inner = KBGroupInnerWidth (groupWidth);
   CGFloat sliderX = KBLabelWidth + 8, sliderW = inner - sliderX - 70;
   KBFlippedView *repeat, *modifiers;
@@ -816,32 +826,35 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
 
   [repeat addSubview:KBRowLabel (y, @"Try it:")];
   tryField = AUTORELEASE ([[NSTextField alloc]
-                            initWithFrame:NSMakeRect (sliderX, y, sliderW, 24)]);
+                            initWithFrame:NSMakeRect (sliderX, y, sliderW,
+                                                      KBPopupHeight)]);
   [[tryField cell] setPlaceholderString:@"Hold down a key here"];
   [repeat addSubview:tryField];
-  y += 24;
+  y += KBPopupHeight;
   [repeat setFrameSize:NSMakeSize (inner, y)];
 
   y = 0;
   modifiers = AUTORELEASE ([[KBFlippedView alloc]
                              initWithFrame:NSMakeRect (0, 0, inner, 10)]);
   [modifiers addSubview:KBRowLabel (y, @"Caps Lock key:")];
-  capsPopup = KBPopUp (NSMakeRect (sliderX, y, 160, 24), KBCapsTitles,
+  capsPopup = KBPopUp (NSMakeRect (sliderX, y, 160, KBPopupHeight),
+                       KBCapsTitles,
                        KBCount (KBCapsOptions), self, @selector (chooseCaps:));
   [modifiers addSubview:capsPopup];
-  capsNote = KBLabel (NSMakeRect (sliderX + 168, y + 4, inner - sliderX - 168,
+  capsNote = KBLabel (NSMakeRect (sliderX + 168, y + 2, inner - sliderX - 168,
                                   18), @"", KBSmallFont ());
   [modifiers addSubview:capsNote];
-  y += 24 + KBRowGap;
+  y += KBPopupHeight + KBRowGap;
   swapSwitch = AUTORELEASE ([[NSButton alloc]
                               initWithFrame:NSMakeRect (sliderX, y,
-                                                        inner - sliderX, 22)]);
+                                                        inner - sliderX,
+                                                        KBSwitchHeight)]);
   [swapSwitch setButtonType:NSSwitchButton];
   [swapSwitch setTitle:@"Swap Command and Option"];
   [swapSwitch setTarget:self];
   [swapSwitch setAction:@selector (toggleSwap:)];
   [modifiers addSubview:swapSwitch];
-  y += 22 + 2;
+  y += KBSwitchHeight + 2;
   [modifiers addSubview:KBHelp (NSMakeRect (sliderX + 20, y,
                                             inner - sliderX - 20, 30),
                                 @"For PC keyboards: the Alt key beside the "
@@ -859,7 +872,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
 
 - (NSView *)shortcutsTab:(CGFloat)width
 {
-  CGFloat groupWidth = width - 24;
+  CGFloat groupWidth = width - 2 * KBBoxInset;
   CGFloat inner = KBGroupInnerWidth (groupWidth);
   KBFlippedView *view;
   NSScrollView *scroll;
