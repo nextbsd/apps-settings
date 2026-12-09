@@ -10,13 +10,20 @@
 #include <math.h>
 #include <string.h>
 
-/* Layout, in points. */
-#define MSMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define MSMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define MSTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define MSBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
 #define MSWindowWidth 560.0
 #define MSIconSize 48.0
-#define MSButtonWidth 96.0
-#define MSButtonHeight 28.0
-#define MSRowGap 10.0
+#define MSButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define MSButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define MSButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+#define MSRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define MSGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define MSBoxInset 16.0		/* METRICS_SPACE_16: a box's edge and content */
+#define MSSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define MSRadioLine 20.0	/* METRICS_RADIO_BUTTON_LINE_SPACING */
 #define MSLabelWidth 150.0	/* "Double-click speed:" and the like */
 #define MSSliderWidth 260.0
 #define MSIndent 20.0		/* a caption or option under a switch */
@@ -98,7 +105,7 @@ MSLabel (NSRect frame, NSString *text, NSFont *font)
 static NSTextField *
 MSRowLabel (CGFloat y, NSString *text)
 {
-  NSTextField *label = MSLabel (NSMakeRect (0, y + 3, MSLabelWidth, 20), text,
+  NSTextField *label = MSLabel (NSMakeRect (0, y + 1, MSLabelWidth, 20), text,
                                 nil);
   [label setAlignment:NSRightTextAlignment];
   return label;
@@ -132,7 +139,7 @@ MSGroup (NSString *title, NSView *inner, CGFloat width)
   [box setTitle:title];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (MSBoxInset, MSBoxInset)];
   [box setContentView:inner];
   [box sizeToFit];
   return box;
@@ -147,7 +154,7 @@ MSGroupInnerWidth (void)
   [box setTitle:@"X"];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (MSBoxInset, MSBoxInset)];
   return MSWindowWidth - 2 * MSMargin
     - (400 - NSWidth ([[box contentView] frame]));
 }
@@ -174,7 +181,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   CGFloat x = MSLabelWidth + 8;
   NSSlider *slider = AUTORELEASE ([[NSSlider alloc]
-                                    initWithFrame:NSMakeRect (x, y + 2,
+                                    initWithFrame:NSMakeRect (x, y + 1,
                                                               MSSliderWidth,
                                                               20)]);
   NSTextField *right;
@@ -384,24 +391,24 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
         }
     }
 
-  height = MSMargin;
+  height = MSTopMargin;
   for (i = 0; i < [sections count]; i++)
-    height += NSHeight ([[sections objectAtIndex:i] frame]) + MSRowGap;
+    height += NSHeight ([[sections objectAtIndex:i] frame]) + MSGroupGap;
   if (note != nil)
     height += 30;
-  height += MSMargin - MSRowGap;
+  height += MSBottomMargin - MSGroupGap;
   height = MAX (height, 120);
 
   content = AUTORELEASE ([[MSFlippedView alloc]
                            initWithFrame:NSMakeRect (0, 0, MSWindowWidth,
                                                      height)]);
-  y = MSMargin;
+  y = MSTopMargin;
   for (i = 0; i < [sections count]; i++)
     {
       NSView *section = [sections objectAtIndex:i];
       [section setFrameOrigin:NSMakePoint (MSMargin, y)];
       [content addSubview:section];
-      y += NSHeight ([section frame]) + MSRowGap;
+      y += NSHeight ([section frame]) + MSGroupGap;
     }
   if (note != nil)
     [content addSubview:MSLabel (NSMakeRect (MSMargin, y,
@@ -428,7 +435,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
                                                                  MSIconSize)]);
   NSArray *mice = [self mice];
   NSImageView *icon;
-  CGFloat x = MSIconSize + 12;
+  CGFloat x = MSIconSize + MSRowGap;
   NSString *title, *detail;
 
   icon = AUTORELEASE ([[NSImageView alloc]
@@ -450,7 +457,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
       detail = [mice componentsJoinedByString:@", "];
     }
   [view addSubview:MSLabel (NSMakeRect (x, 4, width - x, 20), title,
-                            [NSFont boldSystemFontOfSize:14])];
+                            [NSFont boldSystemFontOfSize:13])];
   [view addSubview:MSLabel (NSMakeRect (x, 26, width - x, 16), detail,
                             MSSmallFont ())];
   return view;
@@ -473,11 +480,12 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
                     @"Slow", @"Fast", self, @selector (setTrackingSpeed:));
   y += MSRowGap;
 
-  [view addSubview:MSSwitch (NSMakeRect (x, y, 300, 22), @"Pointer acceleration",
+  [view addSubview:MSSwitch (NSMakeRect (x, y, 300, MSSwitchHeight),
+                             @"Pointer acceleration",
                              [profile caseInsensitiveCompare:@"flat"]
                                != NSOrderedSame,
                              self, @selector (toggleAcceleration:))];
-  y += 22;
+  y += MSSwitchHeight;
   y += MSAddNote (view, x + MSIndent, y, width - x - MSIndent,
                   @"The pointer goes further when the mouse moves faster. "
                   @"Off, it goes the same distance however fast.", 30);
@@ -487,12 +495,12 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   cell = AUTORELEASE ([[NSButtonCell alloc] init]);
   [cell setButtonType:NSRadioButton];
   primary = AUTORELEASE ([[NSMatrix alloc]
-                           initWithFrame:NSMakeRect (x, y + 1, 160, 22)
+                           initWithFrame:NSMakeRect (x, y + 1, 160, MSSwitchHeight)
                                     mode:NSRadioModeMatrix
                                prototype:cell
                             numberOfRows:1
                          numberOfColumns:2]);
-  [primary setCellSize:NSMakeSize (80, 22)];
+  [primary setCellSize:NSMakeSize (80, MSSwitchHeight)];
   [[primary cellAtRow:0 column:0] setTitle:@"Left"];
   [[primary cellAtRow:0 column:1] setTitle:@"Right"];
   [primary selectCellAtRow:0
@@ -500,7 +508,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   [primary setTarget:self];
   [primary setAction:@selector (choosePrimaryButton:)];
   [view addSubview:primary];
-  y += 24;
+  y += MSRadioLine + 2;
   y += MSAddNote (view, x, y, width - x,
                   @"Right swaps the buttons of the trackpad too.", 16);
   y += MSRowGap;
@@ -522,10 +530,11 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   double speed = [settings doubleForKey:@"ScrollSpeed"];
   CGFloat x = MSLabelWidth + 8, y = 0;
 
-  [view addSubview:MSSwitch (NSMakeRect (x, y, 300, 22), @"Natural scrolling",
+  [view addSubview:MSSwitch (NSMakeRect (x, y, 300, MSSwitchHeight),
+                             @"Natural scrolling",
                              [settings boolForKey:@"NaturalScrolling"], self,
                              @selector (toggleNaturalScrolling:))];
-  y += 22;
+  y += MSSwitchHeight;
   y += MSAddNote (view, x + MSIndent, y, width - x - MSIndent,
                   @"Content follows the wheel, as it follows your fingers on "
                   @"a trackpad.", 30);
@@ -552,7 +561,8 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   NSButton *button;
 
   button = AUTORELEASE ([[NSButton alloc]
-      initWithFrame:NSMakeRect (width - 2 * MSButtonWidth - 8, 0, MSButtonWidth,
+      initWithFrame:NSMakeRect (width - 2 * MSButtonWidth - MSButtonGap, 0,
+                                MSButtonWidth,
                                 MSButtonHeight)]);
   [button setTitle:@"Defaults"];
   [button setTarget:self];

@@ -10,18 +10,32 @@
 #include <errno.h>
 #include <string.h>
 
-/* Layout, in points, as Date & Time's. */
-#define LRMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871), as
+   Date & Time's. */
+#define LRMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define LRTabTopMargin 12.0	/* METRICS_SPACE_12: a tab view and the top */
+#define LRBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define LRTabInset 16.0		/* METRICS_SPACE_16: a tab's edge and content */
+#define LRBoxInset 16.0		/* METRICS_SPACE_16: a box's edge and content */
 #define LRWindowWidth 560.0
-#define LRTabHeight 420.0
+#define LRTabHeight 462.0
 #define LRLabelWidth 150.0
-#define LRFieldX (LRLabelWidth + 8)
-#define LRRowGap 10.0
-#define LRButtonWidth 100.0
-#define LRButtonHeight 26.0
+#define LRFieldX (LRLabelWidth + 8)	/* METRICS_SPACE_8 */
+#define LRRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define LRGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define LRFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define LRSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define LRButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define LRButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define LRButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
 #define LRLanguageRows 9
+/* The bottom row is the lock's 30 high; its buttons sit centred in it, so
+   they end METRICS_CONTENT_BOTTOM_MARGIN from the window's bottom. */
+#define LRRowHeight 30.0
+#define LRButtonInset ((LRRowHeight - LRButtonHeight) / 2)
 /* The lock and its sentence, beside Defaults and Revert. */
-#define LRLockWidth (LRWindowWidth - 2 * LRMargin - 2 * LRButtonWidth - 16)
+#define LRLockWidth (LRWindowWidth - 2 * LRMargin - 2 * LRButtonWidth \
+                     - 2 * LRButtonGap)
 
 static NSString *const LRRight = @"org.nextbsd.settings.locale";
 static NSString *const LRReason = @"change the system language";
@@ -78,7 +92,7 @@ LRLabel (NSRect frame, NSString *text, NSFont *font)
 static NSTextField *
 LRRowLabel (CGFloat y, NSString *text)
 {
-  NSTextField *label = LRLabel (NSMakeRect (0, y + 3, LRLabelWidth, 20), text,
+  NSTextField *label = LRLabel (NSMakeRect (0, y + 1, LRLabelWidth, 20), text,
                                 nil);
   [label setAlignment:NSRightTextAlignment];
   return label;
@@ -194,7 +208,7 @@ LRSetField (char *field, NSString *value)
 
   auth = RETAIN ([NBAuthorization authorizationWithRight:LRRight]);
   lockView = [[NBLockView alloc]
-                initWithFrame:NSMakeRect (0, 0, LRLockWidth, 30)
+                initWithFrame:NSMakeRect (0, 0, LRLockWidth, LRRowHeight)
                 authorization:auth
                        reason:LRReason];
   [lockView setDelegate:self];
@@ -207,7 +221,8 @@ LRSetField (char *field, NSString *value)
   originalLogin = login;
   ASSIGN (originalSystemLang, systemLang);
 
-  height = LRMargin + LRTabHeight + LRRowGap + 30 + LRMargin;
+  height = LRTabTopMargin + LRTabHeight + LRGroupGap + LRRowHeight
+           + LRBottomMargin - LRButtonInset;
   window = [[NSWindow alloc]
       initWithContentRect:NSMakeRect (200, 200, LRWindowWidth, height)
                 styleMask:NSTitledWindowMask | NSClosableWindowMask
@@ -222,7 +237,7 @@ LRSetField (char *field, NSString *value)
                            initWithFrame:NSMakeRect (0, 0, LRWindowWidth,
                                                      height)]);
   tabView = AUTORELEASE ([[NSTabView alloc]
-                           initWithFrame:NSMakeRect (LRMargin, LRMargin,
+                           initWithFrame:NSMakeRect (LRMargin, LRTabTopMargin,
                                                      LRWindowWidth
                                                      - 2 * LRMargin,
                                                      LRTabHeight)]);
@@ -245,7 +260,8 @@ LRSetField (char *field, NSString *value)
 
   bottom = [self bottomRow];
   [bottom setFrameOrigin:NSMakePoint (LRMargin,
-                                      LRMargin + LRTabHeight + LRRowGap)];
+                                      LRTabTopMargin + LRTabHeight
+                                      + LRGroupGap)];
   [content addSubview:bottom];
   [window setContentView:content];
 
@@ -453,21 +469,21 @@ LRSetField (char *field, NSString *value)
 {
   LRFlippedView *view = AUTORELEASE ([[LRFlippedView alloc]
                                        initWithFrame:frame]);
-  CGFloat width = NSWidth (frame) - 2 * LRMargin, y = LRMargin;
+  CGFloat width = NSWidth (frame) - 2 * LRTabInset, y = LRTabInset;
   NSScrollView *scroll;
   NSTableColumn *column;
   NSSize size;
   CGFloat rowHeight;
 
-  [view addSubview:LRLabel (NSMakeRect (LRMargin, y, width, 20),
+  [view addSubview:LRLabel (NSMakeRect (LRTabInset, y, width, 20),
                             @"Preferred languages:",
                             [NSFont boldSystemFontOfSize:13])];
   y += 20 + 4;
-  [view addSubview:LRHelp (NSMakeRect (LRMargin, y, width, 30),
+  [view addSubview:LRHelp (NSMakeRect (LRTabInset, y, width, 30),
                            @"Apps use the first language in the list that "
                            @"they're translated into. Drag a language to "
                            @"change the order.")];
-  y += 30 + 6;
+  y += 30 + 8;
 
   languageTable = AUTORELEASE ([[NSTableView alloc]
                                  initWithFrame:NSMakeRect (0, 0, width, 80)]);
@@ -478,7 +494,7 @@ LRSetField (char *field, NSString *value)
                            hasVerticalScroller:YES
                                     borderType:NSBezelBorder];
   scroll = AUTORELEASE ([[NSScrollView alloc]
-                          initWithFrame:NSMakeRect (LRMargin, y, width,
+                          initWithFrame:NSMakeRect (LRTabInset, y, width,
                                                     size.height)]);
   [scroll setHasVerticalScroller:YES];
   [scroll setHasHorizontalScroller:NO];
@@ -509,21 +525,21 @@ LRSetField (char *field, NSString *value)
   y += size.height + 6;
 
   addButton = AUTORELEASE ([[NSButton alloc]
-                             initWithFrame:NSMakeRect (LRMargin, y, 28, 24)]);
+                             initWithFrame:NSMakeRect (LRTabInset, y, 28, 24)]);
   [addButton setTitle:@"+"];
   [addButton setTarget:self];
   [addButton setAction:@selector (addLanguage:)];
   [view addSubview:addButton];
   removeButton = AUTORELEASE ([[NSButton alloc]
-                                initWithFrame:NSMakeRect (LRMargin + 30, y, 28,
+                                initWithFrame:NSMakeRect (LRTabInset + 30, y, 28,
                                                           24)]);
   [removeButton setTitle:[NSString stringWithUTF8String:"\xE2\x88\x92"]];
   [removeButton setTarget:self];
   [removeButton setAction:@selector (removeLanguage:)];
   [view addSubview:removeButton];
-  y += 24 + 2 * LRRowGap;
+  y += 24 + LRGroupGap;
 
-  [view addSubview:LRHelp (NSMakeRect (LRMargin, y, width, 32),
+  [view addSubview:LRHelp (NSMakeRect (LRTabInset, y, width, 32),
                            @"Apps you open from now on use the new order; "
                            @"apps that are open keep theirs until you quit "
                            @"and reopen them. No password is needed.")];
@@ -534,8 +550,9 @@ LRSetField (char *field, NSString *value)
 {
   LRFlippedView *view = AUTORELEASE ([[LRFlippedView alloc]
                                        initWithFrame:frame]);
-  CGFloat width = NSWidth (frame) - 2 * LRMargin, y = LRMargin;
+  CGFloat width = NSWidth (frame) - 2 * LRTabInset, y = LRTabInset;
   CGFloat popupWidth = width - LRFieldX - 10;
+  CGFloat previewWidth = width - 2 * LRBoxInset;
   LRFlippedView *preview;
   NSBox *box;
   NSEnumerator *e;
@@ -543,7 +560,8 @@ LRSetField (char *field, NSString *value)
   NSUInteger i;
 
   [view addSubview:LRRowLabel (y, @"Region:")];
-  regionPopup = LRPopUp (NSMakeRect (LRFieldX, y, popupWidth, 24), self,
+  regionPopup = LRPopUp (NSMakeRect (LRFieldX, y, popupWidth, LRFieldHeight),
+                         self,
                          @selector (chooseRegion:));
   e = [[LRLocales regions] objectEnumerator];
   while ((value = [e nextObject]) != nil)
@@ -552,18 +570,18 @@ LRSetField (char *field, NSString *value)
       [[regionPopup lastItem] setRepresentedObject:value];
     }
   [view addSubview:regionPopup];
-  y += 24 + LRRowGap;
+  y += LRFieldHeight + LRRowGap;
 
   [view addSubview:LRRowLabel (y, @"First day of week:")];
-  weekdayPopup = LRPopUp (NSMakeRect (LRFieldX, y, 160, 24), self,
+  weekdayPopup = LRPopUp (NSMakeRect (LRFieldX, y, 160, LRFieldHeight), self,
                           @selector (chooseFormat:));
   for (i = 1; i <= 7; i++)
     [weekdayPopup addItemWithTitle:[LRLocales nameOfWeekday:i]];
   [view addSubview:weekdayPopup];
-  y += 24 + LRRowGap;
+  y += LRFieldHeight + LRRowGap;
 
   [view addSubview:LRRowLabel (y, @"Calendar:")];
-  calendarPopup = LRPopUp (NSMakeRect (LRFieldX, y, 200, 24), self,
+  calendarPopup = LRPopUp (NSMakeRect (LRFieldX, y, 200, LRFieldHeight), self,
                            @selector (chooseFormat:));
   e = [[LRLocales calendars] objectEnumerator];
   while ((value = [e nextObject]) != nil)
@@ -572,62 +590,70 @@ LRSetField (char *field, NSString *value)
       [[calendarPopup lastItem] setRepresentedObject:value];
     }
   [view addSubview:calendarPopup];
-  y += 24 + LRRowGap;
+  y += LRFieldHeight + LRRowGap;
 
   [view addSubview:LRRowLabel (y, @"Time format:")];
   hour24Button = AUTORELEASE ([[NSButton alloc]
-                                initWithFrame:NSMakeRect (LRFieldX, y + 1,
-                                                          popupWidth, 22)]);
+                                initWithFrame:NSMakeRect (LRFieldX, y + 2,
+                                                          popupWidth,
+                                                          LRSwitchHeight)]);
   [hour24Button setButtonType:NSSwitchButton];
   [hour24Button setTitle:@"24-hour time"];
   [hour24Button setTarget:self];
   [hour24Button setAction:@selector (chooseFormat:)];
   [view addSubview:hour24Button];
-  y += 24 + LRRowGap;
+  y += LRFieldHeight + LRRowGap;
 
   [view addSubview:LRRowLabel (y, @"Measurement units:")];
-  measurementPopup = LRPopUp (NSMakeRect (LRFieldX, y, 160, 24), self,
+  measurementPopup = LRPopUp (NSMakeRect (LRFieldX, y, 160, LRFieldHeight),
+                              self,
                               @selector (chooseFormat:));
   for (i = 0; i < 3; i++)
     [measurementPopup addItemWithTitle:LRSystemTitles[i]];
   [view addSubview:measurementPopup];
-  y += 24 + LRRowGap;
+  y += LRFieldHeight + LRRowGap;
 
   [view addSubview:LRRowLabel (y, @"Temperature:")];
-  temperaturePopup = LRPopUp (NSMakeRect (LRFieldX, y, 160, 24), self,
+  temperaturePopup = LRPopUp (NSMakeRect (LRFieldX, y, 160, LRFieldHeight),
+                              self,
                               @selector (chooseFormat:));
   for (i = 0; i < 2; i++)
     [temperaturePopup addItemWithTitle:LRScaleTitles[i]];
   [view addSubview:temperaturePopup];
-  y += 24 + LRRowGap + 4;
+  y += LRFieldHeight + LRGroupGap;
 
   /* The preview: five lines in the region's formats. */
   preview = AUTORELEASE ([[LRFlippedView alloc]
-                           initWithFrame:NSMakeRect (0, 0, width - 24,
+                           initWithFrame:NSMakeRect (0, 0, previewWidth,
                                                      5 * 20)]);
-  previewDate = LRLabel (NSMakeRect (0, 0, width - 24, 18), nil, nil);
-  previewShort = LRLabel (NSMakeRect (0, 20, width - 24, 18), nil, nil);
-  previewNumbers = LRLabel (NSMakeRect (0, 40, width - 24, 18), nil, nil);
-  previewUnits = LRLabel (NSMakeRect (0, 60, width - 24, 18), nil, nil);
-  previewWeek = LRLabel (NSMakeRect (0, 80, width - 24, 18), nil, nil);
+  previewDate = LRLabel (NSMakeRect (0, 0, previewWidth, 18), nil,
+                         nil);
+  previewShort = LRLabel (NSMakeRect (0, 20, previewWidth, 18), nil,
+                          nil);
+  previewNumbers = LRLabel (NSMakeRect (0, 40, previewWidth, 18), nil,
+                            nil);
+  previewUnits = LRLabel (NSMakeRect (0, 60, previewWidth, 18), nil,
+                          nil);
+  previewWeek = LRLabel (NSMakeRect (0, 80, previewWidth, 18), nil,
+                         nil);
   [preview addSubview:previewDate];
   [preview addSubview:previewShort];
   [preview addSubview:previewNumbers];
   [preview addSubview:previewUnits];
   [preview addSubview:previewWeek];
   box = AUTORELEASE ([[NSBox alloc]
-                       initWithFrame:NSMakeRect (LRMargin, y, width, 100)]);
+                       initWithFrame:NSMakeRect (LRTabInset, y, width, 100)]);
   [box setTitle:@"Preview"];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 8)];
+  [box setContentViewMargins:NSMakeSize (LRBoxInset, LRBoxInset)];
   [box setContentView:preview];
   [box sizeToFit];
-  [box setFrame:NSMakeRect (LRMargin, y, width, NSHeight ([box frame]))];
+  [box setFrame:NSMakeRect (LRTabInset, y, width, NSHeight ([box frame]))];
   [view addSubview:box];
   y += NSHeight ([box frame]) + LRRowGap;
 
-  [view addSubview:LRHelp (NSMakeRect (LRMargin, y, width, 32),
+  [view addSubview:LRHelp (NSMakeRect (LRTabInset, y, width, 32),
                            @"Apps you open from now on use these formats; "
                            @"apps that are open may keep the old ones until "
                            @"you reopen them.")];
@@ -638,35 +664,35 @@ LRSetField (char *field, NSString *value)
 {
   LRFlippedView *view = AUTORELEASE ([[LRFlippedView alloc]
                                        initWithFrame:frame]);
-  CGFloat width = NSWidth (frame) - 2 * LRMargin, y = LRMargin;
+  CGFloat width = NSWidth (frame) - 2 * LRTabInset, y = LRTabInset;
   NSEnumerator *e;
   NSString *locale;
 
-  [view addSubview:LRLabel (NSMakeRect (LRMargin, y, width, 20),
+  [view addSubview:LRLabel (NSMakeRect (LRTabInset, y, width, 20),
                             @"Terminal and command-line programs",
                             [NSFont boldSystemFontOfSize:13])];
   y += 20 + LRRowGap;
-  [view addSubview:LRRowLabel (y - 3, @"Language:")];
-  terminalLanguage = LRLabel (NSMakeRect (LRFieldX, y, width - LRFieldX + LRMargin,
+  [view addSubview:LRRowLabel (y - 1, @"Language:")];
+  terminalLanguage = LRLabel (NSMakeRect (LRFieldX, y, width - LRFieldX + LRTabInset,
                                           18), nil, nil);
   [view addSubview:terminalLanguage];
   y += 18 + 6;
-  [view addSubview:LRRowLabel (y - 3, @"Formats:")];
-  terminalFormats = LRLabel (NSMakeRect (LRFieldX, y, width - LRFieldX + LRMargin,
+  [view addSubview:LRRowLabel (y - 1, @"Formats:")];
+  terminalFormats = LRLabel (NSMakeRect (LRFieldX, y, width - LRFieldX + LRTabInset,
                                          18), nil, nil);
   [view addSubview:terminalFormats];
   y += 18 + 6;
-  terminalNote = LRHelp (NSMakeRect (LRMargin, y, width, 46), nil);
+  terminalNote = LRHelp (NSMakeRect (LRTabInset, y, width, 46), nil);
   [view addSubview:terminalNote];
-  y += 46 + 2 * LRRowGap;
+  y += 46 + LRGroupGap;
 
-  [view addSubview:LRLabel (NSMakeRect (LRMargin, y, width, 20),
+  [view addSubview:LRLabel (NSMakeRect (LRTabInset, y, width, 20),
                             @"System language",
                             [NSFont boldSystemFontOfSize:13])];
   y += 20 + LRRowGap;
   [view addSubview:LRRowLabel (y, @"Language:")];
-  systemPopup = LRPopUp (NSMakeRect (LRFieldX, y, width - LRFieldX + LRMargin
-                                     - 10, 24),
+  systemPopup = LRPopUp (NSMakeRect (LRFieldX, y, width - LRFieldX + LRTabInset
+                                     - 10, LRFieldHeight),
                          self, @selector (chooseSystemLanguage:));
   e = [[LRLocales systemLocales] objectEnumerator];
   while ((locale = [e nextObject]) != nil)
@@ -677,8 +703,8 @@ LRSetField (char *field, NSString *value)
       [[systemPopup lastItem] setRepresentedObject:locale];
     }
   [view addSubview:systemPopup];
-  y += 24 + LRRowGap;
-  [view addSubview:LRHelp (NSMakeRect (LRMargin, y, width, 46),
+  y += LRFieldHeight + LRRowGap;
+  [view addSubview:LRHelp (NSMakeRect (LRTabInset, y, width, 46),
                            @"The language of every account that hasn't "
                            @"chosen its own, new accounts included, from "
                            @"their next login. Changing it needs an "
@@ -692,14 +718,15 @@ LRSetField (char *field, NSString *value)
   CGFloat width = LRWindowWidth - 2 * LRMargin;
   LRFlippedView *row = AUTORELEASE ([[LRFlippedView alloc]
                                       initWithFrame:NSMakeRect (0, 0, width,
-                                                                30)]);
+                                                                LRRowHeight)]);
   NSButton *defaults, *revert;
 
   [lockView setFrameOrigin:NSMakePoint (0, 0)];
   [row addSubview:lockView];
 
   revert = AUTORELEASE ([[NSButton alloc]
-                          initWithFrame:NSMakeRect (width - LRButtonWidth, 2,
+                          initWithFrame:NSMakeRect (width - LRButtonWidth,
+                                                    LRButtonInset,
                                                     LRButtonWidth,
                                                     LRButtonHeight)]);
   [revert setTitle:@"Revert"];
@@ -709,7 +736,9 @@ LRSetField (char *field, NSString *value)
 
   defaults = AUTORELEASE ([[NSButton alloc]
                             initWithFrame:NSMakeRect (width - 2 * LRButtonWidth
-                                                      - 8, 2, LRButtonWidth,
+                                                      - LRButtonGap,
+                                                      LRButtonInset,
+                                                      LRButtonWidth,
                                                       LRButtonHeight)]);
   [defaults setTitle:@"Defaults"];
   [defaults setTarget:self];

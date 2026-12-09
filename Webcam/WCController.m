@@ -10,8 +10,11 @@
 #include <stdint.h>
 #include <string.h>
 
-/* Layout, in points. */
-#define WCMargin 12.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define WCMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN: the bar's ends */
+#define WCPopUpHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define WCSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define WCControlGap 12.0	/* METRICS_SPACE_12: side by side */
 #define WCPreviewWidth 640.0
 #define WCPreviewHeight 480.0
 #define WCBarHeight 56.0
@@ -483,8 +486,11 @@ WCNewestFirst (id a, id b, void *context)
 
   /* The camera: a menu of them when there are several, else its name. */
   cameraPopUp = AUTORELEASE ([[NSPopUpButton alloc]
-                               initWithFrame:NSMakeRect (WCMargin, barMid - 13,
-                                                         WCCameraWidth, 26)
+                               initWithFrame:NSMakeRect (WCMargin,
+                                                         barMid
+                                                         - WCPopUpHeight / 2,
+                                                         WCCameraWidth,
+                                                         WCPopUpHeight)
                                    pullsDown:NO]);
   [cameraPopUp setTarget:self];
   [cameraPopUp setAction:@selector (cameraChosen:)];
@@ -529,11 +535,13 @@ WCNewestFirst (id a, id b, void *context)
 
   countdownSwitch = AUTORELEASE ([[NSButton alloc]
                                    initWithFrame:NSMakeRect (right - WCModeWidth
-                                                             - 10
+                                                             - WCControlGap
                                                              - WCSwitchWidth,
-                                                             barMid - 10,
+                                                             barMid
+                                                             - WCSwitchHeight
+                                                               / 2,
                                                              WCSwitchWidth,
-                                                             20)]);
+                                                             WCSwitchHeight)]);
   [countdownSwitch setButtonType:NSSwitchButton];
   [countdownSwitch setTitle:@"Countdown"];
   [countdownSwitch setState:([defaults boolForKey:WCCountdownKey]

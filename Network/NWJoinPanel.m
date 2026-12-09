@@ -10,16 +10,26 @@
 
 #include "NWWiFi.h"
 
-#define NWPanelWidth 460.0
-#define NWPanelMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define NWPanelWidth 480.0
+#define NWPanelMargin 24.0	/* METRICS_CONTENT_SIDE_MARGIN */
+#define NWPanelTop 15.0		/* METRICS_CONTENT_TOP_MARGIN */
+#define NWPanelBottom 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
 #define NWIconSize 48.0
+#define NWIconGap 16.0		/* METRICS_SPACE_16 */
 #define NWLabelWidth 130.0
-#define NWFieldX (NWPanelMargin + NWLabelWidth + 8)
+#define NWFieldX (NWPanelMargin + NWLabelWidth + 8)	/* METRICS_SPACE_8 */
 #define NWFieldWidth (NWPanelWidth - NWFieldX - NWPanelMargin)
-#define NWChooseWidth 80.0
-#define NWRowHeight 24.0
-#define NWRowGap 8.0
-#define NWTop (NWPanelMargin + NWIconSize + 12)
+#define NWChooseWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define NWRowHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define NWRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define NWGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define NWSideGap 12.0		/* METRICS_SPACE_12: side by side */
+#define NWButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define NWButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define NWButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+#define NWSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define NWTop (NWPanelTop + NWIconSize + NWGroupGap)
 
 NSString *const NWJoinSSID = @"SSID";
 NSString *const NWJoinSecurity = @"Security";
@@ -167,15 +177,15 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
   [panel setContentView:content];
 
   icon = AUTORELEASE ([[NSImageView alloc]
-                        initWithFrame:NSMakeRect (NWPanelMargin, NWPanelMargin,
+                        initWithFrame:NSMakeRect (NWPanelMargin, NWPanelTop,
                                                   NWIconSize, NWIconSize)]);
   [icon setImage:[NSApp applicationIconImage]];
   [icon setImageScaling:NSScaleProportionally];
   [icon setEditable:NO];
   [content addSubview:icon];
-  message = NWLabel (NSMakeRect (NWPanelMargin + NWIconSize + 16,
-                                 NWPanelMargin, NWPanelWidth - NWPanelMargin
-                                 - NWIconSize - 16 - NWPanelMargin, 48),
+  message = NWLabel (NSMakeRect (NWPanelMargin + NWIconSize + NWIconGap,
+                                 NWPanelTop, NWPanelWidth - NWPanelMargin
+                                 - NWIconSize - NWIconGap - NWPanelMargin, 48),
                      fixedNetwork
                        ? [NSString stringWithFormat:@"The WLAN network "
                                    @"\"%@\" needs a %@.", ssid,
@@ -198,7 +208,7 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
   [self addRow:@"Network Name:" views:[NSArray arrayWithObject:ssidField]];
 
   securityPopup = AUTORELEASE ([[NSPopUpButton alloc]
-                                 initWithFrame:NSMakeRect (0, 0, 240, 24)
+                                 initWithFrame:NSMakeRect (0, 0, 240, NWRowHeight)
                                      pullsDown:NO]);
   [securityPopup addItemWithTitle:@"None"];
   [securityPopup addItemWithTitle:@"WPA/WPA2/WPA3 Personal"];
@@ -214,7 +224,7 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
   [self addRow:@"Password:" views:[NSArray arrayWithObject:passphraseField]];
 
   methodPopup = AUTORELEASE ([[NSPopUpButton alloc]
-                               initWithFrame:NSMakeRect (0, 0, 200, 24)
+                               initWithFrame:NSMakeRect (0, 0, 200, NWRowHeight)
                                    pullsDown:NO]);
   [methodPopup addItemWithTitle:@"PEAP"];
   [[methodPopup lastItem] setTag:NWEAPPEAP];
@@ -227,7 +237,7 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
   [self addRow:@"Authentication:" views:[NSArray arrayWithObject:methodPopup]];
 
   innerPopup = AUTORELEASE ([[NSPopUpButton alloc]
-                              initWithFrame:NSMakeRect (0, 0, 200, 24)
+                              initWithFrame:NSMakeRect (0, 0, 200, NWRowHeight)
                                   pullsDown:NO]);
   [innerPopup addItemWithTitle:@"MSCHAPv2"];
   [innerPopup addItemWithTitle:@"PAP"];
@@ -250,7 +260,7 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
                           @"or a name ending in it."];
   [self addRow:@"Server Name:" views:[NSArray arrayWithObject:serverField]];
   caField = [self field:[NSTextField class]
-                  width:NWFieldWidth - NWChooseWidth - 8];
+                  width:NWFieldWidth - NWChooseWidth - NWSideGap];
   [caField setToolTip:@"A PEM file, or hash://server/sha256/<hex> to pin "
                       @"the server's certificate."];
   [self addRow:@"CA Certificate:"
@@ -259,19 +269,19 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
   noVerifyButton = AUTORELEASE ([[NSButton alloc]
                                   initWithFrame:NSMakeRect (0, 0,
                                                             NWFieldWidth,
-                                                            22)]);
+                                                            NWSwitchHeight)]);
   [noVerifyButton setButtonType:NSSwitchButton];
   [noVerifyButton setTitle:@"Don't check the server"];
   [noVerifyButton setTarget:self];
   [noVerifyButton setAction:@selector (changed:)];
   [self addRow:@"" views:[NSArray arrayWithObject:noVerifyButton]];
   certField = [self field:[NSTextField class]
-                    width:NWFieldWidth - NWChooseWidth - 8];
+                    width:NWFieldWidth - NWChooseWidth - NWSideGap];
   [self addRow:@"Client Certificate:"
          views:[NSArray arrayWithObjects:certField,
                         [self chooseButtonFor:certField], nil]];
   keyField = [self field:[NSTextField class]
-                   width:NWFieldWidth - NWChooseWidth - 8];
+                   width:NWFieldWidth - NWChooseWidth - NWSideGap];
   [keyField setToolTip:@"PEM or PKCS#12. It must be readable only by "
                        @"you."];
   [self addRow:@"Private Key:"
@@ -283,7 +293,8 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
          views:[NSArray arrayWithObject:keyPassphraseField]];
 
   joinButton = AUTORELEASE ([[NSButton alloc]
-                              initWithFrame:NSMakeRect (0, 0, 100, 26)]);
+                              initWithFrame:NSMakeRect (0, 0, NWButtonWidth,
+                                                        NWButtonHeight)]);
   [joinButton setTitle:@"Join"];
   [joinButton setKeyEquivalent:@"\r"];
   [joinButton setTarget:self];
@@ -291,8 +302,9 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
   [content addSubview:joinButton];
   {
     NSButton *cancel = AUTORELEASE ([[NSButton alloc]
-                                      initWithFrame:NSMakeRect (0, 0, 100,
-                                                                26)]);
+                                      initWithFrame:NSMakeRect (0, 0,
+                                                                NWButtonWidth,
+                                                                NWButtonHeight)]);
     [cancel setTitle:@"Cancel"];
     [cancel setKeyEquivalent:@"\e"];
     [cancel setTarget:self];
@@ -343,7 +355,7 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
 {
   NSButton *b = AUTORELEASE ([[NSButton alloc]
                                initWithFrame:NSMakeRect (0, 0, NWChooseWidth,
-                                                         NWRowHeight)]);
+                                                         NWButtonHeight)]);
   [b setTitle:@"Choose…"];
   [b setTarget:self];
   [b setAction:@selector (choose:)];
@@ -392,23 +404,30 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
 
           [view setHidden:!show[i]];
           if (j == 0)
-            [view setFrameOrigin:NSMakePoint (NWPanelMargin, y + 3)];
+            [view setFrameOrigin:NSMakePoint (NWPanelMargin, y + 1)];
           else
             {
-              [view setFrameOrigin:NSMakePoint (x, y)];
-              x += NSWidth ([view frame]) + 8;
+              /* Centred in the row: a switch or a button is lower
+                 than a field. */
+              [view setFrameOrigin:NSMakePoint (x, y + (NWRowHeight
+                                                        - NSHeight ([view frame]))
+                                                       / 2)];
+              x += NSWidth ([view frame]) + NWSideGap;
             }
         }
       if (show[i])
         y += NWRowHeight + NWRowGap;
     }
 
-  height = y + 12 + 26 + NWPanelMargin;
-  [joinButton setFrameOrigin:NSMakePoint (NWPanelWidth - NWPanelMargin - 100,
-                                          height - NWPanelMargin - 26)];
+  height = y - NWRowGap + NWGroupGap + NWButtonHeight + NWPanelBottom;
+  [joinButton setFrameOrigin:NSMakePoint (NWPanelWidth - NWPanelMargin
+                                          - NWButtonWidth,
+                                          height - NWPanelBottom
+                                          - NWButtonHeight)];
   [[content viewWithTag:1]
-      setFrameOrigin:NSMakePoint (NWPanelWidth - NWPanelMargin - 208,
-                                  height - NWPanelMargin - 26)];
+      setFrameOrigin:NSMakePoint (NWPanelWidth - NWPanelMargin
+                                  - 2 * NWButtonWidth - NWButtonGap,
+                                  height - NWPanelBottom - NWButtonHeight)];
   /* Keep the top where it is. */
   frame = [panel frame];
   frame.origin.y += NSHeight ([content frame]) - height;

@@ -7,12 +7,19 @@
 #import "LRLocales.h"
 #import <GNUstepBase/GNUstep.h>
 
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
 #define LRPickerWidth 460.0
 #define LRPickerHeight 400.0
-#define LRPickerMargin 20.0
-#define LRPickerGap 8.0
-#define LRPickerButtonWidth 96.0
-#define LRPickerButtonHeight 28.0
+#define LRPickerMargin 24.0	/* METRICS_CONTENT_SIDE_MARGIN */
+#define LRPickerTop 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define LRPickerBottom 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define LRPickerGap 8.0		/* METRICS_SPACE_8: a control and its label */
+#define LRPickerRowGap 16.0	/* METRICS_SPACE_16: controls stacked */
+#define LRPickerGroupGap 20.0	/* METRICS_SPACE_20: two groups */
+#define LRPickerFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define LRPickerButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define LRPickerButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define LRPickerButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
 
 @interface LRLanguagePicker (Private)
 - (void)buildPanel;
@@ -150,7 +157,7 @@ LRNativeNameForDisplay (NSString *language, NSFont *font)
   [panel setReleasedWhenClosed:NO];
   content = [panel contentView];
 
-  y = LRPickerHeight - LRPickerMargin - 20;
+  y = LRPickerHeight - LRPickerTop - 20;
   label = AUTORELEASE ([[NSTextField alloc]
                          initWithFrame:NSMakeRect (LRPickerMargin, y, width,
                                                    20)]);
@@ -162,19 +169,20 @@ LRNativeNameForDisplay (NSString *language, NSFont *font)
   [label setDrawsBackground:NO];
   [content addSubview:label];
 
-  y -= LRPickerGap + 24;
+  y -= LRPickerGap + LRPickerFieldHeight;
   searchField = AUTORELEASE ([[NSTextField alloc]
                                initWithFrame:NSMakeRect (LRPickerMargin, y,
-                                                         width, 24)]);
+                                                         width,
+                                                         LRPickerFieldHeight)]);
   [searchField setDelegate:(id)self];
   [[searchField cell] setPlaceholderString:@"Search"];
   [content addSubview:searchField];
 
-  bottom = LRPickerMargin + LRPickerButtonHeight + 14;
+  bottom = LRPickerBottom + LRPickerButtonHeight + LRPickerGroupGap;
   scroll = AUTORELEASE ([[NSScrollView alloc]
                           initWithFrame:NSMakeRect (LRPickerMargin, bottom,
                                                     width,
-                                                    y - LRPickerGap
+                                                    y - LRPickerRowGap
                                                     - bottom)]);
   [scroll setHasVerticalScroller:YES];
   [scroll setHasHorizontalScroller:NO];
@@ -209,8 +217,8 @@ LRNativeNameForDisplay (NSString *language, NSFont *font)
                           initWithFrame:NSMakeRect (LRPickerWidth
                                                     - LRPickerMargin
                                                     - 2 * LRPickerButtonWidth
-                                                    - LRPickerGap,
-                                                    LRPickerMargin,
+                                                    - LRPickerButtonGap,
+                                                    LRPickerBottom,
                                                     LRPickerButtonWidth,
                                                     LRPickerButtonHeight)]);
   [cancel setTitle:@"Cancel"];
@@ -223,7 +231,7 @@ LRNativeNameForDisplay (NSString *language, NSFont *font)
                              initWithFrame:NSMakeRect (LRPickerWidth
                                                        - LRPickerMargin
                                                        - LRPickerButtonWidth,
-                                                       LRPickerMargin,
+                                                       LRPickerBottom,
                                                        LRPickerButtonWidth,
                                                        LRPickerButtonHeight)]);
   [addButton setTitle:@"Add"];

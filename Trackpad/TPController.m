@@ -10,13 +10,20 @@
 #include <math.h>
 #include <string.h>
 
-/* Layout, in points. */
-#define TPMargin 20.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define TPMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define TPTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define TPBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
 #define TPWindowWidth 560.0
 #define TPIconSize 48.0
-#define TPButtonWidth 96.0
-#define TPButtonHeight 28.0
-#define TPRowGap 10.0
+#define TPButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define TPButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define TPButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+#define TPRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define TPGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define TPBoxInset 16.0		/* METRICS_SPACE_16: a box's edge and content */
+#define TPPopupHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define TPSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
 #define TPLabelWidth 130.0	/* "Tracking speed:" and the like */
 #define TPSliderWidth 260.0
 #define TPIndent 20.0		/* a caption or option under a switch */
@@ -81,7 +88,7 @@ TPLabel (NSRect frame, NSString *text, NSFont *font)
 static NSTextField *
 TPRowLabel (CGFloat y, NSString *text)
 {
-  NSTextField *label = TPLabel (NSMakeRect (0, y + 3, TPLabelWidth, 20), text,
+  NSTextField *label = TPLabel (NSMakeRect (0, y + 1, TPLabelWidth, 20), text,
                                 nil);
   [label setAlignment:NSRightTextAlignment];
   return label;
@@ -115,7 +122,7 @@ TPGroup (NSString *title, NSView *inner, CGFloat width)
   [box setTitle:title];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (TPBoxInset, TPBoxInset)];
   [box setContentView:inner];
   [box sizeToFit];
   return box;
@@ -130,7 +137,7 @@ TPGroupInnerWidth (void)
   [box setTitle:@"X"];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
-  [box setContentViewMargins:NSMakeSize (12, 10)];
+  [box setContentViewMargins:NSMakeSize (TPBoxInset, TPBoxInset)];
   return TPWindowWidth - 2 * TPMargin
     - (400 - NSWidth ([[box contentView] frame]));
 }
@@ -157,7 +164,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   CGFloat x = TPLabelWidth + 8;
   NSSlider *slider = AUTORELEASE ([[NSSlider alloc]
-                                    initWithFrame:NSMakeRect (x, y + 2,
+                                    initWithFrame:NSMakeRect (x, y + 1,
                                                               TPSliderWidth,
                                                               20)]);
   NSTextField *right;
@@ -344,24 +351,24 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
         }
     }
 
-  height = TPMargin;
+  height = TPTopMargin;
   for (i = 0; i < [sections count]; i++)
-    height += NSHeight ([[sections objectAtIndex:i] frame]) + TPRowGap;
+    height += NSHeight ([[sections objectAtIndex:i] frame]) + TPGroupGap;
   if (note != nil)
     height += 30;
-  height += TPMargin - TPRowGap;
+  height += TPBottomMargin - TPGroupGap;
   height = MAX (height, 120);
 
   content = AUTORELEASE ([[TPFlippedView alloc]
                            initWithFrame:NSMakeRect (0, 0, TPWindowWidth,
                                                      height)]);
-  y = TPMargin;
+  y = TPTopMargin;
   for (i = 0; i < [sections count]; i++)
     {
       NSView *section = [sections objectAtIndex:i];
       [section setFrameOrigin:NSMakePoint (TPMargin, y)];
       [content addSubview:section];
-      y += NSHeight ([section frame]) + TPRowGap;
+      y += NSHeight ([section frame]) + TPGroupGap;
     }
   if (note != nil)
     [content addSubview:TPLabel (NSMakeRect (TPMargin, y,
@@ -388,7 +395,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
                                                                  TPIconSize)]);
   NSArray *pads = [self touchpads];
   NSImageView *icon;
-  CGFloat x = TPIconSize + 12;
+  CGFloat x = TPIconSize + TPRowGap;
   NSString *title, *detail;
 
   icon = AUTORELEASE ([[NSImageView alloc]
@@ -409,7 +416,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
       detail = [pads componentsJoinedByString:@", "];
     }
   [view addSubview:TPLabel (NSMakeRect (x, 4, width - x, 20), title,
-                            [NSFont boldSystemFontOfSize:14])];
+                            [NSFont boldSystemFontOfSize:13])];
   [view addSubview:TPLabel (NSMakeRect (x, 26, width - x, 16), detail,
                             TPSmallFont ())];
   return view;
@@ -427,27 +434,27 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   NSPopUpButton *popup;
   CGFloat y = 0;
 
-  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, 22), @"Tap to click", tap,
+  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), @"Tap to click", tap,
                              self, @selector (toggleTapToClick:))];
-  y += 22;
+  y += TPSwitchHeight;
   y += TPAddNote (view, TPIndent, y, width - TPIndent,
                   @"Tap with one finger to click, two to secondary click.", 16);
   y += 4;
 
-  drag = TPSwitch (NSMakeRect (TPIndent, y, 300, 22), @"Tap and drag",
+  drag = TPSwitch (NSMakeRect (TPIndent, y, 300, TPSwitchHeight), @"Tap and drag",
                    [settings boolForKey:@"TapToDrag"], self,
                    @selector (toggleTapToDrag:));
   [drag setEnabled:tap];
   [view addSubview:drag];
-  y += 22;
+  y += TPSwitchHeight;
   y += TPAddNote (view, 2 * TPIndent, y, width - 2 * TPIndent,
                   @"Tap, then keep the finger down to drag.", 16);
   y += TPRowGap;
 
-  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, 22), @"Three-finger drag",
+  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), @"Three-finger drag",
                              threeFinger, self,
                              @selector (toggleThreeFingerDrag:))];
-  y += 22;
+  y += TPSwitchHeight;
   y += TPAddNote (view, TPIndent, y, width - TPIndent,
                   @"Drag windows and select text with three fingers, without "
                   @"clicking. The three-finger swipes then take four fingers.",
@@ -456,7 +463,8 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 
   [view addSubview:TPRowLabel (y, @"Secondary click:")];
   popup = AUTORELEASE ([[NSPopUpButton alloc]
-      initWithFrame:NSMakeRect (TPLabelWidth + 8, y, TPSliderWidth, 24)
+      initWithFrame:NSMakeRect (TPLabelWidth + 8, y, TPSliderWidth,
+                                TPPopupHeight)
           pullsDown:NO]);
   [popup addItemWithTitle:@"Click with two fingers"];
   [[popup lastItem] setRepresentedObject:@"TwoFingers"];
@@ -473,7 +481,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   [popup setTarget:self];
   [popup setAction:@selector (chooseSecondaryClick:)];
   [view addSubview:popup];
-  y += 24 + TPRowGap;
+  y += TPPopupHeight + TPRowGap;
 
   /* An empty TrackpadSpeed follows PointerSpeed. */
   y += TPAddSlider (view, y, @"Tracking speed:", -1, 1,
@@ -492,19 +500,19 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   double speed = [settings doubleForKey:@"ScrollSpeed"];
   CGFloat y = 0;
 
-  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, 22), @"Natural scrolling",
+  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), @"Natural scrolling",
                              [settings boolForKey:@"NaturalScrolling"], self,
                              @selector (toggleNaturalScrolling:))];
-  y += 22;
+  y += TPSwitchHeight;
   y += TPAddNote (view, TPIndent, y, width - TPIndent,
                   @"Content follows your fingers. This is also the mouse's "
                   @"scroll direction.", 16);
   y += TPRowGap;
 
-  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, 22), @"Momentum scrolling",
+  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), @"Momentum scrolling",
                              [settings boolForKey:@"MomentumScrolling"], self,
                              @selector (toggleMomentum:))];
-  y += 22;
+  y += TPSwitchHeight;
   y += TPAddNote (view, TPIndent, y, width - TPIndent,
                   @"Scrolling carries on for a moment after your fingers lift.",
                   16);
@@ -531,13 +539,13 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
     ? @"four" : @"three";
   CGFloat x = TPLabelWidth + 8, y = 0;
 
-  [view addSubview:TPRowLabel (y - 3, @"All windows:")];
+  [view addSubview:TPRowLabel (y - 1, @"All windows:")];
   [view addSubview:TPLabel (NSMakeRect (x, y, width - x, 20),
                             [NSString stringWithFormat:
                                         @"Swipe up with %@ fingers", fingers],
                             nil)];
   y += 22;
-  [view addSubview:TPRowLabel (y - 3, @"App windows:")];
+  [view addSubview:TPRowLabel (y - 1, @"App windows:")];
   [view addSubview:TPLabel (NSMakeRect (x, y, width - x, 20),
                             [NSString stringWithFormat:
                                         @"Swipe down with %@ fingers", fingers],
@@ -561,7 +569,8 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   NSButton *button;
 
   button = AUTORELEASE ([[NSButton alloc]
-      initWithFrame:NSMakeRect (width - 2 * TPButtonWidth - 8, 0, TPButtonWidth,
+      initWithFrame:NSMakeRect (width - 2 * TPButtonWidth - TPButtonGap, 0,
+                                TPButtonWidth,
                                 TPButtonHeight)]);
   [button setTitle:@"Defaults"];
   [button setTarget:self];

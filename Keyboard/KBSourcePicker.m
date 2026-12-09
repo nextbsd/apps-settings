@@ -11,10 +11,18 @@
 
 #define KBPickerWidth 560.0
 #define KBPickerHeight 400.0
-#define KBPickerMargin 20.0
-#define KBPickerGap 8.0
-#define KBPickerButtonWidth 96.0
-#define KBPickerButtonHeight 28.0
+/* Layout, in points: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define KBPickerMargin 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define KBPickerTopMargin 15.0		/* METRICS_CONTENT_TOP_MARGIN */
+#define KBPickerBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define KBPickerGap 8.0			/* METRICS_SPACE_8: a label and its field */
+#define KBPickerRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define KBPickerColumnGap 12.0		/* METRICS_SPACE_12: side by side */
+#define KBPickerGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define KBPickerFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define KBPickerButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define KBPickerButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define KBPickerButtonGap 12.0		/* METRICS_BUTTON_HORIZ_INTERSPACE */
 
 @interface KBSourcePicker (Private)
 - (void)buildPanel;
@@ -145,7 +153,7 @@ KBMatches (NSString *text, NSString *query)
   [panel setReleasedWhenClosed:NO];
   content = [panel contentView];
 
-  y = KBPickerHeight - KBPickerMargin - 20;
+  y = KBPickerHeight - KBPickerTopMargin - 20;
   label = AUTORELEASE ([[NSTextField alloc]
                          initWithFrame:NSMakeRect (KBPickerMargin, y,
                                                    KBPickerWidth
@@ -158,31 +166,32 @@ KBMatches (NSString *text, NSString *query)
   [label setDrawsBackground:NO];
   [content addSubview:label];
 
-  y -= KBPickerGap + 24;
+  y -= KBPickerGap + KBPickerFieldHeight;
   searchField = AUTORELEASE ([[NSTextField alloc]
                                initWithFrame:NSMakeRect (KBPickerMargin, y,
                                                          KBPickerWidth
                                                          - 2 * KBPickerMargin,
-                                                         24)]);
+                                                         KBPickerFieldHeight)]);
   [searchField setDelegate:(id)self];
   [[searchField cell] setPlaceholderString:@"Search"];
   [content addSubview:searchField];
 
-  tablesBottom = KBPickerMargin + KBPickerButtonHeight + 14;
-  tablesHeight = y - KBPickerGap - tablesBottom;
-  half = (KBPickerWidth - 2 * KBPickerMargin - KBPickerGap) / 2;
+  tablesBottom = KBPickerBottomMargin + KBPickerButtonHeight
+    + KBPickerGroupGap;
+  tablesHeight = y - KBPickerRowGap - tablesBottom;
+  half = (KBPickerWidth - 2 * KBPickerMargin - KBPickerColumnGap) / 2;
   layoutTable = [self tableIn:content
                         frame:NSMakeRect (KBPickerMargin, tablesBottom, half,
                                           tablesHeight)];
   variantTable = [self tableIn:content
-                         frame:NSMakeRect (KBPickerMargin + half + KBPickerGap,
+                         frame:NSMakeRect (KBPickerMargin + half + KBPickerColumnGap,
                                            tablesBottom, half, tablesHeight)];
 
   cancel = AUTORELEASE ([[NSButton alloc]
                           initWithFrame:NSMakeRect (KBPickerWidth - KBPickerMargin
                                                     - 2 * KBPickerButtonWidth
-                                                    - KBPickerGap,
-                                                    KBPickerMargin,
+                                                    - KBPickerButtonGap,
+                                                    KBPickerBottomMargin,
                                                     KBPickerButtonWidth,
                                                     KBPickerButtonHeight)]);
   [cancel setTitle:@"Cancel"];
@@ -195,7 +204,7 @@ KBMatches (NSString *text, NSString *query)
                              initWithFrame:NSMakeRect (KBPickerWidth
                                                        - KBPickerMargin
                                                        - KBPickerButtonWidth,
-                                                       KBPickerMargin,
+                                                       KBPickerBottomMargin,
                                                        KBPickerButtonWidth,
                                                        KBPickerButtonHeight)]);
   [addButton setTitle:@"Add"];
