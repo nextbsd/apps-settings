@@ -21,8 +21,8 @@
 #define MSSliderWidth 260.0
 #define MSIndent 20.0		/* a caption or option under a switch */
 
-/* Double-click speed, GSDoubleClickTime in ms. WindowServer counts
-   clicks within 500 ms, so that's the default shown. */
+/* Double-click speed, WindowServer's DoubleClickTime in ms; its
+   default is 500. */
 #define MSDoubleClickSlowest 1000
 #define MSDoubleClickFastest 200
 #define MSDoubleClickDefault 500
@@ -37,7 +37,8 @@ static NSArray *
 MSKeys (void)
 {
   return [NSArray arrayWithObjects:@"MouseSpeed", @"MouseAccelProfile",
-                  @"LeftHanded", @"NaturalScrolling", @"ScrollSpeed", nil];
+                  @"LeftHanded", @"NaturalScrolling", @"ScrollSpeed",
+                  @"DoubleClickTime", nil];
 }
 
 static NSDictionary *
@@ -46,62 +47,21 @@ MSTypes (void)
   NSNumber *b = [NSNumber numberWithInt:MSSettingBoolean];
   NSNumber *r = [NSNumber numberWithInt:MSSettingReal];
   NSNumber *s = [NSNumber numberWithInt:MSSettingString];
+  NSNumber *i = [NSNumber numberWithInt:MSSettingInteger];
 
   return [NSDictionary dictionaryWithObjectsAndKeys:
                          r, @"MouseSpeed", r, @"PointerSpeed",
                          s, @"MouseAccelProfile", b, @"LeftHanded",
-                         b, @"NaturalScrolling", r, @"ScrollSpeed", nil];
+                         b, @"NaturalScrolling", r, @"ScrollSpeed",
+                         i, @"DoubleClickTime", nil];
 }
 
-static NSString *const MSDoubleClickKey = @"GSDoubleClickTime";
-
-/* GSDoubleClickTime as saved in NSGlobalDomain, or nil. */
-static id
-MSSavedDoubleClick (void)
-{
-  NSUserDefaults *defs = [NSUserDefaults standardUserDefaults];
-
-  [defs synchronize];
-  return [[defs persistentDomainForName:NSGlobalDomain]
-           objectForKey:MSDoubleClickKey];
-}
-
-/* Save GSDoubleClickTime (nil removes it) and say so, as settings
-   apps do (org.nextbsd.SettingsChanged). */
-static void
-MSSaveDoubleClick (id value)
-{
-  NSUserDefaults *defs = [NSUserDefaults standardUserDefaults];
-  NSMutableDictionary *domain;
-
-  [defs synchronize];
-  domain = AUTORELEASE ([[defs persistentDomainForName:NSGlobalDomain]
-                          mutableCopy]);
-  if (domain == nil)
-    domain = [NSMutableDictionary dictionary];
-  if (value != nil)
-    [domain setObject:value forKey:MSDoubleClickKey];
-  else
-    [domain removeObjectForKey:MSDoubleClickKey];
-  [defs setPersistentDomain:domain forName:NSGlobalDomain];
-  [defs synchronize];
-  [[NSDistributedNotificationCenter defaultCenter]
-      postNotificationName:@"org.nextbsd.SettingsChanged"
-                    object:nil
-                  userInfo:[NSDictionary dictionaryWithObjectsAndKeys:
-                                           NSGlobalDomain, @"domain",
-                                           [NSArray arrayWithObject:
-                                                      MSDoubleClickKey],
-                                           @"keys", nil]
-        deliverImmediately:YES];
-}
-
-/* The milliseconds in effect: GSDoubleClickTime, else WindowServer's. */
+/* The milliseconds in effect: WindowServer's DoubleClickTime. */
 static int
-MSDoubleClickTime (void)
+MSDoubleClickTime (MSSettings *settings)
 {
-  id saved = MSSavedDoubleClick ();
-  int ms = saved != nil ? [saved intValue] : 0;
+  NSString *value = [settings valueForKey:@"DoubleClickTime"];
+  int ms = value != nil ? [value intValue] : 0;
 
   if (ms < MSDoubleClickFastest || ms > MSDoubleClickSlowest)
     ms = MSDoubleClickDefault;
@@ -264,7 +224,6 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   RELEASE (settings);
   RELEASE (window);
   RELEASE (openedWith);
-  RELEASE (openedDoubleClick);
   RELEASE (shownState);
   [super dealloc];
 }
@@ -272,8 +231,6 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 - (void)applicationDidFinishLaunching:(NSNotification *)note
 {
   NSImage *icon = [NSImage imageNamed:@"Mouse.png"];
-  id saved = MSSavedDoubleClick ();
-
   if (icon != nil)
     [NSApp setApplicationIconImage:icon];
   [self buildMenu];
@@ -287,7 +244,6 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"Mouse"];
 
-  ASSIGN (openedDoubleClick, saved != nil ? saved : (id)[NSNull null]);
   settings = [[MSSettings alloc] initWithTypes:MSTypes () delegate:self];
   [self reload];
   [window makeKeyAndOrderFront:self];
@@ -346,10 +302,10 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
       && [[settings values] count] > 0)
     ASSIGN (openedWith, [settings snapshotOfKeys:MSKeys ()]);
 
-  state = [NSString stringWithFormat:@"%d %d %d\n%@\n%@",
+  state = [NSString stringWithFormat:@"%d %d\n%@\n%@",
                     (int) [settings isConnected],
                     (int) [settings canChangeSettings],
-                    MSDoubleClickTime (), [self mice], [settings values]];
+                    [self mice], [settings values]];
   if ([state isEqual:shownState])
     return;
   ASSIGN (shownState, state);
@@ -552,13 +508,8 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   /* Fast at the right: the slider runs the other way from the time. */
   y += MSAddSlider (view, y, @"Double-click speed:",
                     -MSDoubleClickSlowest, -MSDoubleClickFastest,
-                    -MSDoubleClickTime (), @"Slow", @"Fast", self,
+                    -MSDoubleClickTime (settings), @"Slow", @"Fast", self,
                     @selector (setDoubleClickSpeed:));
-  y += 4;
-  y += MSAddNote (view, x, y, width - x,
-                  @"Saved for GNUstep (GSDoubleClickTime). WindowServer "
-                  @"doesn't read it yet and counts clicks within half a "
-                  @"second.", 30);
 
   [view setFrameSize:NSMakeSize (width, y)];
   return view;
@@ -680,7 +631,9 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   /* Steps of 50 ms */
   int ms = (int) lrint (-[sender doubleValue] / 50.0) * 50;
 
-  MSSaveDoubleClick ([NSNumber numberWithInt:ms]);
+  [self report:[settings setValue:[NSString stringWithFormat:@"%d", ms]
+                           forKey:@"DoubleClickTime"]
+          what:@"change the double-click speed"];
   MSChanged ();
 }
 
@@ -706,7 +659,6 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 
 - (void)useDefaults:(id)sender
 {
-  MSSaveDoubleClick (nil);
   [self report:[settings resetKeys:MSKeys ()]
           what:@"go back to the defaults"];
   MSChanged ();
@@ -714,8 +666,6 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 
 - (void)revert:(id)sender
 {
-  MSSaveDoubleClick (openedDoubleClick != [NSNull null]
-                     ? openedDoubleClick : nil);
   if (openedWith != nil)
     [self report:[settings restore:openedWith]
             what:@"go back to the earlier settings"];

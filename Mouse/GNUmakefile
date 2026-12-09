@@ -4,7 +4,7 @@
 # Mouse.app: tracking speed, pointer acceleration, left or right
 # handed, natural scrolling and scroll speed, set through NextBSD's
 # WindowServer and saved in the user's org.nextbsd.WindowServer
-# defaults, and double-click speed (GNUstep's GSDoubleClickTime).
+# defaults, and double-click speed (WindowServer's DoubleClickTime).
 # Installed like the other desktop apps, in the USER domain
 # (~/Applications) for now.
 
