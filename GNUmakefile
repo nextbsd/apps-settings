@@ -10,6 +10,6 @@ endif
 include $(GNUSTEP_MAKEFILES)/common.make
 
 SUBPROJECTS = Displays Bluetooth Energy Keyboard Sound DateTime Trackpad Mouse \
-	UsersLogin Printers Network LanguageRegion Webcam Screenshot
+	UsersLogin Printers Network LanguageRegion Webcam Screenshot Welcome
 
 include $(GNUSTEP_MAKEFILES)/aggregate.make
