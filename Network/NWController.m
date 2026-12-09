@@ -21,9 +21,9 @@
 #define NWTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
 #define NWBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
 #define NWWindowWidth 720.0
-#define NWNamesHeight 108.0
+#define NWNamesHeight 100.0
 #define NWListWidth 180.0
-#define NWBodyHeight 530.0
+#define NWBodyHeight 496.0
 #define NWSideGap 12.0		/* METRICS_SPACE_12: side by side */
 #define NWDetailX (NWMargin + NWListWidth + NWSideGap)
 #define NWDetailWidth (NWWindowWidth - NWDetailX - NWMargin)
@@ -31,7 +31,7 @@
 #define NWFieldX (NWLabelWidth + 8)	/* METRICS_SPACE_8: label and control */
 #define NWFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
 #define NWSwitchHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
-#define NWRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define NWRowGap 12.0		/* METRICS_BUTTON_VERT_INTERSPACE: form rows */
 #define NWGroupGap 20.0		/* METRICS_SPACE_20: two groups */
 #define NWRowStep (NWFieldHeight + NWRowGap)
 #define NWButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
