@@ -12,9 +12,6 @@
  * to the system's values, Revert to the ones from when the app opened.
  * Without a mouse (WindowServer's device list) the window says so
  * instead of showing the controls.
- *
- * Double-click speed is GNUstep's GSDoubleClickTime default in
- * NSGlobalDomain, in milliseconds, not a WindowServer setting.
  */
 
 #import <AppKit/AppKit.h>
@@ -25,7 +22,6 @@
   NSWindow *window;
   MSSettings *settings;
   id openedWith;		/* snapshot for Revert */
-  id openedDoubleClick;		/* GSDoubleClickTime then, or NSNull */
   NSString *shownState;		/* what the window was built from */
 }
 @end

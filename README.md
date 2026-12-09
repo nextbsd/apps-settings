@@ -223,8 +223,7 @@ Trackpad and Mouse change WindowServer's settings while it runs
 login (`wsctl settings reload`). Natural scrolling and scroll speed are
 one key each, so the two apps share them. Each app says so when
 WindowServer's device list (`wsctl devices`) has no trackpad or mouse.
-Mouse's double-click speed is GNUstep's `GSDoubleClickTime` in
-`NSGlobalDomain`.
+Mouse's double-click speed is WindowServer's `DoubleClickTime`.
 
 Language & Region writes the two `NSGlobalDomain` keys libs-base reads:
 `NSLanguages`, the preferred languages in order ("de", "en"), and

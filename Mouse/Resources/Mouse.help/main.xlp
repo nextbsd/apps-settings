@@ -64,10 +64,6 @@ Changing them here changes them in Trackpad too.</note>
   <li><b>"Only the user logged in at the display can change it"</b>: you
   can change the mouse only from the account that is logged in at the
   screen, not from another login.</li>
-  <li><b>Double-clicks don't follow the new speed everywhere.</b> The
-  double-click speed is saved for apps, but the window system doesn't use
-  it yet and still counts two clicks within half a second as a
-  double-click.</li>
 </ul>
 </chapter>
 </document>
