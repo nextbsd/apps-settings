@@ -92,7 +92,15 @@ DTCityOfZone (NSString *name)
 static NSArray *
 DTTableLines (NSString *path)
 {
-  NSString *text = [NSString stringWithContentsOfFile:path];
+  /* tzdata's tables are UTF-8 ("Côte d'Ivoire", "Curaçao"); without
+     an encoding they were read as Latin-1 and showed "CÃ´te". */
+  NSString *text = [NSString stringWithContentsOfFile:path
+                                             encoding:NSUTF8StringEncoding
+                                                error:NULL];
+  if (text == nil)	/* not UTF-8 after all */
+    text = [NSString stringWithContentsOfFile:path
+                                     encoding:NSISOLatin1StringEncoding
+                                        error:NULL];
   NSMutableArray *lines = [NSMutableArray array];
   NSEnumerator *e;
   NSString *line;
