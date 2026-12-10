@@ -185,20 +185,26 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
   /* For looking at every page (a test, or a screenshot for the help):
      defaults write org.nextbsd.Welcome WLShowAllPages YES */
   if ([[NSUserDefaults standardUserDefaults] boolForKey:@"WLShowAllPages"])
-    return live ? [NSArray arrayWithObjects:@"welcome", @"desktop", @"network", @"install", nil]
-                : [NSArray arrayWithObjects:@"welcome", @"desktop", @"language", @"timezone",
-                                            @"network", @"find", nil];
+    {
+      [list addObjectsFromArray:[NSArray arrayWithObjects:@"welcome", @"desktop",
+                                   @"language", @"timezone", @"network", @"find", nil]];
+      if (live)
+        [list addObject:@"install"];
+      return list;
+    }
+  /* The same pages on live media as on an installed system: this is the
+     account's only run, and the installer takes its answers along
+     (nextbsd/nextbsd#890). */
   [list addObject:@"welcome"];
   [list addObject:@"desktop"];
-  if (!live)
-    {
-      [list addObject:@"language"];
-      if ([DTCurrentZoneName () length] == 0)
-        [list addObject:@"timezone"];
-    }
+  [list addObject:@"language"];
+  if ([DTCurrentZoneName () length] == 0)
+    [list addObject:@"timezone"];
   if (!networkUp)
     [list addObject:@"network"];
-  [list addObject:live ? @"install" : @"find"];
+  [list addObject:@"find"];
+  if (live)
+    [list addObject:@"install"];
   return list;
 }
 
@@ -212,8 +218,11 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
 
   live = WLIsLiveMedia ();
   reopened = [defaults boolForKey:@"WLReopened"];
-  /* Once per account on an installed system, unless opened on purpose. */
-  if (!live && !reopened
+  /* Once per account, at its first login, unless opened on purpose
+     (nextbsd/nextbsd#890). On live media the account is new at every
+     start; an install takes it along, marked done, so the installed
+     system doesn't ask again. */
+  if (!reopened
       && [[[defaults persistentDomainForName:WLDomain] objectForKey:WLDoneKey] boolValue])
     {
       [NSApp terminate:self];
@@ -283,10 +292,10 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
   return NO;
 }
 
-/* Done for good on an installed system; then quit. */
+/* Done for good for this account, however it ended; then quit. */
 - (void)finish
 {
-  if (!live && !reopened)
+  if (!reopened)
     {
       NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
       NSMutableDictionary *mine = [NSMutableDictionary dictionaryWithDictionary:
@@ -451,7 +460,8 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
                             13, NO, YES)];
   [self note:(live
               ? @"Running from live media. Nothing is written to disk: look around as "
-                @"long as you like, and install when you are ready."
+                @"long as you like, and install when you are ready. What you choose here "
+                @"comes along when you install."
               : @"Everything asked here can be changed later. The desktop style is in "
                 @"Workspace → Preferences → Desktop; the rest is in the settings apps, "
                 @"under Preferences in the Dock.")
