@@ -167,6 +167,7 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
   RELEASE (zoneName);
   RELEASE (networks);
   RELEASE (wlanInterface);
+  RELEASE (joining);
   DEALLOC;
 }
 
@@ -376,6 +377,8 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
   [rail setTitles:titles current:step];
   [netTimer invalidate];
   netTimer = nil;
+  shown++;			/* wlan results for the old page are dropped */
+  DESTROY (joining);
   [AUTORELEASE ([[page subviews] copy]) makeObjectsPerformSelector:@selector (removeFromSuperview)];
   netTable = nil;
   zoneTable = nil;
@@ -396,6 +399,8 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
     [self buildFind];
 
   [back setEnabled:step > 0];
+  [next setEnabled:YES];	/* a join may have left them off */
+  [skip setEnabled:YES];
   [next setTitle:[name isEqual:@"install"] ? @"Install…" : last ? @"Done" : @"Continue"];
   if (reopened || (last && ![name isEqual:@"install"]))
     [skip setHidden:YES];
@@ -747,10 +752,71 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
 
 /* -- Network -- */
 
+/* wlan(8) without blocking the window (nextbsd/nextbsd#888): a scan takes
+   seconds and a join up to a minute, and the page has to keep answering.
+   The selector gets the exit status, output and error, and only if the
+   page it was started for is still showing. */
+- (void)runWlan:(NSArray *)args then:(SEL)done
+{
+  NSTask *task = AUTORELEASE ([[NSTask alloc] init]);
+  NSPipe *output = [NSPipe pipe], *error = [NSPipe pipe];
+
+  [task setLaunchPath:WLWlan];
+  [task setArguments:args];
+  [task setStandardOutput:output];
+  [task setStandardError:error];
+  [task setStandardInput:[NSFileHandle fileHandleWithNullDevice]];
+  NS_DURING
+    [task launch];
+  NS_HANDLER
+    [self performSelector:done withObject:[NSDictionary dictionaryWithObjectsAndKeys:
+        [NSNumber numberWithInt:1], @"status", @"", @"output",
+        @"wlan(8) is missing", @"error", nil]];
+    return;
+  NS_ENDHANDLER
+  wlanRunning++;
+  [self performSelector:@selector (collectWlan:)
+             withObject:[NSDictionary dictionaryWithObjectsAndKeys:
+                           task, @"task", output, @"output", error, @"error",
+                           NSStringFromSelector (done), @"done",
+                           [NSNumber numberWithUnsignedInteger:shown], @"shown", nil]
+             afterDelay:0.2];
+}
+
+- (void)collectWlan:(NSDictionary *)job
+{
+  NSTask *task = [job objectForKey:@"task"];
+  NSData *output, *error;
+
+  if ([task isRunning])
+    {
+      [self performSelector:@selector (collectWlan:) withObject:job afterDelay:0.25];
+      return;
+    }
+  wlanRunning--;
+  output = [[[job objectForKey:@"output"] fileHandleForReading] readDataToEndOfFile];
+  error = [[[job objectForKey:@"error"] fileHandleForReading] readDataToEndOfFile];
+  if ([[job objectForKey:@"shown"] unsignedIntegerValue] != shown)
+    return;			/* that page has gone */
+  [self performSelector:NSSelectorFromString ([job objectForKey:@"done"])
+             withObject:[NSDictionary dictionaryWithObjectsAndKeys:
+                           [NSNumber numberWithInt:[task terminationStatus]], @"status",
+                           AUTORELEASE ([[NSString alloc] initWithData:output
+                                                              encoding:NSUTF8StringEncoding]),
+                           @"output",
+                           AUTORELEASE ([[NSString alloc] initWithData:error
+                                                              encoding:NSUTF8StringEncoding]),
+                           @"error", nil]];
+}
+
 - (void)scanNetworks
 {
-  NSArray *lines = [WLRun (WLWlan, [NSArray arrayWithObject:@"scan"])
-                     componentsSeparatedByString:@"\n"];
+  [self runWlan:[NSArray arrayWithObject:@"scan"] then:@selector (scanFinished:)];
+}
+
+- (void)scanFinished:(NSDictionary *)result
+{
+  NSArray *lines = [[result objectForKey:@"output"] componentsSeparatedByString:@"\n"];
   NSMutableArray *found = [NSMutableArray array];
   NSMutableSet *seen = [NSMutableSet set];
   NSUInteger i;
@@ -774,30 +840,58 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
         continue;
       [seen addObject:ssid];
       [found addObject:[NSDictionary dictionaryWithObjectsAndKeys:ssid, @"ssid",
-                          [security isEqual:@"NONE"] || [security length] == 0 ? @"open"
-                                                                              : @"secured",
+                          [security isEqual:@"NONE"] || [security isEqual:@"OPEN"]
+                          || [security length] == 0 ? @"open" : @"secured",
                           @"security", nil]];
     }
   ASSIGN (networks, found);
   [netTable reloadData];
+  if (joining != nil)
+    return;
+  if ([found count] == 0)
+    {
+      /* Nothing yet (a radio still waking up): look again soon. */
+      [netStatus setStringValue:@"No networks found yet. Still looking…"];
+      [self performSelector:@selector (rescan:)
+                 withObject:[NSNumber numberWithUnsignedInteger:shown] afterDelay:5];
+    }
+  else
+    [netStatus setStringValue:@""];
+}
+
+- (void)rescan:(NSNumber *)forPage
+{
+  if ([forPage unsignedIntegerValue] == shown)
+    [self scanNetworks];
+}
+
+/* On to the page after this one: the network is up. */
+- (void)networkIsUp
+{
+  [netTimer invalidate];
+  netTimer = nil;
+  step++;
+  if (step >= [pages count])
+    [self finish];
+  else
+    [self show];
+}
+
+- (void)statusFinished:(NSDictionary *)result
+{
+  if (joining == nil
+      && [[result objectForKey:@"output"] rangeOfString:@"state:     connected"].location
+         != NSNotFound)
+    [self networkIsUp];
 }
 
 - (void)watchNetwork:(NSTimer *)timer
 {
-  NSString *status = WLRun (WLWlan, [NSArray arrayWithObject:@"status"]);
-
-  /* A cable plugged in, or the join finished: on to the next page. */
-  if (WLWiredHasAddress ()
-      || ([status rangeOfString:@"state:     connected"].location != NSNotFound))
-    {
-      [netTimer invalidate];
-      netTimer = nil;
-      step++;
-      if (step >= [pages count])
-        [self finish];
-      else
-        [self show];
-    }
+  /* A cable plugged in, or a network joined some other way. */
+  if (WLWiredHasAddress ())
+    [self networkIsUp];
+  else if (wlanRunning == 0 && joining == nil)
+    [self runWlan:[NSArray arrayWithObject:@"status"] then:@selector (statusFinished:)];
 }
 
 - (void)buildNetwork
@@ -830,37 +924,97 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
                               initWithFrame:NSMakeRect (WLMargin + 92, 230, w - 92, 22)]);
   [passphrase setEnabled:NO];
   [page addSubview:passphrase];
-  netStatus = WLLabel (NSMakeRect (WLMargin, 262, w, 34), @"", WLSmallSize, NO, YES);
+  netStatus = WLLabel (NSMakeRect (WLMargin, 262, w, 34), @"Looking for networks…",
+                       WLSmallSize, NO, YES);
   [page addSubview:netStatus];
   [self scanNetworks];
+}
+
+/* While wlan joins, nothing on the page can start another. */
+- (void)setJoinControlsEnabled:(BOOL)on
+{
+  NSInteger row = [netTable selectedRow];
+
+  [netTable setEnabled:on];
+  [passphrase setEnabled:on && row >= 0
+                && ![[[networks objectAtIndex:row] objectForKey:@"security"] isEqual:@"open"]];
+  [next setEnabled:on];
+  [back setEnabled:on && step > 0];
+  [skip setEnabled:on];
 }
 
 - (BOOL)joinNetwork
 {
   NSInteger row = [netTable selectedRow];
+  NSString *typed = [passphrase stringValue];
   NSDictionary *n;
-  NSMutableArray *args;
 
+  if (joining != nil)
+    return NO;			/* one join at a time */
   if (netTable == nil || row < 0)
     return YES;		/* nothing chosen: go on */
   n = [networks objectAtIndex:row];
-  args = [NSMutableArray arrayWithObjects:@"connect", [n objectForKey:@"ssid"], nil];
-  if ([[n objectForKey:@"security"] isEqual:@"secured"])
+  if ([[n objectForKey:@"security"] isEqual:@"open"])
+    typed = @"";
+  else if ([typed length] > 0 && ([typed length] < 8 || [typed length] > 63))
     {
-      if ([[passphrase stringValue] length] == 0)
-        {
-          [netStatus setStringValue:@"Type the network's passphrase, then Join."];
-          return NO;
-        }
-      /* Always with the passphrase: wlan saves a network joined without
-         one as open. */
-      [args addObject:[passphrase stringValue]];
+      [netStatus setStringValue:@"A passphrase has 8 to 63 characters."];
+      return NO;
     }
-  WLRun (WLWlan, args);
-  [netStatus setStringValue:[NSString stringWithFormat:@"Joining %@… This page moves on "
-                               @"once it is connected; a wrong passphrase is reported here.",
-                               [n objectForKey:@"ssid"]]];
-  return NO;			/* the timer moves on */
+  ASSIGN (joining, [n objectForKey:@"ssid"]);
+  joiningTyped = [typed length] > 0;
+  [self setJoinControlsEnabled:NO];
+  [netStatus setStringValue:[NSString stringWithFormat:@"Joining “%@”…", joining]];
+  /* -w waits for the outcome; with no passphrase, a network joined before
+     uses the one saved, and wlan says when one is needed. */
+  [self runWlan:[NSArray arrayWithObjects:@"connect", @"-w", joining, typed, nil]
+           then:@selector (joinFinished:)];
+  return NO;			/* joinFinished: moves on */
+}
+
+- (void)joinFinished:(NSDictionary *)result
+{
+  int status = [[result objectForKey:@"status"] intValue];
+  NSString *error = [result objectForKey:@"error"];
+  NSString *ssid = AUTORELEASE (RETAIN (joining));
+  NSRange said = [error rangeOfString:@"': "];
+  NSString *text;
+
+  DESTROY (joining);
+  [self setJoinControlsEnabled:YES];
+  if (status == 0)
+    {
+      [netStatus setStringValue:[NSString stringWithFormat:@"Connected to “%@”.", ssid]];
+      [self networkIsUp];
+      return;
+    }
+  if (status == 2 && [error rangeOfString:@"not remembered"].location != NSNotFound)
+    text = [NSString stringWithFormat:@"“%@” is secured. Type its passphrase, then Join.", ssid];
+  else if (status == 2 && [error rangeOfString:@"incorrect"].location != NSNotFound)
+    text = [NSString stringWithFormat:joiningTyped
+                       ? @"The passphrase for “%@” is incorrect. Type it again, then Join."
+                       : @"The saved passphrase for “%@” is incorrect. Type it again, then Join.",
+                     ssid];
+  else if (status == 3)
+    text = [NSString stringWithFormat:@"“%@” is not in range. Choose another network, "
+                                      @"or move closer and Join again.", ssid];
+  else
+    {
+      /* "wlan: connect: 'X': the network refused the join" */
+      if (said.location != NSNotFound)
+        error = [error substringFromIndex:NSMaxRange (said)];
+      error = [error stringByTrimmingCharactersInSet:
+                       [NSCharacterSet whitespaceAndNewlineCharacterSet]];
+      text = [NSString stringWithFormat:@"Could not join “%@”%@%@.", ssid,
+                       [error length] ? @": " : @"", error];
+    }
+  [netStatus setStringValue:text];
+  if (status == 2)
+    {
+      [passphrase setStringValue:@""];
+      [passphrase setEnabled:YES];
+      [window makeFirstResponder:passphrase];
+    }
 }
 
 /* -- Where things are / Install -- */

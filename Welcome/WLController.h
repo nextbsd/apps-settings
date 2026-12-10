@@ -51,5 +51,9 @@
   NSTextField *netStatus;
   NSString *wlanInterface;
   NSTimer *netTimer;
+  NSUInteger shown;		/* bumped by every page shown */
+  NSInteger wlanRunning;	/* wlan(8) tasks not finished */
+  NSString *joining;		/* the network wlan is joining */
+  BOOL joiningTyped;		/* ...with a passphrase typed */
 }
 @end
