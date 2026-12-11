@@ -446,9 +446,10 @@ ENDuration (int minutes)
                health, battery.maxCapacity, battery.designCapacity];
   if (battery.cycleCount >= 0)
     [condition appendFormat:@" Cycle count %d.", battery.cycleCount];
-  [view addSubview:ENLabel (NSMakeRect (textX, y + 36, textW, 16), condition,
+  /* Two lines: the capacity and the cycle count don't fit on one. */
+  [view addSubview:ENLabel (NSMakeRect (textX, y + 36, textW, 30), condition,
                             ENSmallFont ())];
-  y += 48 + ENRowGap;
+  y += 66 + ENRowGap;
 
   if (dockExtraInstalled)
     {
