@@ -153,6 +153,46 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
 - (BOOL)leavePage:(NSString *)name;
 @end
 
+/* Show a password field's text, or hide it again (#956): the field keeps
+   its text, its look and, while it's being typed in, the caret at the end.
+   A secure cell edits in a text view of its own, not the window's field
+   editor, so keep the text (validateEditing), take that editor down
+   (abortEditing), swap the cell, and start editing again. */
+static void
+SetPasswordShown (NSTextField *field, BOOL shown)
+{
+  NSTextFieldCell *old = [field cell], *cell;
+  BOOL editing = [field currentEditor] != nil;
+  NSString *s;
+
+  if (shown == ![old isKindOfClass:[NSSecureTextFieldCell class]])
+    return;
+  if (editing)
+    {
+      [field validateEditing];
+      [field abortEditing];
+    }
+  s = [field stringValue];
+  cell = shown ? [[NSTextFieldCell alloc] initTextCell:s]
+               : [[NSSecureTextFieldCell alloc] initTextCell:s];
+  [cell setEditable:[old isEditable]];
+  [cell setSelectable:[old isSelectable]];
+  [cell setBezeled:[old isBezeled]];
+  [cell setBordered:[old isBordered]];
+  [cell setDrawsBackground:[old drawsBackground]];
+  [cell setScrollable:[old isScrollable]];
+  [cell setFont:[old font]];
+  [cell setEnabled:[old isEnabled]];
+  [cell setAlignment:[old alignment]];
+  [cell setTarget:[old target]];
+  [cell setAction:[old action]];
+  [field setCell:cell];
+  RELEASE (cell);
+  [field setNeedsDisplay:YES];
+  if (editing && [[field window] makeFirstResponder:field])
+    [[field currentEditor] setSelectedRange:NSMakeRange ([s length], 0)];
+}
+
 @implementation WLController
 
 - (void)dealloc
@@ -931,13 +971,28 @@ WLLabel (NSRect frame, NSString *text, CGFloat size, BOOL bold, BOOL dim)
                                       [NSNumber numberWithFloat:80], nil]];
   [page addSubview:WLLabel (NSMakeRect (WLMargin, 233, 84, 18), @"Passphrase:", 13, NO, YES)];
   passphrase = AUTORELEASE ([[NSSecureTextField alloc]
-                              initWithFrame:NSMakeRect (WLMargin + 92, 230, w - 92, 22)]);
+                              initWithFrame:NSMakeRect (WLMargin + 92, 230, w - 92 - 138, 22)]);
   [passphrase setEnabled:NO];
   [page addSubview:passphrase];
+  {
+    NSButton *show = AUTORELEASE ([[NSButton alloc]
+                                    initWithFrame:NSMakeRect (WLMargin + w - 128, 232, 128, 18)]);
+    [show setButtonType:NSSwitchButton];
+    [show setTitle:@"Show password"];
+    [show setState:NSOffState];
+    [show setTarget:self];
+    [show setAction:@selector (showPassphrase:)];
+    [page addSubview:show];
+  }
   netStatus = WLLabel (NSMakeRect (WLMargin, 262, w, 34), @"Looking for networks…",
                        WLSmallSize, NO, YES);
   [page addSubview:netStatus];
   [self scanNetworks];
+}
+
+- (void)showPassphrase:(id)sender
+{
+  SetPasswordShown (passphrase, [sender state] == NSOnState);
 }
 
 /* While wlan joins, nothing on the page can start another. */

@@ -52,10 +52,12 @@ enum
   NWRowSSID,
   NWRowSecurity,
   NWRowPassphrase,
+  NWRowShowPassphrase,
   NWRowMethod,
   NWRowInner,
   NWRowUser,
   NWRowPassword,
+  NWRowShowPassword,
   NWRowAnonymous,
   NWRowServer,
   NWRowCA,
@@ -63,6 +65,7 @@ enum
   NWRowCert,
   NWRowKey,
   NWRowKeyPassphrase,
+  NWRowShowKeyPassphrase,
   NWRowCount
 };
 
@@ -102,11 +105,53 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
     [d setObject:s forKey:key];
 }
 
+/* Show a password field's text, or hide it again (#956): the field keeps
+   its text, its look and, while it's being typed in, the caret at the end.
+   A secure cell edits in a text view of its own, not the window's field
+   editor, so keep the text (validateEditing), take that editor down
+   (abortEditing), swap the cell, and start editing again. */
+static void
+SetPasswordShown (NSTextField *field, BOOL shown)
+{
+  NSTextFieldCell *old = [field cell], *cell;
+  BOOL editing = [field currentEditor] != nil;
+  NSString *s;
+
+  if (shown == ![old isKindOfClass:[NSSecureTextFieldCell class]])
+    return;
+  if (editing)
+    {
+      [field validateEditing];
+      [field abortEditing];
+    }
+  s = [field stringValue];
+  cell = shown ? [[NSTextFieldCell alloc] initTextCell:s]
+               : [[NSSecureTextFieldCell alloc] initTextCell:s];
+  [cell setEditable:[old isEditable]];
+  [cell setSelectable:[old isSelectable]];
+  [cell setBezeled:[old isBezeled]];
+  [cell setBordered:[old isBordered]];
+  [cell setDrawsBackground:[old drawsBackground]];
+  [cell setScrollable:[old isScrollable]];
+  [cell setFont:[old font]];
+  [cell setEnabled:[old isEnabled]];
+  [cell setAlignment:[old alignment]];
+  [cell setTarget:[old target]];
+  [cell setAction:[old action]];
+  [field setCell:cell];
+  RELEASE (cell);
+  [field setNeedsDisplay:YES];
+  if (editing && [[field window] makeFirstResponder:field])
+    [[field currentEditor] setSelectedRange:NSMakeRange ([s length], 0)];
+}
+
 @interface NWJoinPanel (Private)
 - (id)initForNetwork:(NSString *)ssid security:(int)security;
 - (void)addRow:(NSString *)label views:(NSArray *)views;
 - (NSTextField *)field:(Class)class width:(CGFloat)width;
 - (NSButton *)chooseButtonFor:(NSTextField *)field;
+- (NSButton *)showButtonFor:(NSTextField *)field;
+- (void)showPassword:(id)sender;
 - (void)layout;
 - (NSDictionary *)answer;
 - (void)changed:(id)sender;
@@ -222,6 +267,8 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
   passphraseField = (NSSecureTextField *)
     [self field:[NSSecureTextField class] width:NWFieldWidth];
   [self addRow:@"Password:" views:[NSArray arrayWithObject:passphraseField]];
+  [self addRow:@"" views:[NSArray arrayWithObject:
+                               [self showButtonFor:passphraseField]]];
 
   methodPopup = AUTORELEASE ([[NSPopUpButton alloc]
                                initWithFrame:NSMakeRect (0, 0, 200, NWRowHeight)
@@ -250,6 +297,8 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
   passwordField = (NSSecureTextField *)
     [self field:[NSSecureTextField class] width:NWFieldWidth];
   [self addRow:@"Password:" views:[NSArray arrayWithObject:passwordField]];
+  [self addRow:@"" views:[NSArray arrayWithObject:
+                               [self showButtonFor:passwordField]]];
   anonymousField = [self field:[NSTextField class] width:NWFieldWidth];
   [anonymousField setToolTip:@"Sent before the encrypted tunnel starts, "
                              @"instead of the user name. Leave it empty "
@@ -291,6 +340,8 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
     [self field:[NSSecureTextField class] width:NWFieldWidth];
   [self addRow:@"Key Password:"
          views:[NSArray arrayWithObject:keyPassphraseField]];
+  [self addRow:@"" views:[NSArray arrayWithObject:
+                               [self showButtonFor:keyPassphraseField]]];
 
   joinButton = AUTORELEASE ([[NSButton alloc]
                               initWithFrame:NSMakeRect (0, 0, NWButtonWidth,
@@ -363,6 +414,27 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
   return b;
 }
 
+/* "Show password" under a password field (#956). */
+- (NSButton *)showButtonFor:(NSTextField *)field
+{
+  NSButton *b = AUTORELEASE ([[NSButton alloc]
+                               initWithFrame:NSMakeRect (0, 0, NWFieldWidth,
+                                                         NWSwitchHeight)]);
+  [b setButtonType:NSSwitchButton];
+  [b setTitle:@"Show password"];
+  [b setState:NSOffState];
+  [b setTarget:self];
+  [b setAction:@selector (showPassword:)];
+  [[b cell] setRepresentedObject:field];
+  return b;
+}
+
+- (void)showPassword:(id)sender
+{
+  SetPasswordShown ([[sender cell] representedObject],
+                    [sender state] == NSOnState);
+}
+
 /* Show the rows the security and method need, top down, and size the
    panel to them. */
 - (void)layout
@@ -380,10 +452,12 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
   show[NWRowSSID] = YES;
   show[NWRowSecurity] = YES;
   show[NWRowPassphrase] = security == NWJoinPersonal;
+  show[NWRowShowPassphrase] = show[NWRowPassphrase];
   show[NWRowMethod] = enterprise;
   show[NWRowInner] = enterprise && method == NWEAPTTLS;
   show[NWRowUser] = enterprise;
   show[NWRowPassword] = enterprise && !tls;
+  show[NWRowShowPassword] = show[NWRowPassword];
   show[NWRowAnonymous] = enterprise && !tls;
   show[NWRowServer] = enterprise && !noVerify;
   show[NWRowCA] = enterprise && !noVerify;
@@ -391,6 +465,7 @@ NWSetString (NSMutableDictionary *d, NSString *key, NSTextField *field)
   show[NWRowCert] = enterprise && tls;
   show[NWRowKey] = enterprise && tls;
   show[NWRowKeyPassphrase] = enterprise && tls;
+  show[NWRowShowKeyPassphrase] = show[NWRowKeyPassphrase];
 
   for (i = 0; i < NWRowCount; i++)
     {
