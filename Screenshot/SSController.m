@@ -252,31 +252,10 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
 
 /* ---- the app ---- */
 
-- (void)buildMenu
-{
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Screenshot"]);
-  NSMenu *capture = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Capture"]);
-
-  [menu addItemWithTitle:@"Info..." action:@selector (orderFrontStandardInfoPanel:)
-           keyEquivalent:@""];
-  [[menu addItemWithTitle:@"Capture" action:NULL keyEquivalent:@""]
-    setSubmenu:capture];
-  [capture addItemWithTitle:@"Screen" action:@selector (captureScreen:)
-              keyEquivalent:@""];
-  [capture addItemWithTitle:@"Selection" action:@selector (captureSelection:)
-              keyEquivalent:@""];
-  [capture addItemWithTitle:@"Window" action:@selector (captureWindow:)
-              keyEquivalent:@""];
-  [capture addItemWithTitle:@"Show Toolbar" action:@selector (showToolbar:)
-              keyEquivalent:@""];
-  [capture addItem:[NSMenuItem separatorItem]];
-  [capture addItemWithTitle:@"Stop Recording" action:@selector (stopRecording:)
-              keyEquivalent:@""];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:)
-           keyEquivalent:@"q"];
-  [NSApp setMainMenu:menu];
-}
+/* No menu of its own: an agent, as macOS's screenshot tool is. Its
+   toolbar has every choice, and while it's up the menu bar keeps the menus
+   of the app you were in (WindowServer keeps the bar already on the strip
+   for an app with windows and no bar). */
 
 - (void)applicationDidFinishLaunching:(NSNotification *)note
 {
@@ -301,7 +280,6 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
               name:SSStopNotification object:nil];
   [dnc addObserver:self selector:@selector (queryNotified:)
               name:SSRecordingQueryNotification object:nil];
-  [self buildMenu];
   [self handleRequest:_firstRequest];
 }
 
