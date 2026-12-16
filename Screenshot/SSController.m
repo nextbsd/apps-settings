@@ -247,6 +247,7 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
   RELEASE (_thumbnail);
   RELEASE (_recordPath);
   RELEASE (_recordStarted);
+  RELEASE (_firstFrame);
   [super dealloc];
 }
 
@@ -1164,6 +1165,40 @@ SSStreamEnded (int error, void *context)
   if (_cropX + _cropWidth > width || _cropY + _cropHeight > height)
     return;			/* the screen changed size: skip */
   SSRecorderFrame (_recorder, pixels, stride, _cropX, _cropY);
+  if (_firstFrame == nil)
+    {
+      /* Kept for the thumbnail when it stops: XRGB8888 (B, G, R, x in
+         memory) to RGB. */
+      NSBitmapImageRep *rep =
+        AUTORELEASE ([[NSBitmapImageRep alloc]
+                       initWithBitmapDataPlanes:NULL
+                                     pixelsWide:_cropWidth
+                                     pixelsHigh:_cropHeight
+                                  bitsPerSample:8 samplesPerPixel:3
+                                       hasAlpha:NO isPlanar:NO
+                                 colorSpaceName:NSDeviceRGBColorSpace
+                                    bytesPerRow:_cropWidth * 3
+                                   bitsPerPixel:24]);
+      unsigned char *out = [rep bitmapData];
+      int x, y;
+
+      for (y = 0; y < _cropHeight; y++)
+        {
+          const unsigned char *in = pixels + (size_t) (_cropY + y) * stride
+            + (size_t) _cropX * 4;
+          unsigned char *o = out + (size_t) y * _cropWidth * 3;
+
+          for (x = 0; x < _cropWidth; x++, in += 4, o += 3)
+            {
+              o[0] = in[2];
+              o[1] = in[1];
+              o[2] = in[0];
+            }
+        }
+      _firstFrame = [[NSImage alloc] initWithSize:
+                                       NSMakeSize (_cropWidth, _cropHeight)];
+      [_firstFrame addRepresentation:rep];
+    }
 }
 
 - (void)streamEnded:(int)error
@@ -1206,7 +1241,22 @@ SSStreamEnded (int error, void *context)
                        nil, error);
       return;
     }
-  /* Opened where .mov files open: Video, once it's there. */
+  /* As for a picture: its card, first frame and length; a click opens
+     it. Without the thumbnail, it opens at once, where .mov files open. */
+  if (path != nil && [result objectForKey:@"Frame"] != nil
+      && SSBoolDefault (SSShowThumbnailKey, YES))
+    {
+      NSImage *image = [result objectForKey:@"Frame"];
+      int seconds = (int) ([[result objectForKey:@"Seconds"] doubleValue] + 0.5);
+
+      [_thumbnail showMovie:image path:path
+                      title:[path lastPathComponent]
+                     detail:[NSString stringWithFormat:
+                                        @"Recording, %d:%02d · drag it into "
+                                      @"a document, or click to open",
+                                      seconds / 60, seconds % 60]];
+      return;
+    }
   if (path != nil && ![[NSWorkspace sharedWorkspace] openFile:path])
     NSLog (@"Screenshot: saved %@ (nothing opens .mov files yet)", path);
 }
@@ -1229,7 +1279,14 @@ SSStreamEnded (int error, void *context)
                          withObject:[NSDictionary dictionaryWithObjectsAndKeys:
                                                     [NSValue valueWithPointer:recorder],
                                                   @"Recorder",
-                                                  _recordPath, @"Path", nil]];
+                                                  _recordPath, @"Path",
+                                                  [NSNumber numberWithDouble:
+                                                    (_recordStarted != nil
+                                                     ? -[_recordStarted timeIntervalSinceNow]
+                                                     : 0)],
+                                                  @"Seconds",
+                                                  _firstFrame, @"Frame", nil]];
+  DESTROY (_firstFrame);
   DESTROY (_recordPath);
   DESTROY (_recordStarted);
 }

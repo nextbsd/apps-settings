@@ -29,13 +29,20 @@
   NSString *_detail;
   NSString *_path;
   BOOL _dragged;
+  BOOL _movie;
 }
+- (void)setMovie:(BOOL)movie;
 - (id)initWithFrame:(NSRect)frame owner:(SSThumbnail *)owner
               image:(NSImage *)image path:(NSString *)path
               title:(NSString *)title detail:(NSString *)detail;
 @end
 
 @implementation SSCardView
+
+- (void)setMovie:(BOOL)movie
+{
+  _movie = movie;
+}
 
 - (id)initWithFrame:(NSRect)frame owner:(SSThumbnail *)owner
               image:(NSImage *)image path:(NSString *)path
@@ -136,6 +143,22 @@
   NSRectFill (NSOffsetRect (pic, 0, -2));
   [_image drawInRect:pic fromRect:NSZeroRect
            operation:NSCompositeSourceOver fraction:1.0];
+  if (_movie)
+    {
+      /* A recording: a play mark in the middle of its first frame. */
+      CGFloat d = MIN (36, MIN (NSWidth (pic), NSHeight (pic)) * 0.5);
+      NSRect c = NSMakeRect (NSMidX (pic) - d / 2, NSMidY (pic) - d / 2, d, d);
+      NSBezierPath *play = [NSBezierPath bezierPath];
+
+      [[NSColor colorWithCalibratedWhite:0 alpha:0.55] set];
+      [[NSBezierPath bezierPathWithOvalInRect:c] fill];
+      [play moveToPoint:NSMakePoint (NSMinX (c) + d * 0.38, NSMinY (c) + d * 0.28)];
+      [play lineToPoint:NSMakePoint (NSMinX (c) + d * 0.38, NSMaxY (c) - d * 0.28)];
+      [play lineToPoint:NSMakePoint (NSMaxX (c) - d * 0.26, NSMidY (c))];
+      [play closePath];
+      [[NSColor colorWithCalibratedWhite:1 alpha:0.95] set];
+      [play fill];
+    }
 
   [[NSColor colorWithCalibratedWhite:(dark ? 1 : 0) alpha:0.16] set];
   [card setLineWidth:1.0];
@@ -289,11 +312,20 @@
                                                        SSCardHeight)
                                      owner:self image:image path:path
                                      title:title detail:detail];
+  [view setMovie:_movie];
+  _movie = NO;
   [_window setContentView:view];
   RELEASE (view);
   [_window orderFrontRegardless];
   [self slideFrom:NSMaxX (full) to:NSMinX (_shown) leaving:NO];
   [self startTimer];
+}
+
+- (void)showMovie:(NSImage *)frame path:(NSString *)path
+            title:(NSString *)title detail:(NSString *)detail
+{
+  _movie = YES;
+  [self showImage:frame path:path title:title detail:detail];
 }
 
 - (void)dismiss
