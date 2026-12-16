@@ -46,6 +46,7 @@
   int _cropX, _cropY, _cropWidth, _cropHeight;
   NSString *_recordPath;
   NSDate *_recordStarted;
+  NSImage *_firstFrame;		/* the recording's, for its thumbnail */
   /* quitting when idle */
   NSTimer *_idleTimer;
 }

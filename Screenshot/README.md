@@ -60,8 +60,10 @@ Desktop when that is the clipboard.
 While it records, the Dock's recording extra shows a red dot, the time
 and a stop button: in the menu bar in the Mac style, on the taskbar in the
 Windows style, in the Dock in the NeXT style. Stopping saves the movie
-and opens it with `-[NSWorkspace openFile:]`, so it opens in Video once
-Video is there. Command+Shift+5 while recording shows Stop.
+and shows its card in the corner, as for a picture: its first frame, kept
+as it was recorded, with a play mark and its length; click it to open the movie
+with `-[NSWorkspace openFile:]` (Video, once it's there), or drag it into a
+document. With Show Floating Thumbnail off, the movie opens at once. Command+Shift+5 while recording shows Stop.
 
 ## Asking Screenshot (for other apps)
 
