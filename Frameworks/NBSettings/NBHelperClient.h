@@ -125,5 +125,7 @@ int NBHelperUpdateRestart (const char *form);
 int NBHelperUpdateStartVersion (const char *form, const char *version);
 int NBHelperUpdateRemoveVersion (const char *form, const char *version);
 int NBHelperUpdateSetKeep (const char *form, int keep);
+/* The package channel (nextbsd/nextbsd#799). */
+int NBHelperUpdateSetChannel (const char *form, const char *channel);
 
 #endif
