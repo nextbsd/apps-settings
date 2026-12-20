@@ -359,4 +359,11 @@ NBNetList (NSDictionary *settings, NSString *key)
   return NBHelperUpdateSetKeep ([[auth externalForm] bytes], keep);
 }
 
++ (int)setUpdateChannel:(NSString *)channel
+          authorization:(NBAuthorization *)auth
+{
+  return NBHelperUpdateSetChannel ([[auth externalForm] bytes],
+                                   [channel UTF8String]);
+}
+
 @end

@@ -245,5 +245,9 @@ enum
 + (int)removeVersion:(NSString *)version
        authorization:(NBAuthorization *)auth;
 + (int)setKeepVersions:(int)keep authorization:(NBAuthorization *)auth;
+/* Follow another package channel: "continuous", "beta" or "release"
+ * (nextbsd/nextbsd#799). Nothing is checked or installed. */
++ (int)setUpdateChannel:(NSString *)channel
+          authorization:(NBAuthorization *)auth;
 
 @end

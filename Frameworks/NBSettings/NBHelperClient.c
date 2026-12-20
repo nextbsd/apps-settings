@@ -661,3 +661,22 @@ NBHelperUpdateSetKeep (const char *form, int keep)
   NBHelperRelease (port);
   return status;
 }
+
+int
+NBHelperUpdateSetChannel (const char *form, const char *channel)
+{
+  mach_port_t port = NBHelperPort ();
+  SHAuthForm f;
+  SHUpdateVersion c;
+  int status = NBHelperUnavailable;
+
+  if (port == MACH_PORT_NULL)
+    return NBHelperUnavailable;
+  memcpy (f, form, sizeof (f));
+  memset (c, 0, sizeof (c));
+  strncpy (c, channel, sizeof (c) - 1);
+  if (sh_update_set_channel (port, f, c, &status) != KERN_SUCCESS)
+    status = NBHelperUnavailable;
+  NBHelperRelease (port);
+  return status;
+}
