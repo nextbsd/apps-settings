@@ -1,0 +1,383 @@
+/* Bluetooth/BTController.m:182 */
+"bluetoothd isn't answering" = "bluetoothd isn't answering";
+
+/* Bluetooth/BTController.m:183 */
+"the request wasn't valid" = "the request wasn't valid";
+
+/* Bluetooth/BTController.m:184 */
+"there's no Bluetooth controller" = "there's no Bluetooth controller";
+
+/* Bluetooth/BTController.m:185 */
+"the device or controller can't do that" = "the device or controller can't do that";
+
+/* Bluetooth/BTController.m:186 */
+"Bluetooth is off" = "Bluetooth is off";
+
+/* Bluetooth/BTController.m:187 */
+"Bluetooth is busy; try again" = "Bluetooth is busy; try again";
+
+/* Bluetooth/BTController.m:188 */
+"the device isn't paired" = "the device isn't paired";
+
+/* Bluetooth/BTController.m:189 */
+"the device isn't connected" = "the device isn't connected";
+
+/* Bluetooth/BTController.m:190 */
+"the device isn't there" = "the device isn't there";
+
+/* Bluetooth/BTController.m:191 */
+"pairing failed" = "pairing failed";
+
+/* Bluetooth/BTController.m:192 */
+"the device didn't answer in time" = "the device didn't answer in time";
+
+/* Bluetooth/BTController.m:193 */
+"the device refused" = "the device refused";
+
+/* Bluetooth/BTController.m:194 */
+"there was nothing to answer" = "there was nothing to answer";
+
+/* Bluetooth/BTController.m:195 */
+"the pairing store couldn't be updated" = "the pairing store couldn't be updated";
+
+/* Bluetooth/BTController.m:196 */
+"something went wrong in bluetoothd" = "something went wrong in bluetoothd";
+
+/* Bluetooth/BTController.m:313, Bluetooth/BTController.m:428, Bluetooth/BTController.m:446, Bluetooth/BTController.m:479, Bluetooth/BTController.m:496, Bluetooth/BTController.m:530, Bluetooth/BTController.m:1092, Bluetooth/BTPairingPanel.m:157 */
+"Bluetooth" = "Bluetooth";
+
+/* Bluetooth/BTController.m:429 */
+"Couldn't pair with “%@”: %@." = "Couldn't pair with “%@”: %@.";
+
+/* Bluetooth/BTController.m:447, Bluetooth/BTController.m:453 */
+"Window" = "Window";
+
+/* Bluetooth/BTController.m:450 */
+"About Bluetooth" = "About Bluetooth";
+
+/* Bluetooth/BTController.m:454 */
+"Minimize" = "Minimize";
+
+/* Bluetooth/BTController.m:457 */
+"Close" = "Close";
+
+/* Bluetooth/BTController.m:462 */
+"Hide" = "Hide";
+
+/* Bluetooth/BTController.m:463 */
+"Quit" = "Quit";
+
+/* Bluetooth/BTController.m:480 */
+"My Devices" = "My Devices";
+
+/* Bluetooth/BTController.m:482 */
+"Nearby Devices" = "Nearby Devices";
+
+/* Bluetooth/BTController.m:542, Bluetooth/BTController.m:919 */
+"Turn Bluetooth Off" = "Turn Bluetooth Off";
+
+/* Bluetooth/BTController.m:549 */
+"Show Bluetooth in Dock" = "Show Bluetooth in Dock";
+
+/* Bluetooth/BTController.m:566, Bluetooth/BTController.m:641, Bluetooth/BTController.m:832, Bluetooth/BTDevice.m:146 */
+"Device" = "Device";
+
+/* Bluetooth/BTController.m:570, Bluetooth/BTController.m:644 */
+"Kind" = "Kind";
+
+/* Bluetooth/BTController.m:572 */
+"Battery" = "Battery";
+
+/* Bluetooth/BTController.m:574 */
+"Status" = "Status";
+
+/* Bluetooth/BTController.m:586 */
+"Connect" = "Connect";
+
+/* Bluetooth/BTController.m:591 */
+"Disconnect" = "Disconnect";
+
+/* Bluetooth/BTController.m:596 */
+"Remove..." = "Remove...";
+
+/* Bluetooth/BTController.m:600 */
+"Connect automatically" = "Connect automatically";
+
+/* Bluetooth/BTController.m:607 */
+"Play sound on this device" = "Play sound on this device";
+
+/* Bluetooth/BTController.m:613 */
+"Use it as:" = "Use it as:";
+
+/* Bluetooth/BTController.m:620 */
+"Stereo headphones" = "Stereo headphones";
+
+/* Bluetooth/BTController.m:622 */
+"Headset with microphone" = "Headset with microphone";
+
+/* Bluetooth/BTController.m:646 */
+"Signal" = "Signal";
+
+/* Bluetooth/BTController.m:664 */
+"Pair..." = "Pair...";
+
+/* Bluetooth/BTController.m:669 */
+"Search Again" = "Search Again";
+
+/* Bluetooth/BTController.m:874 */
+"Bluetooth: Unavailable" = "Bluetooth: Unavailable";
+
+/* Bluetooth/BTController.m:875 */
+"bluetoothd isn't running. Bluetooth will connect when it starts." = "bluetoothd isn't running. Bluetooth will connect when it starts.";
+
+/* Bluetooth/BTController.m:880 */
+"Bluetooth: No Controller" = "Bluetooth: No Controller";
+
+/* Bluetooth/BTController.m:881 */
+"This computer has no Bluetooth controller that NextBSD can use." = "This computer has no Bluetooth controller that NextBSD can use.";
+
+/* Bluetooth/BTController.m:888 */
+"Bluetooth: Starting" = "Bluetooth: Starting";
+
+/* Bluetooth/BTController.m:889 */
+"The Bluetooth controller is starting up." = "The Bluetooth controller is starting up.";
+
+/* Bluetooth/BTController.m:893 */
+"Bluetooth: Not Working" = "Bluetooth: Not Working";
+
+/* Bluetooth/BTController.m:894 */
+"The Bluetooth controller failed to start." = "The Bluetooth controller failed to start.";
+
+/* Bluetooth/BTController.m:898 */
+"Bluetooth: On" = "Bluetooth: On";
+
+/* Bluetooth/BTController.m:901 */
+"Discoverable as “%@”." = "Discoverable as “%@”.";
+
+/* Bluetooth/BTController.m:902 */
+"Discoverable as “%@” while this window is open." = "Discoverable as “%@” while this window is open.";
+
+/* Bluetooth/BTController.m:905 */
+"Known as “%@”." = "Known as “%@”.";
+
+/* Bluetooth/BTController.m:909 */
+"\nAddress: %s" = "\nAddress: %s";
+
+/* Bluetooth/BTController.m:914 */
+"Bluetooth: Off" = "Bluetooth: Off";
+
+/* Bluetooth/BTController.m:915 */
+"Turn Bluetooth on to use your devices and find new ones." = "Turn Bluetooth on to use your devices and find new ones.";
+
+/* Bluetooth/BTController.m:919 */
+"Turn Bluetooth On" = "Turn Bluetooth On";
+
+/* Bluetooth/BTController.m:954 */
+"No devices are paired. Pair one from Nearby Devices below." = "No devices are paired. Pair one from Nearby Devices below.";
+
+/* Bluetooth/BTController.m:957 */
+"Choose a device to connect, disconnect or remove it." = "Choose a device to connect, disconnect or remove it.";
+
+/* Bluetooth/BTController.m:968 */
+"Turn Bluetooth on to find devices." = "Turn Bluetooth on to find devices.";
+
+/* Bluetooth/BTController.m:970 */
+"Searching..." = "Searching...";
+
+/* Bluetooth/BTController.m:972 */
+"No devices found. Make sure yours is in pairing mode." = "No devices found. Make sure yours is in pairing mode.";
+
+/* Bluetooth/BTController.m:974 */
+"Put your device in pairing mode, choose it, and click Pair." = "Put your device in pairing mode, choose it, and click Pair.";
+
+/* Bluetooth/BTController.m:1093 */
+"Couldn't %@: %@." = "Couldn't %@: %@.";
+
+/* Bluetooth/BTController.m:1106 */
+"turn Bluetooth off" = "turn Bluetooth off";
+
+/* Bluetooth/BTController.m:1109 */
+"turn Bluetooth on" = "turn Bluetooth on";
+
+/* Bluetooth/BTController.m:1127 */
+"The Dock's Bluetooth extra isn't installed." = "The Dock's Bluetooth extra isn't installed.";
+
+/* Bluetooth/BTController.m:1137 */
+"connect to “%@”" = "connect to “%@”";
+
+/* Bluetooth/BTController.m:1149 */
+"disconnect “%@”" = "disconnect “%@”";
+
+/* Bluetooth/BTController.m:1160 */
+"Remove “%@”?" = "Remove “%@”?";
+
+/* Bluetooth/BTController.m:1162 */
+"You'll have to pair it again to use it with this computer." = "You'll have to pair it again to use it with this computer.";
+
+/* Bluetooth/BTController.m:1164 */
+"Remove" = "Remove";
+
+/* Bluetooth/BTController.m:1164, Bluetooth/BTPairingPanel.m:226 */
+"Cancel" = "Cancel";
+
+/* Bluetooth/BTController.m:1167 */
+"remove “%@”" = "remove “%@”";
+
+/* Bluetooth/BTController.m:1191 */
+"change Connect automatically" = "change Connect automatically";
+
+/* Bluetooth/BTController.m:1203 */
+"change where sound plays" = "change where sound plays";
+
+/* Bluetooth/BTController.m:1218 */
+"turn on the headset's microphone" = "turn on the headset's microphone";
+
+/* Bluetooth/BTController.m:1219 */
+"switch to stereo" = "switch to stereo";
+
+/* Bluetooth/BTController.m:1230 */
+"search for devices" = "search for devices";
+
+/* Bluetooth/BTController.m:1251 */
+"pair with “%@”" = "pair with “%@”";
+
+/* Bluetooth/BTDevice.m:18, Bluetooth/BTDevice.m:57 */
+"Computer" = "Computer";
+
+/* Bluetooth/BTDevice.m:19, Bluetooth/BTDevice.m:56 */
+"Phone" = "Phone";
+
+/* Bluetooth/BTDevice.m:20 */
+"Network" = "Network";
+
+/* Bluetooth/BTDevice.m:24, Bluetooth/BTDevice.m:137 */
+"Headset" = "Headset";
+
+/* Bluetooth/BTDevice.m:25 */
+"Hands-free" = "Hands-free";
+
+/* Bluetooth/BTDevice.m:26, Bluetooth/BTDevice.m:69 */
+"Speaker" = "Speaker";
+
+/* Bluetooth/BTDevice.m:27, Bluetooth/BTDevice.m:70, Bluetooth/BTDevice.m:139 */
+"Headphones" = "Headphones";
+
+/* Bluetooth/BTDevice.m:28 */
+"Hi-Fi Audio" = "Hi-Fi Audio";
+
+/* Bluetooth/BTDevice.m:29 */
+"Audio" = "Audio";
+
+/* Bluetooth/BTDevice.m:34, Bluetooth/BTDevice.m:62 */
+"Keyboard" = "Keyboard";
+
+/* Bluetooth/BTDevice.m:35, Bluetooth/BTDevice.m:63 */
+"Mouse" = "Mouse";
+
+/* Bluetooth/BTDevice.m:36 */
+"Keyboard and Mouse" = "Keyboard and Mouse";
+
+/* Bluetooth/BTDevice.m:37, Bluetooth/BTDevice.m:67, Bluetooth/BTDevice.m:142 */
+"Input Device" = "Input Device";
+
+/* Bluetooth/BTDevice.m:39 */
+"Printer or Camera" = "Printer or Camera";
+
+/* Bluetooth/BTDevice.m:40 */
+"Wearable" = "Wearable";
+
+/* Bluetooth/BTDevice.m:41 */
+"Toy" = "Toy";
+
+/* Bluetooth/BTDevice.m:42 */
+"Health" = "Health";
+
+/* Bluetooth/BTDevice.m:58 */
+"Watch" = "Watch";
+
+/* Bluetooth/BTDevice.m:64 */
+"Joystick" = "Joystick";
+
+/* Bluetooth/BTDevice.m:65 */
+"Gamepad" = "Gamepad";
+
+/* Bluetooth/BTDevice.m:66 */
+"Tablet" = "Tablet";
+
+/* Bluetooth/BTDevice.m:144 */
+"Audio Source" = "Audio Source";
+
+/* Bluetooth/BTDevice.m:236 */
+"%d%% (low)" = "%d%% (low)";
+
+/* Bluetooth/BTDevice.m:252 */
+"Connected, microphone on" = "Connected, microphone on";
+
+/* Bluetooth/BTDevice.m:254 */
+"Connected, audio" = "Connected, audio";
+
+/* Bluetooth/BTDevice.m:255 */
+"Connected" = "Connected";
+
+/* Bluetooth/BTDevice.m:257 */
+"Connecting..." = "Connecting...";
+
+/* Bluetooth/BTDevice.m:259 */
+"Pairing..." = "Pairing...";
+
+/* Bluetooth/BTDevice.m:261 */
+"Not Connected" = "Not Connected";
+
+/* Bluetooth/BTDevice.m:270 */
+"Strong" = "Strong";
+
+/* Bluetooth/BTDevice.m:272 */
+"Good" = "Good";
+
+/* Bluetooth/BTDevice.m:274 */
+"Fair" = "Fair";
+
+/* Bluetooth/BTDevice.m:275 */
+"Weak" = "Weak";
+
+/* Bluetooth/BTDevice.m:283 */
+"   Services: %@" = "   Services: %@";
+
+/* Bluetooth/BTDevice.m:286 */
+"   Battery: %d%%" = "   Battery: %d%%";
+
+/* Bluetooth/BTPairingPanel.m:213, Bluetooth/BTPairingPanel.m:361 */
+"Pair" = "Pair";
+
+/* Bluetooth/BTPairingPanel.m:349 */
+"The request ends in %d %@." = "The request ends in %d %@.";
+
+/* Bluetooth/BTPairingPanel.m:350 */
+"second" = "second";
+
+/* Bluetooth/BTPairingPanel.m:350 */
+"seconds" = "seconds";
+
+/* Bluetooth/BTPairingPanel.m:360 */
+"Pairing with %@" = "Pairing with %@";
+
+/* Bluetooth/BTPairingPanel.m:365 */
+"Connecting to %@..." = "Connecting to %@...";
+
+/* Bluetooth/BTPairingPanel.m:366 */
+"Pairing with %@..." = "Pairing with %@...";
+
+/* Bluetooth/BTPairingPanel.m:372 */
+"Pair with %@ if it shows this code:" = "Pair with %@ if it shows this code:";
+
+/* Bluetooth/BTPairingPanel.m:376 */
+"Type the code that %@ shows:" = "Type the code that %@ shows:";
+
+/* Bluetooth/BTPairingPanel.m:380 */
+"Type this code on %@, then press Return or Enter on it:" = "Type this code on %@, then press Return or Enter on it:";
+
+/* Bluetooth/BTPairingPanel.m:385 */
+"Type the PIN for %@. Headsets often use 0000 or 1234." = "Type the PIN for %@. Headsets often use 0000 or 1234.";
+
+/* Bluetooth/BTPairingPanel.m:390 */
+"%@ wants to pair with this computer." = "%@ wants to pair with this computer.";

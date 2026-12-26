@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Webcam Help, in Japanese: same ids and links as ../main.xlp. The
+     format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Web カメラ ヘルプ</title>
+</header>
+
+<chapter id="webcam" name="写真やビデオを撮る" keywords="camera photo video record shutter countdown カメラ 写真 ビデオ 録画 シャッター カウントダウン">
+<p>Web カメラは、カメラに映っているものを表示し、写真やビデオに撮ります。映像はウインドウいっぱいに表示され、その下にカメラの名前、シャッターボタン、<b>カウントダウン</b>、<b>写真</b>と<b>ビデオ</b>の切り替えがあります。いちばん下には、最近撮った写真とビデオが並びます。</p>
+
+<img src="webcam-window.png" width="640"/>
+
+<aside>
+  <h2>キーボードで</h2>
+  <table>
+    <tr><td><kbd>⌘T</kbd> または <kbd>Return</kbd></td><td>写真を撮る、録画を開始・停止する</td></tr>
+    <tr><td><kbd>⌘O</kbd></td><td>選択した写真やビデオを開く</td></tr>
+  </table>
+</aside>
+
+
+<ul>
+  <li><b>写真</b>を選んでシャッターボタンをクリックするか、<b>撮影 › 写真を撮る</b>を選びます。撮るときに映像が光ります。</li>
+  <li><b>ビデオ</b>を選んでシャッターボタンをクリックすると、録画が始まります。映像の上に録画した時間が表示されます。もう一度クリックすると止まります。</li>
+  <li><b>カウントダウン</b>をオンにすると、写真を撮ったり録画を始めたりする前に 3 から数えます。カウントダウン中にシャッターボタンをクリックすると取りやめます。</li>
+</ul>
+<note>ビデオにはまだ音声が入りません。</note>
+
+<related>
+  <ref id="captures">撮った写真やビデオを見つける</ref>
+  <ref id="webcam-options">カメラとオプションを選ぶ</ref>
+</related>
+</chapter>
+
+<chapter id="captures" name="撮った写真やビデオを見つける" keywords="images videos folder open show in workspace png jpeg イメージ ビデオ フォルダ 開く Workspace で表示">
+<p>写真はホームフォルダの <b>Images</b> フォルダに、ビデオは <b>Videos</b> フォルダに入ります。名前は撮った日時で、「写真 2026-11-22 14.05.09.png」のようになります。</p>
+<ul>
+  <li>ウインドウの下の帯には、最近撮った写真とビデオが表示されます。ダブルクリックすると開きます。</li>
+  <li>選択して<b>撮影 › 開く</b>を選ぶか、<b>撮影 › Workspace で表示</b>を選ぶとフォルダの中で表示します。右ボタンでクリックしても、同じ 2 つが選べます。</li>
+</ul>
+<related>
+  <ref id="webcam-options">写真を PNG や JPEG で保存する</ref>
+</related>
+</chapter>
+
+<chapter id="webcam-options" name="カメラとオプションを選ぶ" keywords="camera choose mirror png jpeg format カメラ 選ぶ 左右反転 フォーマット">
+<ul>
+  <li>カメラが複数接続されているときは、左下のメニューから選びます。カメラを接続したり外したりすると、すぐにそこに反映されます。</li>
+  <li><b>オプション › 左右反転</b>で、鏡に映したように表示します。写真とビデオは見たとおりに保存されます。</li>
+  <li><b>オプション › 写真を PNG で保存</b>または <b>JPEG で保存</b>で、写真を保存するファイルの種類を選びます。PNG は細部をすべて残し、JPEG はファイルが小さくなります。</li>
+</ul>
+</chapter>
+
+<chapter id="webcam-problems" name="うまくいかないとき" keywords="problem no camera test pattern camerad 問題 カメラがない テストパターン">
+<ul>
+  <li>タイトルに<b>テストパターン</b>と表示される: 使えるカメラがないので、代わりにテスト用の映像を表示しています。映像に理由 (カメラが接続されていない、カメラのサービス camerad が動いていない) が表示されます。</li>
+  <li>カメラを<b>使えません</b>: 理由はメッセージに表示されます。接続し直すか、別のカメラを選んでください。</li>
+  <li>シャッターボタンを押してもビープ音が鳴るだけ: カメラからまだ映像が届いていません。映像が表示されるまで待ってください。</li>
+  <li><b>保存できませんでした</b>または<b>録画を開始できませんでした</b>: Images や Videos のフォルダに書き込めませんでした。理由はメッセージに表示されます。</li>
+  <li>写真やビデオを<b>開くアプリが設定されていません</b>: Workspace で、その種類のファイルを開くアプリを選んでください。</li>
+</ul>
+</chapter>
+</document>

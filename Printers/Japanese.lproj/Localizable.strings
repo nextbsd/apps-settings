@@ -1,0 +1,347 @@
+/* Printers/PRAddPanel.m:104 */
+"Looking for printers nearby…" = "近くのプリンタを探しています...";
+
+/* Printers/PRAddPanel.m:194 */
+"Add Printer" = "プリンタを追加";
+
+/* Printers/PRAddPanel.m:200 */
+"Printers nearby:" = "近くのプリンタ:";
+
+/* Printers/PRAddPanel.m:220 */
+"Name" = "名前";
+
+/* Printers/PRAddPanel.m:225 */
+"Kind" = "種類";
+
+/* Printers/PRAddPanel.m:244, Printers/PRController.m:510 */
+"Address:" = "アドレス:";
+
+/* Printers/PRAddPanel.m:245 */
+"printer.local, 192.168.1.20 or ipp://…" = "printer.local、192.168.1.20、または ipp://...";
+
+/* Printers/PRAddPanel.m:248, Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "名前:";
+
+/* Printers/PRAddPanel.m:250, Printers/PRController.m:502 */
+"Location:" = "場所:";
+
+/* Printers/PRAddPanel.m:251 */
+"Optional" = "省略可";
+
+/* Printers/PRAddPanel.m:260, Printers/PRController.m:899, Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "キャンセル";
+
+/* Printers/PRAddPanel.m:272 */
+"Add" = "追加";
+
+/* Printers/PRAddPanel.m:347 */
+"Choose a printer, or type its address." = "プリンタを選ぶか、アドレスを入力してください。";
+
+/* Printers/PRAddPanel.m:348 */
+"No driverless (IPP Everywhere) printers found nearby. Type a printer's address instead." = "近くにドライバ不要 (IPP Everywhere) のプリンタは見つかりません。代わりにプリンタのアドレスを入力してください。";
+
+/* Printers/PRAddPanel.m:397 */
+"Printer" = "プリンタ";
+
+/* Printers/PRController.m:39 */
+"add and remove printers" = "プリンタの追加と削除";
+
+/* Printers/PRController.m:121, Printers/PRCups.m:439 */
+"Printing" = "プリント中";
+
+/* Printers/PRController.m:123 */
+"On hold" = "保留中";
+
+/* Printers/PRController.m:125, Printers/PRCups.m:442 */
+"Stopped" = "停止";
+
+/* Printers/PRController.m:127 */
+"Waiting" = "待機中";
+
+/* Printers/PRController.m:229, Printers/PRController.m:383, Printers/PRController.m:448, Printers/PRController.m:852, Printers/PRController.m:858, Printers/PRController.m:861, Printers/PRController.m:865, Printers/PRController.m:898, Printers/PRController.m:915, Printers/PRController.m:933 */
+"Printers" = "プリンタ";
+
+/* Printers/PRController.m:251 */
+"Default printer:" = "デフォルトのプリンタ:";
+
+/* Printers/PRController.m:384, Printers/PRController.m:392 */
+"Edit" = "編集";
+
+/* Printers/PRController.m:385, Printers/PRController.m:400 */
+"Window" = "ウインドウ";
+
+/* Printers/PRController.m:388 */
+"About Printers" = "プリンタについて";
+
+/* Printers/PRController.m:393 */
+"Cut" = "カット";
+
+/* Printers/PRController.m:394 */
+"Copy" = "コピー";
+
+/* Printers/PRController.m:395 */
+"Paste" = "ペースト";
+
+/* Printers/PRController.m:397 */
+"Select All" = "すべてを選択";
+
+/* Printers/PRController.m:401 */
+"Minimize" = "最小化";
+
+/* Printers/PRController.m:404 */
+"Close" = "閉じる";
+
+/* Printers/PRController.m:409 */
+"Hide" = "隠す";
+
+/* Printers/PRController.m:410 */
+"Quit" = "終了";
+
+/* Printers/PRController.m:488 */
+"Document" = "書類";
+
+/* Printers/PRController.m:488 */
+"Owner" = "所有者";
+
+/* Printers/PRController.m:488 */
+"Status" = "状態";
+
+/* Printers/PRController.m:498 */
+"Status:" = "状態:";
+
+/* Printers/PRController.m:506 */
+"Kind:" = "種類:";
+
+/* Printers/PRController.m:515 */
+"Queue:" = "キュー:";
+
+/* Printers/PRController.m:547 */
+"Paper size:" = "用紙サイズ:";
+
+/* Printers/PRController.m:557 */
+"Two-sided:" = "両面:";
+
+/* Printers/PRController.m:567 */
+"Yours alone: no password needed." = "自分専用: パスワードは不要です。";
+
+/* Printers/PRController.m:588 */
+"Revert" = "元に戻す";
+
+/* Printers/PRController.m:599 */
+"Defaults" = "デフォルト";
+
+/* Printers/PRController.m:651 */
+"None" = "なし";
+
+/* Printers/PRController.m:663 */
+"The printing system (cupsd) isn't answering. Is nextbsd-printing-support installed?" = "プリントシステム (cupsd) が応答しません。nextbsd-printing-support はインストールされていますか?";
+
+/* Printers/PRController.m:667 */
+"No printers are set up.\nClick + to add one." = "プリンタが設定されていません。\n+ をクリックして追加してください。";
+
+/* Printers/PRController.m:691 */
+"No documents waiting" = "待機中の書類はありません";
+
+/* Printers/PRController.m:692 */
+"1 document" = "1 書類";
+
+/* Printers/PRController.m:693 */
+"%lu documents" = "%lu 書類";
+
+/* Printers/PRController.m:723 */
+"Not offered" = "非対応";
+
+/* Printers/PRController.m:792 */
+"Adding %@…" = "%@ を追加中...";
+
+/* Printers/PRController.m:792 */
+"Removing %@…" = "%@ を削除中...";
+
+/* Printers/PRController.m:852 */
+"%@ couldn't be added. Check that the printer is on and that it's a driverless (IPP Everywhere or AirPrint) printer; others need drivers that aren't installed yet." = "%@ を追加できませんでした。プリンタの電源が入っていて、ドライバ不要 (IPP Everywhere または AirPrint) のプリンタか確認してください。それ以外のプリンタには、まだインストールされていないドライバが必要です。";
+
+/* Printers/PRController.m:858 */
+"%@ couldn't be removed." = "%@ を削除できませんでした。";
+
+/* Printers/PRController.m:861 */
+"Printing isn't installed on this computer (nextbsd-printing-support)." = "このコンピュータにはプリント機能がインストールされていません (nextbsd-printing-support)。";
+
+/* Printers/PRController.m:898 */
+"Remove %@? Documents waiting for it are cancelled." = "%@ を削除しますか? 待機中の書類はキャンセルされます。";
+
+/* Printers/PRController.m:899 */
+"Remove" = "削除";
+
+/* Printers/PRController.m:915 */
+"The default printer couldn't be saved (~/.cups/lpoptions)." = "デフォルトのプリンタを保存できませんでした (~/.cups/lpoptions)。";
+
+/* Printers/PRController.m:933 */
+"The setting couldn't be saved (~/.cups/lpoptions)." = "設定を保存できませんでした (~/.cups/lpoptions)。";
+
+/* Printers/PRCups.m:332 */
+"US Letter" = "US レター";
+
+/* Printers/PRCups.m:333 */
+"US Legal" = "US リーガル";
+
+/* Printers/PRCups.m:334 */
+"Executive" = "Executive";
+
+/* Printers/PRCups.m:335 */
+"Tabloid" = "タブロイド";
+
+/* Printers/PRCups.m:336 */
+"Statement" = "Statement";
+
+/* Printers/PRCups.m:337 */
+"Envelope #10" = "封筒 #10";
+
+/* Printers/PRCups.m:338 */
+"Envelope Monarch" = "封筒 Monarch";
+
+/* Printers/PRCups.m:339 */
+"Index card 3 × 5" = "インデックスカード 3 × 5";
+
+/* Printers/PRCups.m:340 */
+"Index card 4 × 6" = "インデックスカード 4 × 6";
+
+/* Printers/PRCups.m:341 */
+"Photo 5 × 7" = "写真 5 × 7";
+
+/* Printers/PRCups.m:343 */
+"JIS B5" = "JIS B5";
+
+/* Printers/PRCups.m:344 */
+"Envelope DL" = "封筒 DL";
+
+/* Printers/PRCups.m:344 */
+"Envelope C5" = "封筒 C5";
+
+/* Printers/PRCups.m:345 */
+"Envelope C6" = "封筒 C6";
+
+/* Printers/PRCups.m:346 */
+"Hagaki" = "はがき";
+
+/* Printers/PRCups.m:362 */
+"Off" = "オフ";
+
+/* Printers/PRCups.m:364 */
+"Long-edge binding" = "長辺とじ";
+
+/* Printers/PRCups.m:366 */
+"Short-edge binding" = "短辺とじ";
+
+/* Printers/PRCups.m:380 */
+"%@ × %@ in" = "%1$@ × %2$@ インチ";
+
+/* Printers/PRCups.m:384 */
+"%@ × %@ mm" = "%1$@ × %2$@ mm";
+
+/* Printers/PRCups.m:404, Printers/PRCups.m:405 */
+"out of paper" = "用紙切れ";
+
+/* Printers/PRCups.m:406 */
+"paper jam" = "紙詰まり";
+
+/* Printers/PRCups.m:407 */
+"toner low" = "トナー残量わずか";
+
+/* Printers/PRCups.m:408 */
+"out of toner" = "トナー切れ";
+
+/* Printers/PRCups.m:409 */
+"ink low" = "インク残量わずか";
+
+/* Printers/PRCups.m:410 */
+"out of ink" = "インク切れ";
+
+/* Printers/PRCups.m:411 */
+"a door is open" = "扉が開いています";
+
+/* Printers/PRCups.m:412 */
+"a cover is open" = "カバーが開いています";
+
+/* Printers/PRCups.m:445 */
+"Idle" = "待機中";
+
+/* Printers/PRCups.m:456 */
+"not accepting jobs" = "ジョブを受け付けていません";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "完了しました。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "画面の前にいるユーザだけが変更できます。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "これを変更する権限がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "変更するにはカギをクリックしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "名前またはパスワードが正しくありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "そのアカウントは管理者ではありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "この設定には SettingsRights.plist の規則がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "その値は使えません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "このコンピュータはその設定に対応していません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "変更できませんでした。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "その名前のアカウントはすでにあります。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "これは唯一の管理者です。先に別のアカウントを管理者にしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "そのアカウントはこのコンピュータの画面でログイン中です。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "すでにアップデートの確認、ダウンロード、またはインストールが行われています。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "設定ヘルパ (org.nextbsd.SettingsHelper) を利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "変更を許可しますか?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%1$@ が次の操作をしようとしています: %2$@。お使いのアカウント (%3$@) にはパスワードがないため、パスワードは求められません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "許可";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ が変更を加えようとしています。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "次の操作を許可するには、パスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "次の操作を許可するには、管理者の名前とパスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "パスワード:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "ロック解除";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "設定ヘルパを利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "画面の前のユーザだけが解除できます。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "カギをクリックすると変更できなくなります。";

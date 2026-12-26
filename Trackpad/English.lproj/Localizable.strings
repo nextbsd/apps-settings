@@ -1,0 +1,164 @@
+/* Trackpad/TPController.m:237, Trackpad/TPController.m:267, Trackpad/TPController.m:415, Trackpad/TPController.m:606 */
+"Trackpad" = "Trackpad";
+
+/* Trackpad/TPController.m:268, Trackpad/TPController.m:274 */
+"Window" = "Window";
+
+/* Trackpad/TPController.m:271 */
+"About Trackpad" = "About Trackpad";
+
+/* Trackpad/TPController.m:275 */
+"Minimize" = "Minimize";
+
+/* Trackpad/TPController.m:278 */
+"Close" = "Close";
+
+/* Trackpad/TPController.m:283 */
+"Hide" = "Hide";
+
+/* Trackpad/TPController.m:284 */
+"Quit" = "Quit";
+
+/* Trackpad/TPController.m:334 */
+"WindowServer isn't running. Trackpad will connect when it starts." = "WindowServer isn't running. Trackpad will connect when it starts.";
+
+/* Trackpad/TPController.m:336 */
+"This WindowServer can't change trackpad settings." = "This WindowServer can't change trackpad settings.";
+
+/* Trackpad/TPController.m:343 */
+"Point & Click" = "Point & Click";
+
+/* Trackpad/TPController.m:345 */
+"Scroll & Zoom" = "Scroll & Zoom";
+
+/* Trackpad/TPController.m:347 */
+"More Gestures" = "More Gestures";
+
+/* Trackpad/TPController.m:410 */
+"No trackpad found" = "No trackpad found";
+
+/* Trackpad/TPController.m:411 */
+"Its settings appear here when a trackpad is connected." = "Its settings appear here when a trackpad is connected.";
+
+/* Trackpad/TPController.m:437 */
+"Tap to click" = "Tap to click";
+
+/* Trackpad/TPController.m:441 */
+"Tap with one finger to click, two to secondary click." = "Tap with one finger to click, two to secondary click.";
+
+/* Trackpad/TPController.m:444 */
+"Tap and drag" = "Tap and drag";
+
+/* Trackpad/TPController.m:451 */
+"Tap, then keep the finger down to drag." = "Tap, then keep the finger down to drag.";
+
+/* Trackpad/TPController.m:454 */
+"Three-finger drag" = "Three-finger drag";
+
+/* Trackpad/TPController.m:459 */
+"Drag windows and select text with three fingers, without clicking. The three-finger swipes then take four fingers." = "Drag windows and select text with three fingers, without clicking. The three-finger swipes then take four fingers.";
+
+/* Trackpad/TPController.m:464 */
+"Secondary click:" = "Secondary click:";
+
+/* Trackpad/TPController.m:469 */
+"Click with two fingers" = "Click with two fingers";
+
+/* Trackpad/TPController.m:471 */
+"Click in bottom-right corner" = "Click in bottom-right corner";
+
+/* Trackpad/TPController.m:473 */
+"Off" = "Off";
+
+/* Trackpad/TPController.m:487 */
+"Tracking speed:" = "Tracking speed:";
+
+/* Trackpad/TPController.m:490, Trackpad/TPController.m:522 */
+"Slow" = "Slow";
+
+/* Trackpad/TPController.m:490, Trackpad/TPController.m:522 */
+"Fast" = "Fast";
+
+/* Trackpad/TPController.m:503 */
+"Natural scrolling" = "Natural scrolling";
+
+/* Trackpad/TPController.m:508 */
+"Content follows your fingers. This is also the mouse's scroll direction." = "Content follows your fingers. This is also the mouse's scroll direction.";
+
+/* Trackpad/TPController.m:512 */
+"Momentum scrolling" = "Momentum scrolling";
+
+/* Trackpad/TPController.m:517 */
+"Scrolling carries on for a moment after your fingers lift." = "Scrolling carries on for a moment after your fingers lift.";
+
+/* Trackpad/TPController.m:521 */
+"Scroll speed:" = "Scroll speed:";
+
+/* Trackpad/TPController.m:526 */
+"The scroll speed is the mouse's too. Pinch to zoom and smart zoom aren't available yet." = "The scroll speed is the mouse's too. Pinch to zoom and smart zoom aren't available yet.";
+
+/* Trackpad/TPController.m:539 */
+"four" = "four";
+
+/* Trackpad/TPController.m:539 */
+"three" = "three";
+
+/* Trackpad/TPController.m:542 */
+"All windows:" = "All windows:";
+
+/* Trackpad/TPController.m:545 */
+"Swipe up with %@ fingers" = "Swipe up with %@ fingers";
+
+/* Trackpad/TPController.m:548 */
+"App windows:" = "App windows:";
+
+/* Trackpad/TPController.m:551 */
+"Swipe down with %@ fingers" = "Swipe down with %@ fingers";
+
+/* Trackpad/TPController.m:555 */
+"These are always on. Swiping between workspaces, and gestures for the desktop and Applications, aren't available yet." = "These are always on. Swiping between workspaces, and gestures for the desktop and Applications, aren't available yet.";
+
+/* Trackpad/TPController.m:575 */
+"Defaults" = "Defaults";
+
+/* Trackpad/TPController.m:583 */
+"Revert" = "Revert";
+
+/* Trackpad/TPController.m:599 */
+"Only the user logged in at the display can change it." = "Only the user logged in at the display can change it.";
+
+/* Trackpad/TPController.m:601 */
+"WindowServer doesn't accept that, so Trackpad couldn't %@." = "WindowServer doesn't accept that, so Trackpad couldn't %@.";
+
+/* Trackpad/TPController.m:604 */
+"WindowServer couldn't %@ (%s)." = "WindowServer couldn't %@ (%s).";
+
+/* Trackpad/TPController.m:624 */
+"change tap to click" = "change tap to click";
+
+/* Trackpad/TPController.m:632 */
+"change tap and drag" = "change tap and drag";
+
+/* Trackpad/TPController.m:640 */
+"change three-finger drag" = "change three-finger drag";
+
+/* Trackpad/TPController.m:648 */
+"change the secondary click" = "change the secondary click";
+
+/* Trackpad/TPController.m:658 */
+"change the tracking speed" = "change the tracking speed";
+
+/* Trackpad/TPController.m:666 */
+"change the scroll direction" = "change the scroll direction";
+
+/* Trackpad/TPController.m:674 */
+"change momentum scrolling" = "change momentum scrolling";
+
+/* Trackpad/TPController.m:686 */
+"change the scroll speed" = "change the scroll speed";
+
+/* Trackpad/TPController.m:693 */
+"go back to the defaults" = "go back to the defaults";
+
+/* Trackpad/TPController.m:701 */
+"go back to the earlier settings" = "go back to the earlier settings";

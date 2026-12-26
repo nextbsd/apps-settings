@@ -247,7 +247,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Mouse"];
+  [window setTitle:NSLocalizedString(@"Mouse", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"Mouse"];
 
@@ -277,24 +277,24 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Mouse"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Mouse", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Mouse"
+  [menu addItemWithTitle:NSLocalizedString(@"About Mouse", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -374,18 +374,18 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   NSUInteger i;
 
   if (![settings isConnected])
-    note = @"WindowServer isn't running. Mouse will connect when it starts.";
+    note = NSLocalizedString(@"WindowServer isn't running. Mouse will connect when it starts.", nil);
   else if (![settings canChangeSettings])
-    note = @"This WindowServer can't change mouse settings.";
+    note = NSLocalizedString(@"This WindowServer can't change mouse settings.", nil);
 
   if (note == nil)
     {
       [sections addObject:[self headerSection:groupWidth]];
       if ([[self mice] count] > 0)
         {
-          [sections addObject:MSGroup (@"Mouse", [self mouseSection:inner],
+          [sections addObject:MSGroup (NSLocalizedString(@"Mouse", nil), [self mouseSection:inner],
                                        groupWidth)];
-          [sections addObject:MSGroup (@"Scrolling",
+          [sections addObject:MSGroup (NSLocalizedString(@"Scrolling", nil),
                                        [self scrollSection:inner], groupWidth)];
           [sections addObject:[self buttonRow:groupWidth]];
         }
@@ -447,13 +447,13 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 
   if ([mice count] == 0)
     {
-      title = @"No mouse found";
-      detail = @"Connect a mouse, or pair one in Bluetooth, and its settings "
-               @"appear here.";
+      title = NSLocalizedString(@"No mouse found", nil);
+      detail = NSLocalizedString(@"Connect a mouse, or pair one in Bluetooth, and its settings "
+               @"appear here.", nil);
     }
   else
     {
-      title = [mice count] > 1 ? @"Mice" : @"Mouse";
+      title = [mice count] > 1 ? NSLocalizedString(@"Mice", nil) : NSLocalizedString(@"Mouse", nil);
       detail = [mice componentsJoinedByString:@", "];
     }
   [view addSubview:MSLabel (NSMakeRect (x, 4, width - x, 20), title,
@@ -474,24 +474,24 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   CGFloat x = MSLabelWidth + 8, y = 0;
 
   /* An empty MouseSpeed follows PointerSpeed. */
-  y += MSAddSlider (view, y, @"Tracking speed:", -1, 1,
+  y += MSAddSlider (view, y, NSLocalizedString(@"Tracking speed:", nil), -1, 1,
                     [speed length] > 0 ? [speed doubleValue]
                                        : [settings doubleForKey:@"PointerSpeed"],
-                    @"Slow", @"Fast", self, @selector (setTrackingSpeed:));
+                    NSLocalizedString(@"Slow", nil), NSLocalizedString(@"Fast", nil), self, @selector (setTrackingSpeed:));
   y += MSRowGap;
 
   [view addSubview:MSSwitch (NSMakeRect (x, y, 300, MSSwitchHeight),
-                             @"Pointer acceleration",
+                             NSLocalizedString(@"Pointer acceleration", nil),
                              [profile caseInsensitiveCompare:@"flat"]
                                != NSOrderedSame,
                              self, @selector (toggleAcceleration:))];
   y += MSSwitchHeight;
   y += MSAddNote (view, x + MSIndent, y, width - x - MSIndent,
-                  @"The pointer goes further when the mouse moves faster. "
-                  @"Off, it goes the same distance however fast.", 30);
+                  NSLocalizedString(@"The pointer goes further when the mouse moves faster. "
+                  @"Off, it goes the same distance however fast.", nil), 30);
   y += MSRowGap;
 
-  [view addSubview:MSRowLabel (y, @"Primary button:")];
+  [view addSubview:MSRowLabel (y, NSLocalizedString(@"Primary button:", nil))];
   cell = AUTORELEASE ([[NSButtonCell alloc] init]);
   [cell setButtonType:NSRadioButton];
   primary = AUTORELEASE ([[NSMatrix alloc]
@@ -501,8 +501,8 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
                             numberOfRows:1
                          numberOfColumns:2]);
   [primary setCellSize:NSMakeSize (80, MSSwitchHeight)];
-  [[primary cellAtRow:0 column:0] setTitle:@"Left"];
-  [[primary cellAtRow:0 column:1] setTitle:@"Right"];
+  [[primary cellAtRow:0 column:0] setTitle:NSLocalizedString(@"Left", nil)];
+  [[primary cellAtRow:0 column:1] setTitle:NSLocalizedString(@"Right", nil)];
   [primary selectCellAtRow:0
                     column:[settings boolForKey:@"LeftHanded"] ? 1 : 0];
   [primary setTarget:self];
@@ -510,13 +510,13 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   [view addSubview:primary];
   y += MSRadioLine + 2;
   y += MSAddNote (view, x, y, width - x,
-                  @"Right swaps the buttons of the trackpad too.", 16);
+                  NSLocalizedString(@"Right swaps the buttons of the trackpad too.", nil), 16);
   y += MSRowGap;
 
   /* Fast at the right: the slider runs the other way from the time. */
-  y += MSAddSlider (view, y, @"Double-click speed:",
+  y += MSAddSlider (view, y, NSLocalizedString(@"Double-click speed:", nil),
                     -MSDoubleClickSlowest, -MSDoubleClickFastest,
-                    -MSDoubleClickTime (settings), @"Slow", @"Fast", self,
+                    -MSDoubleClickTime (settings), NSLocalizedString(@"Slow", nil), NSLocalizedString(@"Fast", nil), self,
                     @selector (setDoubleClickSpeed:));
 
   [view setFrameSize:NSMakeSize (width, y)];
@@ -531,21 +531,21 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   CGFloat x = MSLabelWidth + 8, y = 0;
 
   [view addSubview:MSSwitch (NSMakeRect (x, y, 300, MSSwitchHeight),
-                             @"Natural scrolling",
+                             NSLocalizedString(@"Natural scrolling", nil),
                              [settings boolForKey:@"NaturalScrolling"], self,
                              @selector (toggleNaturalScrolling:))];
   y += MSSwitchHeight;
   y += MSAddNote (view, x + MSIndent, y, width - x - MSIndent,
-                  @"Content follows the wheel, as it follows your fingers on "
-                  @"a trackpad.", 30);
+                  NSLocalizedString(@"Content follows the wheel, as it follows your fingers on "
+                  @"a trackpad.", nil), 30);
   y += MSRowGap;
 
-  y += MSAddSlider (view, y, @"Scroll speed:", MSScrollSlowest, MSScrollFastest,
-                    speed > 0 ? log2 (speed) : 0, @"Slow", @"Fast", self,
+  y += MSAddSlider (view, y, NSLocalizedString(@"Scroll speed:", nil), MSScrollSlowest, MSScrollFastest,
+                    speed > 0 ? log2 (speed) : 0, NSLocalizedString(@"Slow", nil), NSLocalizedString(@"Fast", nil), self,
                     @selector (setScrollSpeed:));
   y += 4;
   y += MSAddNote (view, 0, y, width,
-                  @"The scroll direction and speed are the trackpad's too.",
+                  NSLocalizedString(@"The scroll direction and speed are the trackpad's too.", nil),
                   16);
 
   [view setFrameSize:NSMakeSize (width, y)];
@@ -564,7 +564,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
       initWithFrame:NSMakeRect (width - 2 * MSButtonWidth - MSButtonGap, 0,
                                 MSButtonWidth,
                                 MSButtonHeight)]);
-  [button setTitle:@"Defaults"];
+  [button setTitle:NSLocalizedString(@"Defaults", nil)];
   [button setTarget:self];
   [button setAction:@selector (useDefaults:)];
   [view addSubview:button];
@@ -572,7 +572,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   button = AUTORELEASE ([[NSButton alloc]
       initWithFrame:NSMakeRect (width - MSButtonWidth, 0, MSButtonWidth,
                                 MSButtonHeight)]);
-  [button setTitle:@"Revert"];
+  [button setTitle:NSLocalizedString(@"Revert", nil)];
   [button setTarget:self];
   [button setAction:@selector (revert:)];
   [button setEnabled:openedWith != nil];
@@ -588,14 +588,14 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   if (error == 0)
     return YES;
   if (error == EPERM)
-    why = @"Only the user logged in at the display can change it.";
+    why = NSLocalizedString(@"Only the user logged in at the display can change it.", nil);
   else if (error == EINVAL)
-    why = [NSString stringWithFormat:@"WindowServer doesn't accept that, so "
-                    @"Mouse couldn't %@.", what];
+    why = [NSString stringWithFormat:NSLocalizedString(@"WindowServer doesn't accept that, so "
+                    @"Mouse couldn't %@.", nil), what];
   else
-    why = [NSString stringWithFormat:@"WindowServer couldn't %@ (%s).", what,
+    why = [NSString stringWithFormat:NSLocalizedString(@"WindowServer couldn't %@ (%s).", nil), what,
                     strerror (error)];
-  NSRunAlertPanel (@"Mouse", @"%@", @"OK", nil, nil, why);
+  NSRunAlertPanel (NSLocalizedString(@"Mouse", nil), @"%@", @"OK", nil, nil, why);
   return NO;
 }
 
@@ -615,7 +615,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   double speed = round ([sender doubleValue] * 20.0) / 20.0;
 
   [self report:[settings setDouble:speed forKey:@"MouseSpeed"]
-          what:@"change the tracking speed"];
+          what:NSLocalizedString(@"change the tracking speed", nil)];
   MSChanged ();
 }
 
@@ -624,7 +624,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   [self report:[settings setValue:([sender state] == NSOnState
                                    ? @"adaptive" : @"flat")
                            forKey:@"MouseAccelProfile"]
-          what:@"change pointer acceleration"];
+          what:NSLocalizedString(@"change pointer acceleration", nil)];
   MSChanged ();
 }
 
@@ -632,7 +632,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   [self report:[settings setBool:[sender selectedColumn] == 1
                           forKey:@"LeftHanded"]
-          what:@"change the primary button"];
+          what:NSLocalizedString(@"change the primary button", nil)];
   MSChanged ();
 }
 
@@ -643,7 +643,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 
   [self report:[settings setValue:[NSString stringWithFormat:@"%d", ms]
                            forKey:@"DoubleClickTime"]
-          what:@"change the double-click speed"];
+          what:NSLocalizedString(@"change the double-click speed", nil)];
   MSChanged ();
 }
 
@@ -651,7 +651,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   [self report:[settings setBool:[sender state] == NSOnState
                           forKey:@"NaturalScrolling"]
-          what:@"change the scroll direction"];
+          what:NSLocalizedString(@"change the scroll direction", nil)];
   MSChanged ();
 }
 
@@ -663,14 +663,14 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   if (fabs (speed - 1.0) < 0.06)
     speed = 1.0;
   [self report:[settings setDouble:speed forKey:@"ScrollSpeed"]
-          what:@"change the scroll speed"];
+          what:NSLocalizedString(@"change the scroll speed", nil)];
   MSChanged ();
 }
 
 - (void)useDefaults:(id)sender
 {
   [self report:[settings resetKeys:MSKeys ()]
-          what:@"go back to the defaults"];
+          what:NSLocalizedString(@"go back to the defaults", nil)];
   MSChanged ();
 }
 
@@ -678,7 +678,7 @@ MSAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   if (openedWith != nil)
     [self report:[settings restore:openedWith]
-            what:@"go back to the earlier settings"];
+            what:NSLocalizedString(@"go back to the earlier settings", nil)];
   MSChanged ();
 }
 

@@ -1,0 +1,482 @@
+/* Network/NWController.m:59 */
+"change the network settings" = "change the network settings";
+
+/* Network/NWController.m:352 */
+"Inactive" = "Inactive";
+
+/* Network/NWController.m:353 */
+"%@ is turned off." = "%@ is turned off.";
+
+/* Network/NWController.m:362, Network/NWController.m:376 */
+"Joining" = "Joining";
+
+/* Network/NWController.m:363, Network/NWController.m:377 */
+"%@ is joining \"%@\"." = "%@ is joining \"%@\".";
+
+/* Network/NWController.m:369 */
+"Not Connected" = "Not Connected";
+
+/* Network/NWController.m:371 */
+"%@ is on but isn't connected to a network." = "%@ is on but isn't connected to a network.";
+
+/* Network/NWController.m:383, Network/NWController.m:412 */
+"Self-Assigned IP" = "Self-Assigned IP";
+
+/* Network/NWController.m:383, Network/NWController.m:412 */
+"No IP Address" = "No IP Address";
+
+/* Network/NWController.m:385 */
+"%@ is connected to \"%@\" but has no address from it yet%@." = "%@ is connected to \"%@\" but has no address from it yet%@.";
+
+/* Network/NWController.m:387 */
+" (it gave itself one)" = " (it gave itself one)";
+
+/* Network/NWController.m:390, Network/NWController.m:419 */
+"Connected" = "Connected";
+
+/* Network/NWController.m:392 */
+"%@ is connected to \"%@\" and has the IP address %@." = "%@ is connected to \"%@\" and has the IP address %@.";
+
+/* Network/NWController.m:398 */
+"Cable Unplugged" = "Cable Unplugged";
+
+/* Network/NWController.m:400 */
+"The cable for %@ isn't plugged in." = "The cable for %@ isn't plugged in.";
+
+/* Network/NWController.m:405 */
+"Not Configured" = "Not Configured";
+
+/* Network/NWController.m:407 */
+"%@ has IPv4 and IPv6 turned off." = "%@ has IPv4 and IPv6 turned off.";
+
+/* Network/NWController.m:414 */
+"%@ is connected but has no address%@." = "%@ is connected but has no address%@.";
+
+/* Network/NWController.m:415 */
+" from DHCP (it gave itself one)" = " from DHCP (it gave itself one)";
+
+/* Network/NWController.m:416 */
+" yet" = " yet";
+
+/* Network/NWController.m:421 */
+"%@ is connected and has the IP address %@." = "%@ is connected and has the IP address %@.";
+
+/* Network/NWController.m:532, Network/NWController.m:631, Network/NWController.m:741, Network/NWController.m:1604, Network/NWController.m:1623, Network/NWController.m:1736, Network/NWController.m:1764 */
+"Network" = "Network";
+
+/* Network/NWController.m:631 */
+"You have changed the network settings. Apply the changes?" = "You have changed the network settings. Apply the changes?";
+
+/* Network/NWController.m:632, Network/NWController.m:1009 */
+"Apply" = "Apply";
+
+/* Network/NWController.m:633, Network/NWJoinPanel.m:359, Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "Cancel";
+
+/* Network/NWController.m:633 */
+"Don't Apply" = "Don't Apply";
+
+/* Network/NWController.m:742, Network/NWController.m:750 */
+"Edit" = "Edit";
+
+/* Network/NWController.m:743, Network/NWController.m:758 */
+"Window" = "Window";
+
+/* Network/NWController.m:746 */
+"About Network" = "About Network";
+
+/* Network/NWController.m:751 */
+"Cut" = "Cut";
+
+/* Network/NWController.m:752 */
+"Copy" = "Copy";
+
+/* Network/NWController.m:753 */
+"Paste" = "Paste";
+
+/* Network/NWController.m:755 */
+"Select All" = "Select All";
+
+/* Network/NWController.m:759 */
+"Minimize" = "Minimize";
+
+/* Network/NWController.m:762 */
+"Close" = "Close";
+
+/* Network/NWController.m:767 */
+"Hide" = "Hide";
+
+/* Network/NWController.m:768 */
+"Quit" = "Quit";
+
+/* Network/NWController.m:788 */
+"Computer Name:" = "Computer Name:";
+
+/* Network/NWController.m:792 */
+"Local Hostname:" = "Local Hostname:";
+
+/* Network/NWController.m:816 */
+"Status:" = "Status:";
+
+/* Network/NWController.m:836, Network/NWJoinPanel.m:253 */
+"Network Name:" = "Network Name:";
+
+/* Network/NWController.m:848 */
+"Join Other Network…" = "Join Other Network…";
+
+/* Network/NWController.m:857 */
+"Disconnect" = "Disconnect";
+
+/* Network/NWController.m:858 */
+"Leave the network. WLAN doesn't join it again by itself until you choose it." = "Leave the network. WLAN doesn't join it again by itself until you choose it.";
+
+/* Network/NWController.m:869 */
+"Show WLAN status in Dock" = "Show WLAN status in Dock";
+
+/* Network/NWController.m:885 */
+"TCP/IP" = "TCP/IP";
+
+/* Network/NWController.m:893 */
+"Hardware" = "Hardware";
+
+/* Network/NWController.m:905 */
+"Configure IPv4:" = "Configure IPv4:";
+
+/* Network/NWController.m:910 */
+"Using DHCP" = "Using DHCP";
+
+/* Network/NWController.m:911 */
+"Using DHCP with manual address" = "Using DHCP with manual address";
+
+/* Network/NWController.m:912, Network/NWController.m:937 */
+"Manually" = "Manually";
+
+/* Network/NWController.m:913, Network/NWController.m:939 */
+"Off" = "Off";
+
+/* Network/NWController.m:918 */
+"IPv4 Address:" = "IPv4 Address:";
+
+/* Network/NWController.m:922 */
+"Subnet Mask:" = "Subnet Mask:";
+
+/* Network/NWController.m:926, Network/NWController.m:952 */
+"Router:" = "Router:";
+
+/* Network/NWController.m:931 */
+"Configure IPv6:" = "Configure IPv6:";
+
+/* Network/NWController.m:936 */
+"Automatically" = "Automatically";
+
+/* Network/NWController.m:938 */
+"Link-local only" = "Link-local only";
+
+/* Network/NWController.m:944 */
+"IPv6 Address:" = "IPv6 Address:";
+
+/* Network/NWController.m:948 */
+"Prefix Length:" = "Prefix Length:";
+
+/* Network/NWController.m:964 */
+"DNS Servers:" = "DNS Servers:";
+
+/* Network/NWController.m:968 */
+"Search Domains:" = "Search Domains:";
+
+/* Network/NWController.m:1021 */
+"Revert" = "Revert";
+
+/* Network/NWController.m:1153 */
+"Computers on your local network can reach this computer at %@.local." = "Computers on your local network can reach this computer at %@.local.";
+
+/* Network/NWController.m:1155 */
+"This computer has no local host name yet." = "This computer has no local host name yet.";
+
+/* Network/NWController.m:1174 */
+"There are no network services. They're made when a network interface appears." = "There are no network services. They're made when a network interface appears.";
+
+/* Network/NWController.m:1208, Network/NWController.m:1229 */
+"Other (set with scutil)" = "Other (set with scutil)";
+
+/* Network/NWController.m:1259 */
+"In use: %@" = "In use: %@";
+
+/* Network/NWController.m:1262 */
+"no DNS servers" = "no DNS servers";
+
+/* Network/NWController.m:1264 */
+"; searching %@" = "; searching %@";
+
+/* Network/NWController.m:1267 */
+"Leave a field empty to use what DHCP gives. Separate several with commas or spaces." = "Leave a field empty to use what DHCP gives. Separate several with commas or spaces.";
+
+/* Network/NWController.m:1289 */
+"No network selected" = "No network selected";
+
+/* Network/NWController.m:1319 */
+"Looking for networks…" = "Looking for networks…";
+
+/* Network/NWController.m:1320 */
+"No other networks found" = "No other networks found";
+
+/* Network/NWController.m:1333 */
+"Interface: %@\n" = "Interface: %@\n";
+
+/* Network/NWController.m:1335 */
+"Type: %@\n" = "Type: %@\n";
+
+/* Network/NWController.m:1335 */
+"WLAN (IEEE 802.11)" = "WLAN (IEEE 802.11)";
+
+/* Network/NWController.m:1336 */
+"Ethernet" = "Ethernet";
+
+/* Network/NWController.m:1337 */
+"Hardware address: %@\n" = "Hardware address: %@\n";
+
+/* Network/NWController.m:1340 */
+"Service ID: %@\n" = "Service ID: %@\n";
+
+/* Network/NWController.m:1358 */
+"Network: %@\n" = "Network: %@\n";
+
+/* Network/NWController.m:1359 */
+"Access point (BSSID): %@\n" = "Access point (BSSID): %@\n";
+
+/* Network/NWController.m:1361 */
+"Channel: %d\n" = "Channel: %d\n";
+
+/* Network/NWController.m:1362 */
+"Signal: %d dBm\n" = "Signal: %d dBm\n";
+
+/* Network/NWController.m:1363 */
+"Security: %@\n" = "Security: %@\n";
+
+/* Network/NWController.m:1604 */
+"Couldn't join \"%@\": %s" = "Couldn't join \"%@\": %s";
+
+/* Network/NWController.m:1643 */
+"The Dock's WLAN extra isn't installed." = "The Dock's WLAN extra isn't installed.";
+
+/* Network/NWController.m:1659 */
+"Choose how to configure IPv4 and IPv6." = "Choose how to configure IPv4 and IPv6.";
+
+/* Network/NWController.m:1662 */
+"Type an IPv4 address, such as 192.168.1.20." = "Type an IPv4 address, such as 192.168.1.20.";
+
+/* Network/NWController.m:1664 */
+"Type a subnet mask, such as 255.255.255.0." = "Type a subnet mask, such as 255.255.255.0.";
+
+/* Network/NWController.m:1667 */
+"The router must be an IPv4 address." = "The router must be an IPv4 address.";
+
+/* Network/NWController.m:1674 */
+"Type an IPv6 address that isn't link-local (not fe80::...)." = "Type an IPv6 address that isn't link-local (not fe80::...).";
+
+/* Network/NWController.m:1677 */
+"The prefix length is a number from 1 to 128." = "The prefix length is a number from 1 to 128.";
+
+/* Network/NWController.m:1680 */
+"The IPv6 router must be an IPv6 address." = "The IPv6 router must be an IPv6 address.";
+
+/* Network/NWController.m:1684 */
+"Give at most eight DNS servers and eight search domains." = "Give at most eight DNS servers and eight search domains.";
+
+/* Network/NWController.m:1688 */
+"\"%@\" isn't a DNS server's address." = "\"%@\" isn't a DNS server's address.";
+
+/* Network/NWController.m:1693 */
+"\"%@\" isn't a domain name." = "\"%@\" isn't a domain name.";
+
+/* Network/NWController.m:1738 */
+"The settings weren't accepted." = "The settings weren't accepted.";
+
+/* Network/NWController.m:1757 */
+"Type a name for the computer." = "Type a name for the computer.";
+
+/* Network/NWController.m:1759 */
+"The local host name can have letters, digits and hyphens (not at either end), at most 63." = "The local host name can have letters, digits and hyphens (not at either end), at most 63.";
+
+/* Network/NWJoinPanel.m:215 */
+"Join a WLAN Network" = "Join a WLAN Network";
+
+/* Network/NWJoinPanel.m:235 */
+"The WLAN network \"%@\" needs a %@." = "The WLAN network \"%@\" needs a %@.";
+
+/* Network/NWJoinPanel.m:238 */
+"user name and password" = "user name and password";
+
+/* Network/NWJoinPanel.m:239 */
+"password" = "password";
+
+/* Network/NWJoinPanel.m:240 */
+"Type the name of the network to join, and its security." = "Type the name of the network to join, and its security.";
+
+/* Network/NWJoinPanel.m:258 */
+"None" = "None";
+
+/* Network/NWJoinPanel.m:259 */
+"WPA/WPA2/WPA3 Personal" = "WPA/WPA2/WPA3 Personal";
+
+/* Network/NWJoinPanel.m:260 */
+"WPA/WPA2 Enterprise" = "WPA/WPA2 Enterprise";
+
+/* Network/NWJoinPanel.m:265 */
+"Security:" = "Security:";
+
+/* Network/NWJoinPanel.m:269, Network/NWJoinPanel.m:299, Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "Password:";
+
+/* Network/NWJoinPanel.m:280 */
+"TLS (certificate)" = "TLS (certificate)";
+
+/* Network/NWJoinPanel.m:284 */
+"Authentication:" = "Authentication:";
+
+/* Network/NWJoinPanel.m:292 */
+"Inner Authentication:" = "Inner Authentication:";
+
+/* Network/NWJoinPanel.m:296 */
+"User Name:" = "User Name:";
+
+/* Network/NWJoinPanel.m:303 */
+"Sent before the encrypted tunnel starts, instead of the user name. Leave it empty unless the network asks for one." = "Sent before the encrypted tunnel starts, instead of the user name. Leave it empty unless the network asks for one.";
+
+/* Network/NWJoinPanel.m:306 */
+"Outer Identity:" = "Outer Identity:";
+
+/* Network/NWJoinPanel.m:308 */
+"The server's certificate must carry this name, or a name ending in it." = "The server's certificate must carry this name, or a name ending in it.";
+
+/* Network/NWJoinPanel.m:310 */
+"Server Name:" = "Server Name:";
+
+/* Network/NWJoinPanel.m:313 */
+"A PEM file, or hash://server/sha256/<hex> to pin the server's certificate." = "A PEM file, or hash://server/sha256/<hex> to pin the server's certificate.";
+
+/* Network/NWJoinPanel.m:315 */
+"CA Certificate:" = "CA Certificate:";
+
+/* Network/NWJoinPanel.m:323 */
+"Don't check the server" = "Don't check the server";
+
+/* Network/NWJoinPanel.m:329 */
+"Client Certificate:" = "Client Certificate:";
+
+/* Network/NWJoinPanel.m:334 */
+"PEM or PKCS#12. It must be readable only by you." = "PEM or PKCS#12. It must be readable only by you.";
+
+/* Network/NWJoinPanel.m:336 */
+"Private Key:" = "Private Key:";
+
+/* Network/NWJoinPanel.m:341 */
+"Key Password:" = "Key Password:";
+
+/* Network/NWJoinPanel.m:349 */
+"Join" = "Join";
+
+/* Network/NWJoinPanel.m:410 */
+"Choose…" = "Choose…";
+
+/* Network/NWJoinPanel.m:424 */
+"Show password" = "Show password";
+
+/* Network/NWJoinPanel.m:580 */
+"Type the network's name." = "Type the network's name.";
+
+/* Network/NWJoinPanel.m:583 */
+"A network's name is at most 32 bytes long." = "A network's name is at most 32 bytes long.";
+
+/* Network/NWJoinPanel.m:585 */
+"A WLAN password is 8 to 63 characters long (or 64 hexadecimal digits)." = "A WLAN password is 8 to 63 characters long (or 64 hexadecimal digits).";
+
+/* Network/NWJoinPanel.m:589 */
+"Type your user name." = "Type your user name.";
+
+/* Network/NWJoinPanel.m:592 */
+"Type your password." = "Type your password.";
+
+/* Network/NWJoinPanel.m:595 */
+"Choose your private key." = "Choose your private key.";
+
+/* Network/NWJoinPanel.m:599 */
+"Say how to check the network's server: its name or a CA certificate. (Or choose not to check it, which lets anyone who uses the network's name collect your password.)" = "Say how to check the network's server: its name or a CA certificate. (Or choose not to check it, which lets anyone who uses the network's name collect your password.)";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "Done.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "Only the user at the computer's screen can change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "You aren't allowed to change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "Click the lock to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "The name or password wasn't right.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "That account isn't an administrator's.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "This setting has no rule in SettingsRights.plist.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "That value isn't allowed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "This computer doesn't support that setting.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "The change couldn't be made.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "There's already an account with that name.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "That's the only administrator. Make another account an administrator first.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "That account is logged in at the computer's screen.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "An update is already being checked for, downloaded or installed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "The settings helper (org.nextbsd.SettingsHelper) isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "Allow changes?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%@ wants to %@. Your account (%@) has no password, so none is asked for.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "Allow";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ wants to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "Enter your password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "Enter an administrator's name and password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "Name:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "Unlock";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "The settings helper isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "Only the user at the screen can unlock.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "Click the lock to prevent further changes.";

@@ -1,0 +1,119 @@
+/* Mouse/MSController.m:250, Mouse/MSController.m:280, Mouse/MSController.m:386, Mouse/MSController.m:456, Mouse/MSController.m:598 */
+"Mouse" = "マウス";
+
+/* Mouse/MSController.m:281, Mouse/MSController.m:287 */
+"Window" = "ウインドウ";
+
+/* Mouse/MSController.m:284 */
+"About Mouse" = "マウスについて";
+
+/* Mouse/MSController.m:288 */
+"Minimize" = "最小化";
+
+/* Mouse/MSController.m:291 */
+"Close" = "閉じる";
+
+/* Mouse/MSController.m:296 */
+"Hide" = "隠す";
+
+/* Mouse/MSController.m:297 */
+"Quit" = "終了";
+
+/* Mouse/MSController.m:377 */
+"WindowServer isn't running. Mouse will connect when it starts." = "WindowServer が動いていません。起動するとマウスに接続します。";
+
+/* Mouse/MSController.m:379 */
+"This WindowServer can't change mouse settings." = "この WindowServer ではマウスの設定を変更できません。";
+
+/* Mouse/MSController.m:388 */
+"Scrolling" = "スクロール";
+
+/* Mouse/MSController.m:450 */
+"No mouse found" = "マウスが見つかりません";
+
+/* Mouse/MSController.m:451 */
+"Connect a mouse, or pair one in Bluetooth, and its settings appear here." = "マウスを接続するか、Bluetooth でペアリングすると、ここに設定が表示されます。";
+
+/* Mouse/MSController.m:456 */
+"Mice" = "マウス";
+
+/* Mouse/MSController.m:477 */
+"Tracking speed:" = "軌跡の速さ:";
+
+/* Mouse/MSController.m:480, Mouse/MSController.m:519, Mouse/MSController.m:544 */
+"Slow" = "遅く";
+
+/* Mouse/MSController.m:480, Mouse/MSController.m:519, Mouse/MSController.m:544 */
+"Fast" = "速く";
+
+/* Mouse/MSController.m:484 */
+"Pointer acceleration" = "ポインタの加速";
+
+/* Mouse/MSController.m:490 */
+"The pointer goes further when the mouse moves faster. Off, it goes the same distance however fast." = "マウスを速く動かすほど、ポインタが遠くまで動きます。オフにすると、速さに関係なく同じ距離だけ動きます。";
+
+/* Mouse/MSController.m:494 */
+"Primary button:" = "主ボタン:";
+
+/* Mouse/MSController.m:504 */
+"Left" = "左";
+
+/* Mouse/MSController.m:505 */
+"Right" = "右";
+
+/* Mouse/MSController.m:513 */
+"Right swaps the buttons of the trackpad too." = "「右」にすると、トラックパッドのボタンも入れ替わります。";
+
+/* Mouse/MSController.m:517 */
+"Double-click speed:" = "ダブルクリックの速度:";
+
+/* Mouse/MSController.m:534 */
+"Natural scrolling" = "ナチュラルスクロール";
+
+/* Mouse/MSController.m:539 */
+"Content follows the wheel, as it follows your fingers on a trackpad." = "トラックパッドで指に合わせて動くように、内容がホイールの動きに合わせて動きます。";
+
+/* Mouse/MSController.m:543 */
+"Scroll speed:" = "スクロールの速度:";
+
+/* Mouse/MSController.m:548 */
+"The scroll direction and speed are the trackpad's too." = "スクロールの方向と速度は、トラックパッドにも適用されます。";
+
+/* Mouse/MSController.m:567 */
+"Defaults" = "デフォルト";
+
+/* Mouse/MSController.m:575 */
+"Revert" = "元に戻す";
+
+/* Mouse/MSController.m:591 */
+"Only the user logged in at the display can change it." = "変更できるのは、このディスプレイでログインしているユーザだけです。";
+
+/* Mouse/MSController.m:593 */
+"WindowServer doesn't accept that, so Mouse couldn't %@." = "WindowServer が受け付けないため、次の操作ができませんでした: %@。";
+
+/* Mouse/MSController.m:596 */
+"WindowServer couldn't %@ (%s)." = "WindowServer で次の操作ができませんでした: %1$@ (%2$s)。";
+
+/* Mouse/MSController.m:618 */
+"change the tracking speed" = "軌跡の速さの変更";
+
+/* Mouse/MSController.m:627 */
+"change pointer acceleration" = "ポインタの加速の変更";
+
+/* Mouse/MSController.m:635 */
+"change the primary button" = "主ボタンの変更";
+
+/* Mouse/MSController.m:646 */
+"change the double-click speed" = "ダブルクリックの速度の変更";
+
+/* Mouse/MSController.m:654 */
+"change the scroll direction" = "スクロールの方向の変更";
+
+/* Mouse/MSController.m:666 */
+"change the scroll speed" = "スクロールの速度の変更";
+
+/* Mouse/MSController.m:673 */
+"go back to the defaults" = "デフォルトへの復帰";
+
+/* Mouse/MSController.m:681 */
+"go back to the earlier settings" = "前の設定への復帰";

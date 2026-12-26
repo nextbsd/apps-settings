@@ -12,8 +12,8 @@ NSString *
 DSRefreshTitle (unsigned refreshMHz)
 {
   if (refreshMHz % 1000 == 0)
-    return [NSString stringWithFormat:@"%u Hz", refreshMHz / 1000];
-  return [NSString stringWithFormat:@"%.2f Hz", refreshMHz / 1000.0];
+    return [NSString stringWithFormat:NSLocalizedString(@"%u Hz", nil), refreshMHz / 1000];
+  return [NSString stringWithFormat:NSLocalizedString(@"%.2f Hz", nil), refreshMHz / 1000.0];
 }
 
 @implementation DSDisplayMode

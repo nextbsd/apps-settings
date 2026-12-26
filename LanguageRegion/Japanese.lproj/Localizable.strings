@@ -1,0 +1,305 @@
+/* LanguageRegion/LRController.m:41 */
+"change the system language" = "システムの言語の変更";
+
+/* LanguageRegion/LRController.m:56 */
+"Metric" = "メートル法";
+
+/* LanguageRegion/LRController.m:56 */
+"US" = "ヤード・ポンド法 (米国)";
+
+/* LanguageRegion/LRController.m:56 */
+"UK" = "ヤード・ポンド法 (英国)";
+
+/* LanguageRegion/LRController.m:58 */
+"Celsius (°C)" = "摂氏 (°C)";
+
+/* LanguageRegion/LRController.m:59 */
+"Fahrenheit (°F)" = "華氏 (°F)";
+
+/* LanguageRegion/LRController.m:234, LanguageRegion/LRController.m:437, LanguageRegion/LRController.m:1084, LanguageRegion/LRController.m:1176 */
+"Language & Region" = "言語と地域";
+
+/* LanguageRegion/LRController.m:251 */
+"Languages" = "言語";
+
+/* LanguageRegion/LRController.m:255 */
+"Region" = "地域";
+
+/* LanguageRegion/LRController.m:259 */
+"System" = "システム";
+
+/* LanguageRegion/LRController.m:347 */
+"%@ — Primary" = "%@ — 優先";
+
+/* LanguageRegion/LRController.m:438, LanguageRegion/LRController.m:446 */
+"Edit" = "編集";
+
+/* LanguageRegion/LRController.m:439, LanguageRegion/LRController.m:454 */
+"Window" = "ウインドウ";
+
+/* LanguageRegion/LRController.m:442 */
+"About Language & Region" = "言語と地域について";
+
+/* LanguageRegion/LRController.m:447 */
+"Cut" = "カット";
+
+/* LanguageRegion/LRController.m:448 */
+"Copy" = "コピー";
+
+/* LanguageRegion/LRController.m:449 */
+"Paste" = "ペースト";
+
+/* LanguageRegion/LRController.m:451 */
+"Select All" = "すべてを選択";
+
+/* LanguageRegion/LRController.m:455 */
+"Minimize" = "最小化";
+
+/* LanguageRegion/LRController.m:458 */
+"Close" = "閉じる";
+
+/* LanguageRegion/LRController.m:463 */
+"Hide" = "隠す";
+
+/* LanguageRegion/LRController.m:464 */
+"Quit" = "終了";
+
+/* LanguageRegion/LRController.m:481 */
+"Preferred languages:" = "優先する言語:";
+
+/* LanguageRegion/LRController.m:485 */
+"Apps use the first language in the list that they're translated into. Drag a language to change the order." = "アプリは、一覧のうち翻訳されている最初の言語を使います。順番を変えるには言語をドラッグします。";
+
+/* LanguageRegion/LRController.m:545 */
+"Apps you open from now on use the new order; apps that are open keep theirs until you quit and reopen them. No password is needed." = "これから開くアプリは新しい順番を使います。開いているアプリは、終了して開き直すまで元のままです。パスワードは不要です。";
+
+/* LanguageRegion/LRController.m:564 */
+"Region:" = "地域:";
+
+/* LanguageRegion/LRController.m:577 */
+"First day of week:" = "週の最初の曜日:";
+
+/* LanguageRegion/LRController.m:585 */
+"Calendar:" = "カレンダー:";
+
+/* LanguageRegion/LRController.m:597 */
+"Time format:" = "時刻の書式:";
+
+/* LanguageRegion/LRController.m:603 */
+"24-hour time" = "24 時間表示";
+
+/* LanguageRegion/LRController.m:609 */
+"Measurement units:" = "単位:";
+
+/* LanguageRegion/LRController.m:618 */
+"Temperature:" = "温度:";
+
+/* LanguageRegion/LRController.m:648 */
+"Preview" = "プレビュー";
+
+/* LanguageRegion/LRController.m:659 */
+"Apps you open from now on use these formats; apps that are open may keep the old ones until you reopen them." = "これから開くアプリはこの書式を使います。開いているアプリは、開き直すまで古い書式のままのことがあります。";
+
+/* LanguageRegion/LRController.m:674 */
+"Terminal and command-line programs" = "Terminal とコマンドラインのプログラム";
+
+/* LanguageRegion/LRController.m:677, LanguageRegion/LRController.m:695 */
+"Language:" = "言語:";
+
+/* LanguageRegion/LRController.m:682 */
+"Formats:" = "書式:";
+
+/* LanguageRegion/LRController.m:692 */
+"System language" = "システムの言語";
+
+/* LanguageRegion/LRController.m:710 */
+"The language of every account that hasn't chosen its own, new accounts included, from their next login. Changing it needs an administrator: click the lock." = "自分で言語を選んでいないすべてのアカウント (新しいアカウントを含む) の言語です。次回のログインから使われます。変更には管理者が必要です: カギをクリックしてください。";
+
+/* LanguageRegion/LRController.m:734 */
+"Revert" = "元に戻す";
+
+/* LanguageRegion/LRController.m:745 */
+"Defaults" = "デフォルト";
+
+/* LanguageRegion/LRController.m:885 */
+"The system's: %@ (%@)" = "システムの設定: %1$@ (%2$@)";
+
+/* LanguageRegion/LRController.m:894 */
+"The language's" = "言語に従う";
+
+/* LanguageRegion/LRController.m:897 */
+"LANG, and LC_TIME, LC_NUMERIC and LC_MONETARY for the formats, from the nearest locales the system has, in ~/.login_conf. They take effect at your next login; this session has LANG=%@." = "LANG と、書式用の LC_TIME、LC_NUMERIC、LC_MONETARY を、システムにある最も近いロケールから ~/.login_conf に書きます。次回のログインから有効になります。このセッションは LANG=%@ です。";
+
+/* LanguageRegion/LRController.m:901 */
+"(none)" = "(なし)";
+
+/* LanguageRegion/LRController.m:963 */
+"%@ km, %@ kg" = "%1$@ km、%2$@ kg";
+
+/* LanguageRegion/LRController.m:970 */
+"%@ mi, %@" = "%1$@ マイル、%2$@";
+
+/* LanguageRegion/LRController.m:974 */
+"11 st" = "11 st";
+
+/* LanguageRegion/LRController.m:977 */
+" lb" = " lb";
+
+/* LanguageRegion/LRController.m:1085 */
+"The terminal's language couldn't be saved in %@: %s." = "端末の言語を %1$@ に保存できませんでした: %2$s。";
+
+/* LanguageRegion/LRLanguagePicker.m:156 */
+"Add Language" = "言語を追加";
+
+/* LanguageRegion/LRLanguagePicker.m:164 */
+"Choose a language to add:" = "追加する言語を選択:";
+
+/* LanguageRegion/LRLanguagePicker.m:178 */
+"Search" = "検索";
+
+/* LanguageRegion/LRLanguagePicker.m:224, Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "キャンセル";
+
+/* LanguageRegion/LRLanguagePicker.m:237 */
+"Add" = "追加";
+
+/* LanguageRegion/LRLocales.m:23 */
+"Sunday" = "日曜日";
+
+/* LanguageRegion/LRLocales.m:23 */
+"Monday" = "月曜日";
+
+/* LanguageRegion/LRLocales.m:24 */
+"Tuesday" = "火曜日";
+
+/* LanguageRegion/LRLocales.m:24 */
+"Wednesday" = "水曜日";
+
+/* LanguageRegion/LRLocales.m:25 */
+"Thursday" = "木曜日";
+
+/* LanguageRegion/LRLocales.m:25 */
+"Friday" = "金曜日";
+
+/* LanguageRegion/LRLocales.m:26 */
+"Saturday" = "土曜日";
+
+/* LanguageRegion/LRLocales.m:550 */
+"Gregorian" = "西暦 (グレゴリオ暦)";
+
+/* LanguageRegion/LRLocales.m:550 */
+"Buddhist" = "仏暦";
+
+/* LanguageRegion/LRLocales.m:551 */
+"Chinese" = "中国暦";
+
+/* LanguageRegion/LRLocales.m:551 */
+"Coptic" = "コプト暦";
+
+/* LanguageRegion/LRLocales.m:552 */
+"Ethiopic" = "エチオピア暦";
+
+/* LanguageRegion/LRLocales.m:552 */
+"Hebrew" = "ヘブライ暦";
+
+/* LanguageRegion/LRLocales.m:553 */
+"Indian National" = "インド国定暦";
+
+/* LanguageRegion/LRLocales.m:553 */
+"Islamic" = "イスラム暦";
+
+/* LanguageRegion/LRLocales.m:554 */
+"Islamic (Civil)" = "イスラム暦 (太陽暦)";
+
+/* LanguageRegion/LRLocales.m:554 */
+"Japanese" = "和暦";
+
+/* LanguageRegion/LRLocales.m:555 */
+"Persian" = "ペルシャ暦";
+
+/* LanguageRegion/LRLocales.m:555 */
+"Republic of China" = "民国紀元";
+
+/* LanguageRegion/LRLocales.m:668 */
+"POSIX default" = "POSIX のデフォルト";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "完了しました。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "画面の前にいるユーザだけが変更できます。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "これを変更する権限がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "変更するにはカギをクリックしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "名前またはパスワードが正しくありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "そのアカウントは管理者ではありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "この設定には SettingsRights.plist の規則がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "その値は使えません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "このコンピュータはその設定に対応していません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "変更できませんでした。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "その名前のアカウントはすでにあります。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "これは唯一の管理者です。先に別のアカウントを管理者にしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "そのアカウントはこのコンピュータの画面でログイン中です。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "すでにアップデートの確認、ダウンロード、またはインストールが行われています。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "設定ヘルパ (org.nextbsd.SettingsHelper) を利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "変更を許可しますか?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%1$@ が次の操作をしようとしています: %2$@。お使いのアカウント (%3$@) にはパスワードがないため、パスワードは求められません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "許可";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ が変更を加えようとしています。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "次の操作を許可するには、パスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "次の操作を許可するには、管理者の名前とパスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "名前:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "パスワード:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "ロック解除";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "設定ヘルパを利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "画面の前のユーザだけが解除できます。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "カギをクリックすると変更できなくなります。";

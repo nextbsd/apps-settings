@@ -161,7 +161,7 @@ WCDrawFilmMark (NSRect r)
         NSFontAttributeName,
         [NSColor colorWithCalibratedWhite:0.6 alpha:1.0],
         NSForegroundColorAttributeName, nil];
-      NSString *text = @"Photos and videos you take show here.";
+      NSString *text = NSLocalizedString(@"Photos and videos you take show here.", nil);
       NSSize size = [text sizeWithAttributes:attributes];
       NSScrollView *scroll = [self enclosingScrollView];
       NSRect visible = scroll != nil ? [[scroll contentView] documentVisibleRect]

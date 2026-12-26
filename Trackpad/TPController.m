@@ -234,7 +234,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Trackpad"];
+  [window setTitle:NSLocalizedString(@"Trackpad", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"Trackpad"];
 
@@ -264,24 +264,24 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Trackpad"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Trackpad", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Trackpad"
+  [menu addItemWithTitle:NSLocalizedString(@"About Trackpad", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -331,20 +331,20 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   NSUInteger i;
 
   if (![settings isConnected])
-    note = @"WindowServer isn't running. Trackpad will connect when it starts.";
+    note = NSLocalizedString(@"WindowServer isn't running. Trackpad will connect when it starts.", nil);
   else if (![settings canChangeSettings])
-    note = @"This WindowServer can't change trackpad settings.";
+    note = NSLocalizedString(@"This WindowServer can't change trackpad settings.", nil);
 
   if (note == nil)
     {
       [sections addObject:[self headerSection:groupWidth]];
       if ([[self touchpads] count] > 0)
         {
-          [sections addObject:TPGroup (@"Point & Click",
+          [sections addObject:TPGroup (NSLocalizedString(@"Point & Click", nil),
                                        [self pointSection:inner], groupWidth)];
-          [sections addObject:TPGroup (@"Scroll & Zoom",
+          [sections addObject:TPGroup (NSLocalizedString(@"Scroll & Zoom", nil),
                                        [self scrollSection:inner], groupWidth)];
-          [sections addObject:TPGroup (@"More Gestures",
+          [sections addObject:TPGroup (NSLocalizedString(@"More Gestures", nil),
                                        [self gesturesSection:inner],
                                        groupWidth)];
           [sections addObject:[self buttonRow:groupWidth]];
@@ -407,12 +407,12 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 
   if ([pads count] == 0)
     {
-      title = @"No trackpad found";
-      detail = @"Its settings appear here when a trackpad is connected.";
+      title = NSLocalizedString(@"No trackpad found", nil);
+      detail = NSLocalizedString(@"Its settings appear here when a trackpad is connected.", nil);
     }
   else
     {
-      title = @"Trackpad";
+      title = NSLocalizedString(@"Trackpad", nil);
       detail = [pads componentsJoinedByString:@", "];
     }
   [view addSubview:TPLabel (NSMakeRect (x, 4, width - x, 20), title,
@@ -434,43 +434,43 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   NSPopUpButton *popup;
   CGFloat y = 0;
 
-  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), @"Tap to click", tap,
+  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), NSLocalizedString(@"Tap to click", nil), tap,
                              self, @selector (toggleTapToClick:))];
   y += TPSwitchHeight;
   y += TPAddNote (view, TPIndent, y, width - TPIndent,
-                  @"Tap with one finger to click, two to secondary click.", 16);
+                  NSLocalizedString(@"Tap with one finger to click, two to secondary click.", nil), 16);
   y += 4;
 
-  drag = TPSwitch (NSMakeRect (TPIndent, y, 300, TPSwitchHeight), @"Tap and drag",
+  drag = TPSwitch (NSMakeRect (TPIndent, y, 300, TPSwitchHeight), NSLocalizedString(@"Tap and drag", nil),
                    [settings boolForKey:@"TapToDrag"], self,
                    @selector (toggleTapToDrag:));
   [drag setEnabled:tap];
   [view addSubview:drag];
   y += TPSwitchHeight;
   y += TPAddNote (view, 2 * TPIndent, y, width - 2 * TPIndent,
-                  @"Tap, then keep the finger down to drag.", 16);
+                  NSLocalizedString(@"Tap, then keep the finger down to drag.", nil), 16);
   y += TPRowGap;
 
-  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), @"Three-finger drag",
+  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), NSLocalizedString(@"Three-finger drag", nil),
                              threeFinger, self,
                              @selector (toggleThreeFingerDrag:))];
   y += TPSwitchHeight;
   y += TPAddNote (view, TPIndent, y, width - TPIndent,
-                  @"Drag windows and select text with three fingers, without "
-                  @"clicking. The three-finger swipes then take four fingers.",
+                  NSLocalizedString(@"Drag windows and select text with three fingers, without "
+                  @"clicking. The three-finger swipes then take four fingers.", nil),
                   30);
   y += TPRowGap;
 
-  [view addSubview:TPRowLabel (y, @"Secondary click:")];
+  [view addSubview:TPRowLabel (y, NSLocalizedString(@"Secondary click:", nil))];
   popup = AUTORELEASE ([[NSPopUpButton alloc]
       initWithFrame:NSMakeRect (TPLabelWidth + 8, y, TPSliderWidth,
                                 TPPopupHeight)
           pullsDown:NO]);
-  [popup addItemWithTitle:@"Click with two fingers"];
+  [popup addItemWithTitle:NSLocalizedString(@"Click with two fingers", nil)];
   [[popup lastItem] setRepresentedObject:@"TwoFingers"];
-  [popup addItemWithTitle:@"Click in bottom-right corner"];
+  [popup addItemWithTitle:NSLocalizedString(@"Click in bottom-right corner", nil)];
   [[popup lastItem] setRepresentedObject:@"BottomRightCorner"];
-  [popup addItemWithTitle:@"Off"];
+  [popup addItemWithTitle:NSLocalizedString(@"Off", nil)];
   [[popup lastItem] setRepresentedObject:@"Off"];
   if ([secondary caseInsensitiveCompare:@"BottomRightCorner"] == NSOrderedSame)
     [popup selectItemAtIndex:1];
@@ -484,10 +484,10 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   y += TPPopupHeight + TPRowGap;
 
   /* An empty TrackpadSpeed follows PointerSpeed. */
-  y += TPAddSlider (view, y, @"Tracking speed:", -1, 1,
+  y += TPAddSlider (view, y, NSLocalizedString(@"Tracking speed:", nil), -1, 1,
                     [speed length] > 0 ? [speed doubleValue]
                                        : [settings doubleForKey:@"PointerSpeed"],
-                    @"Slow", @"Fast", self, @selector (setTrackingSpeed:));
+                    NSLocalizedString(@"Slow", nil), NSLocalizedString(@"Fast", nil), self, @selector (setTrackingSpeed:));
 
   [view setFrameSize:NSMakeSize (width, y)];
   return view;
@@ -500,31 +500,31 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   double speed = [settings doubleForKey:@"ScrollSpeed"];
   CGFloat y = 0;
 
-  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), @"Natural scrolling",
+  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), NSLocalizedString(@"Natural scrolling", nil),
                              [settings boolForKey:@"NaturalScrolling"], self,
                              @selector (toggleNaturalScrolling:))];
   y += TPSwitchHeight;
   y += TPAddNote (view, TPIndent, y, width - TPIndent,
-                  @"Content follows your fingers. This is also the mouse's "
-                  @"scroll direction.", 16);
+                  NSLocalizedString(@"Content follows your fingers. This is also the mouse's "
+                  @"scroll direction.", nil), 16);
   y += TPRowGap;
 
-  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), @"Momentum scrolling",
+  [view addSubview:TPSwitch (NSMakeRect (0, y, 300, TPSwitchHeight), NSLocalizedString(@"Momentum scrolling", nil),
                              [settings boolForKey:@"MomentumScrolling"], self,
                              @selector (toggleMomentum:))];
   y += TPSwitchHeight;
   y += TPAddNote (view, TPIndent, y, width - TPIndent,
-                  @"Scrolling carries on for a moment after your fingers lift.",
+                  NSLocalizedString(@"Scrolling carries on for a moment after your fingers lift.", nil),
                   16);
   y += TPRowGap;
 
-  y += TPAddSlider (view, y, @"Scroll speed:", TPScrollSlowest, TPScrollFastest,
-                    speed > 0 ? log2 (speed) : 0, @"Slow", @"Fast", self,
+  y += TPAddSlider (view, y, NSLocalizedString(@"Scroll speed:", nil), TPScrollSlowest, TPScrollFastest,
+                    speed > 0 ? log2 (speed) : 0, NSLocalizedString(@"Slow", nil), NSLocalizedString(@"Fast", nil), self,
                     @selector (setScrollSpeed:));
   y += 4;
   y += TPAddNote (view, 0, y, width,
-                  @"The scroll speed is the mouse's too. Pinch to zoom and "
-                  @"smart zoom aren't available yet.", 30);
+                  NSLocalizedString(@"The scroll speed is the mouse's too. Pinch to zoom and "
+                  @"smart zoom aren't available yet.", nil), 30);
 
   [view setFrameSize:NSMakeSize (width, y)];
   return view;
@@ -536,25 +536,25 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   TPFlippedView *view = AUTORELEASE ([[TPFlippedView alloc]
                                        initWithFrame:NSMakeRect (0, 0, width, 10)]);
   NSString *fingers = [settings boolForKey:@"ThreeFingerDrag"]
-    ? @"four" : @"three";
+    ? NSLocalizedString(@"four", nil) : NSLocalizedString(@"three", nil);
   CGFloat x = TPLabelWidth + 8, y = 0;
 
-  [view addSubview:TPRowLabel (y - 1, @"All windows:")];
+  [view addSubview:TPRowLabel (y - 1, NSLocalizedString(@"All windows:", nil))];
   [view addSubview:TPLabel (NSMakeRect (x, y, width - x, 20),
                             [NSString stringWithFormat:
-                                        @"Swipe up with %@ fingers", fingers],
+                                        NSLocalizedString(@"Swipe up with %@ fingers", nil), fingers],
                             nil)];
   y += 22;
-  [view addSubview:TPRowLabel (y - 1, @"App windows:")];
+  [view addSubview:TPRowLabel (y - 1, NSLocalizedString(@"App windows:", nil))];
   [view addSubview:TPLabel (NSMakeRect (x, y, width - x, 20),
                             [NSString stringWithFormat:
-                                        @"Swipe down with %@ fingers", fingers],
+                                        NSLocalizedString(@"Swipe down with %@ fingers", nil), fingers],
                             nil)];
   y += 22 + 4;
   y += TPAddNote (view, 0, y, width,
-                  @"These are always on. Swiping between workspaces, and "
+                  NSLocalizedString(@"These are always on. Swiping between workspaces, and "
                   @"gestures for the desktop and Applications, aren't "
-                  @"available yet.", 30);
+                  @"available yet.", nil), 30);
 
   [view setFrameSize:NSMakeSize (width, y)];
   return view;
@@ -572,7 +572,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
       initWithFrame:NSMakeRect (width - 2 * TPButtonWidth - TPButtonGap, 0,
                                 TPButtonWidth,
                                 TPButtonHeight)]);
-  [button setTitle:@"Defaults"];
+  [button setTitle:NSLocalizedString(@"Defaults", nil)];
   [button setTarget:self];
   [button setAction:@selector (useDefaults:)];
   [view addSubview:button];
@@ -580,7 +580,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   button = AUTORELEASE ([[NSButton alloc]
       initWithFrame:NSMakeRect (width - TPButtonWidth, 0, TPButtonWidth,
                                 TPButtonHeight)]);
-  [button setTitle:@"Revert"];
+  [button setTitle:NSLocalizedString(@"Revert", nil)];
   [button setTarget:self];
   [button setAction:@selector (revert:)];
   [button setEnabled:openedWith != nil];
@@ -596,14 +596,14 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   if (error == 0)
     return YES;
   if (error == EPERM)
-    why = @"Only the user logged in at the display can change it.";
+    why = NSLocalizedString(@"Only the user logged in at the display can change it.", nil);
   else if (error == EINVAL)
-    why = [NSString stringWithFormat:@"WindowServer doesn't accept that, so "
-                    @"Trackpad couldn't %@.", what];
+    why = [NSString stringWithFormat:NSLocalizedString(@"WindowServer doesn't accept that, so "
+                    @"Trackpad couldn't %@.", nil), what];
   else
-    why = [NSString stringWithFormat:@"WindowServer couldn't %@ (%s).", what,
+    why = [NSString stringWithFormat:NSLocalizedString(@"WindowServer couldn't %@ (%s).", nil), what,
                     strerror (error)];
-  NSRunAlertPanel (@"Trackpad", @"%@", @"OK", nil, nil, why);
+  NSRunAlertPanel (NSLocalizedString(@"Trackpad", nil), @"%@", @"OK", nil, nil, why);
   return NO;
 }
 
@@ -621,7 +621,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   [self report:[settings setBool:[sender state] == NSOnState
                           forKey:@"TapToClick"]
-          what:@"change tap to click"];
+          what:NSLocalizedString(@"change tap to click", nil)];
   TPChanged ();
 }
 
@@ -629,7 +629,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   [self report:[settings setBool:[sender state] == NSOnState
                           forKey:@"TapToDrag"]
-          what:@"change tap and drag"];
+          what:NSLocalizedString(@"change tap and drag", nil)];
   TPChanged ();
 }
 
@@ -637,7 +637,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   [self report:[settings setBool:[sender state] == NSOnState
                           forKey:@"ThreeFingerDrag"]
-          what:@"change three-finger drag"];
+          what:NSLocalizedString(@"change three-finger drag", nil)];
   TPChanged ();
 }
 
@@ -645,7 +645,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   [self report:[settings setValue:[[sender selectedItem] representedObject]
                            forKey:@"SecondaryClick"]
-          what:@"change the secondary click"];
+          what:NSLocalizedString(@"change the secondary click", nil)];
   TPChanged ();
 }
 
@@ -655,7 +655,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   double speed = round ([sender doubleValue] * 20.0) / 20.0;
 
   [self report:[settings setDouble:speed forKey:@"TrackpadSpeed"]
-          what:@"change the tracking speed"];
+          what:NSLocalizedString(@"change the tracking speed", nil)];
   TPChanged ();
 }
 
@@ -663,7 +663,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   [self report:[settings setBool:[sender state] == NSOnState
                           forKey:@"NaturalScrolling"]
-          what:@"change the scroll direction"];
+          what:NSLocalizedString(@"change the scroll direction", nil)];
   TPChanged ();
 }
 
@@ -671,7 +671,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   [self report:[settings setBool:[sender state] == NSOnState
                           forKey:@"MomentumScrolling"]
-          what:@"change momentum scrolling"];
+          what:NSLocalizedString(@"change momentum scrolling", nil)];
   TPChanged ();
 }
 
@@ -683,14 +683,14 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
   if (fabs (speed - 1.0) < 0.06)
     speed = 1.0;
   [self report:[settings setDouble:speed forKey:@"ScrollSpeed"]
-          what:@"change the scroll speed"];
+          what:NSLocalizedString(@"change the scroll speed", nil)];
   TPChanged ();
 }
 
 - (void)useDefaults:(id)sender
 {
   [self report:[settings resetKeys:TPKeys ()]
-          what:@"go back to the defaults"];
+          what:NSLocalizedString(@"go back to the defaults", nil)];
   TPChanged ();
 }
 
@@ -698,7 +698,7 @@ TPAddSlider (NSView *view, CGFloat y, NSString *title, double min, double max,
 {
   if (openedWith != nil)
     [self report:[settings restore:openedWith]
-            what:@"go back to the earlier settings"];
+            what:NSLocalizedString(@"go back to the earlier settings", nil)];
   TPChanged ();
 }
 

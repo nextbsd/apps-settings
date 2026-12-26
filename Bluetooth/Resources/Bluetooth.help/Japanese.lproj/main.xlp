@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bluetooth Help, in Japanese: same ids and links as ../main.xlp. The
+     format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Bluetooth ヘルプ</title>
+</header>
+
+<chapter id="bluetooth" name="このコンピュータの Bluetooth" keywords="bluetooth on off discoverable name address dock オン オフ 検出 名前 アドレス">
+<p>Bluetooth で、ヘッドフォン、キーボード、マウスなどのワイヤレスデバイスをコンピュータに接続します。ウインドウは、<b>Bluetooth</b> 自体、<b>自分のデバイス</b> (ペアリングしたもの)、<b>近くのデバイス</b> (電波の届くところにあるもの) の 3 つに分かれています。</p>
+
+<img src="bluetooth-window.png" width="600"/>
+
+<aside>
+  <related>
+    <ref id="pairing">新しいデバイスをペアリングする</ref>
+    <ref id="my-devices">デバイスを使う</ref>
+    <ref id="trouble">うまくいかないとき</ref>
+  </related>
+</aside>
+
+
+<p><b>Bluetooth をオンにする</b>か<b>Bluetooth をオフにする</b>をクリックします。Bluetooth がオンのときは、ほかのデバイスから見たこのコンピュータの名前がウインドウの上に表示されます。ウインドウを開いている間は、ほかのデバイスがこのコンピュータを見つけて、ペアリングを求められます。</p>
+
+<p><b>Dock に Bluetooth を表示</b>で、Dock の Bluetooth を表示したり隠したりします。</p>
+
+<p>パスワードは不要です。コンピュータを使っている人ならだれでも、デバイスをペアリングして接続できます。</p>
+</chapter>
+
+<chapter id="pairing" name="新しいデバイスをペアリングする" keywords="pair pairing new device search nearby code pin passkey ペアリング 新しい デバイス 検索 近く コード PIN パスキー">
+<p>デバイスを使うには、最初に 1 回ペアリングする必要があります。</p>
+<ol>
+  <li>デバイスをペアリングモードにします。方法はデバイスの説明書にあります。多くの場合、ランプが点滅するまで電源ボタンか Bluetooth ボタンを押し続けます。</li>
+  <li><b>近くのデバイス</b>に表示されるのを待ちます。ウインドウを開くと検索します。もう一度探すには<b>もう一度検索</b>をクリックします。</li>
+  <li>デバイスを選んで<b>ペアリング...</b> をクリックするか、ダブルクリックします。</li>
+  <li>尋ねられたら、コードがデバイスのものと一致するかを確かめるか、デバイスに表示されたコードを入力するか、Bluetooth に表示されたコードをデバイスで入力します。PIN の場合、ヘッドセットでは 0000 か 1234 がよく使われます。</li>
+</ol>
+<p>デバイスは<b>自分のデバイス</b>に移ります。</p>
+
+<p>デバイスのほうからこのコンピュータにペアリングを求めてきたときは、許可するかどうかを尋ねます。</p>
+</chapter>
+
+<chapter id="my-devices" name="デバイスを使う" keywords="connect disconnect remove battery headset headphones microphone sound audio automatically 接続 接続解除 削除 バッテリー ヘッドセット ヘッドフォン マイク サウンド 自動">
+<p><b>自分のデバイス</b>には、ペアリングしたデバイスが、種類、(報告されれば) バッテリー残量、接続しているかどうかと一緒に並びます。デバイスを選ぶと、次のことができます。</p>
+<ul>
+  <li><b>接続</b>または<b>接続解除</b>。ダブルクリックしても同じです。</li>
+  <li><b>削除...</b>。使うには、もう一度ペアリングする必要があります。</li>
+  <li><b>自動的に接続</b>のオンとオフ。</li>
+</ul>
+
+<p>ヘッドフォンとヘッドセットでは:</p>
+<ul>
+  <li><b>このデバイスでサウンドを再生</b>で、コンピュータの音をそのデバイスに送ります。</li>
+  <li><b>使い方</b>: <b>ステレオヘッドフォン</b>がいちばんよい音です。<b>マイク付きヘッドセット</b>では通話用にマイクも使いますが、音質は下がります。これは、マイクのあるヘッドセットが接続されているときに選べます。</li>
+</ul>
+</chapter>
+
+<chapter id="trouble" name="うまくいかないとき" keywords="problem no controller unavailable not found pairing failed 問題 コントローラなし 利用できません 見つからない ペアリング 失敗">
+<ul>
+  <li><b>「Bluetooth: コントローラなし」</b>: このコンピュータには、NextBSD で使える Bluetooth のハードウェアがありません。USB の Bluetooth アダプタで使えるようになることがあります。</li>
+  <li><b>「Bluetooth: 利用できません」</b>: Bluetooth を動かす NextBSD の部分が動いていません。それが起動すると、Bluetooth は自動的に接続します。</li>
+  <li><b>「Bluetooth: 動作していません」</b>: Bluetooth のハードウェアを起動できませんでした。コンピュータを再起動すると直ることがあります。</li>
+  <li><b>「デバイスが見つかりません」</b>: デバイスがペアリングモードで、近くにあることを確かめてから、<b>もう一度検索</b>をクリックしてください。</li>
+  <li><b>「ペアリングできませんでした」</b>: デバイスが拒否したか、時間内に応答しませんでした。もう一度ペアリングモードにしてから、やり直してください。</li>
+  <li><b>デバイスが接続できない</b>: 電源が入っていて近くにあるかを確かめてください。それでもだめなら、削除してからもう一度ペアリングしてください。</li>
+</ul>
+</chapter>
+</document>

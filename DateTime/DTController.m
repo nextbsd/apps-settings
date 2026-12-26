@@ -43,7 +43,7 @@
 #define DTNetworkTimeSettle 15.0
 
 static NSString *const DTRight = @"org.nextbsd.settings.datetime";
-static NSString *const DTReason = @"change the date and time settings";
+#define DTReason NSLocalizedString(@"change the date and time settings", nil)
 
 static NSString *const DTNTPConf = @"/etc/ntp.conf";
 /* Offered in the server box; any other name or address can be typed. */
@@ -144,7 +144,7 @@ DTZoneOffset (NSTimeZone *zone)
 
   if (s < 0)
     s = -s;
-  return [NSString stringWithFormat:@"%@, UTC%c%02ld:%02ld",
+  return [NSString stringWithFormat:NSLocalizedString(@"%@, UTC%c%02ld:%02ld", nil),
                    [zone abbreviation], sign, (long) (s / 3600),
                    (long) ((s / 60) % 60)];
 }
@@ -279,7 +279,7 @@ enum
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Date & Time"];
+  [window setTitle:NSLocalizedString(@"Date & Time", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"DateTime"];
 
@@ -296,15 +296,15 @@ enum
   inner.origin = NSZeroPoint;
 
   item = AUTORELEASE ([[NSTabViewItem alloc] initWithIdentifier:@"datetime"]);
-  [item setLabel:@"Date & Time"];
+  [item setLabel:NSLocalizedString(@"Date & Time", nil)];
   [item setView:[self dateTimeTab:inner]];
   [tabView addTabViewItem:item];
   item = AUTORELEASE ([[NSTabViewItem alloc] initWithIdentifier:@"timezone"]);
-  [item setLabel:@"Time Zone"];
+  [item setLabel:NSLocalizedString(@"Time Zone", nil)];
   [item setView:[self timeZoneTab:inner]];
   [tabView addTabViewItem:item];
   item = AUTORELEASE ([[NSTabViewItem alloc] initWithIdentifier:@"clock"]);
-  [item setLabel:@"Clock"];
+  [item setLabel:NSLocalizedString(@"Clock", nil)];
   [item setView:[self clockTab:inner]];
   [tabView addTabViewItem:item];
 
@@ -406,34 +406,34 @@ enum
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Date & Time"]);
-  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Edit"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Date & Time", nil)]);
+  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Edit", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Date & Time"
+  [menu addItemWithTitle:NSLocalizedString(@"About Date & Time", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
   /* The fields take typing, so cut, copy and paste. */
-  item = [menu addItemWithTitle:@"Edit" action:NULL keyEquivalent:@""];
-  [edit addItemWithTitle:@"Cut" action:@selector (cut:) keyEquivalent:@"x"];
-  [edit addItemWithTitle:@"Copy" action:@selector (copy:) keyEquivalent:@"c"];
-  [edit addItemWithTitle:@"Paste" action:@selector (paste:)
+  item = [menu addItemWithTitle:NSLocalizedString(@"Edit", nil) action:NULL keyEquivalent:@""];
+  [edit addItemWithTitle:NSLocalizedString(@"Cut", nil) action:@selector (cut:) keyEquivalent:@"x"];
+  [edit addItemWithTitle:NSLocalizedString(@"Copy", nil) action:@selector (copy:) keyEquivalent:@"c"];
+  [edit addItemWithTitle:NSLocalizedString(@"Paste", nil) action:@selector (paste:)
            keyEquivalent:@"v"];
-  [edit addItemWithTitle:@"Select All" action:@selector (selectAll:)
+  [edit addItemWithTitle:NSLocalizedString(@"Select All", nil) action:@selector (selectAll:)
            keyEquivalent:@"a"];
   [menu setSubmenu:edit forItem:item];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -448,12 +448,12 @@ enum
 
   automaticButton = DTCheckbox (NSMakeRect (DTTabInset, y, width,
                                             DTSwitchHeight),
-                                @"Set date and time automatically",
+                                NSLocalizedString(@"Set date and time automatically", nil),
                                 self, @selector (toggleAutomatic:));
   [view addSubview:automaticButton];
   y += DTSwitchHeight + DTRowGap;
 
-  [view addSubview:DTRowLabel (y, @"Time server:")];
+  [view addSubview:DTRowLabel (y, NSLocalizedString(@"Time server:", nil))];
   serverBox = AUTORELEASE ([[NSComboBox alloc]
                              initWithFrame:NSMakeRect (DTFieldX, y, 240,
                                                        DTFieldHeight)]);
@@ -466,7 +466,7 @@ enum
   [view addSubview:serverBox];
   y += DTFieldHeight + DTGroupGap;
 
-  [view addSubview:DTRowLabel (y, @"Date:")];
+  [view addSubview:DTRowLabel (y, NSLocalizedString(@"Date:", nil))];
   dateField = AUTORELEASE ([[NSTextField alloc]
                              initWithFrame:NSMakeRect (DTFieldX, y, 110,
                                                        DTFieldHeight)]);
@@ -477,7 +477,7 @@ enum
                             @"year-month-day", DTSmallFont ())];
   y += DTFieldHeight + DTRowGap;
 
-  [view addSubview:DTRowLabel (y, @"Time:")];
+  [view addSubview:DTRowLabel (y, NSLocalizedString(@"Time:", nil))];
   timeField = AUTORELEASE ([[NSTextField alloc]
                              initWithFrame:NSMakeRect (DTFieldX, y, 110,
                                                        DTFieldHeight)]);
@@ -485,7 +485,7 @@ enum
   [timeField setAction:@selector (setDateAndTime:)];
   [view addSubview:timeField];
   [view addSubview:DTLabel (NSMakeRect (DTFieldX + 118, y + 3, 140, 16),
-                            @"24-hour, hh:mm:ss", DTSmallFont ())];
+                            NSLocalizedString(@"24-hour, hh:mm:ss", nil), DTSmallFont ())];
   y += DTFieldHeight + DTRowGap;
 
   dateNote = DTLabel (NSMakeRect (DTFieldX, y, width - DTFieldX, 32), nil,
@@ -507,7 +507,7 @@ enum
   NSScrollView *scroll;
   NSTableColumn *column;
   NSString *const ids[] = { @"city", @"country", @"comment" };
-  NSString *const titles[] = { @"Time Zone", @"Country", @"Region" };
+  NSString *const titles[] = { NSLocalizedString(@"Time Zone", nil), NSLocalizedString(@"Country", nil), NSLocalizedString(@"Region", nil) };
   const CGFloat widths[] = { 130, 130, 180 };
   int i;
 
@@ -570,19 +570,19 @@ enum
 
   showInDockButton = DTCheckbox (NSMakeRect (DTTabInset, y, width,
                                              DTSwitchHeight),
-                                 @"Show date and time in Dock", self,
+                                 NSLocalizedString(@"Show date and time in Dock", nil), self,
                                  @selector (toggleShowInDock:));
   [showInDockButton setEnabled:clockInstalled];
   [view addSubview:showInDockButton];
   y += DTSwitchHeight + DTRowGap;
 
-  [view addSubview:DTRowLabel (y, @"Style:")];
+  [view addSubview:DTRowLabel (y, NSLocalizedString(@"Style:", nil))];
   stylePopup = AUTORELEASE ([[NSPopUpButton alloc]
                               initWithFrame:NSMakeRect (DTFieldX, y, 140,
                                                         DTFieldHeight)
                                   pullsDown:NO]);
-  [stylePopup addItemWithTitle:@"Digital"];
-  [stylePopup addItemWithTitle:@"Analog"];
+  [stylePopup addItemWithTitle:NSLocalizedString(@"Digital", nil)];
+  [stylePopup addItemWithTitle:NSLocalizedString(@"Analog", nil)];
   [stylePopup setTarget:self];
   [stylePopup setAction:@selector (chooseStyle:)];
   [view addSubview:stylePopup];
@@ -590,29 +590,29 @@ enum
 
   hour24Button = DTCheckbox (NSMakeRect (DTFieldX, y, 260,
                                           DTSwitchHeight),
-                             @"Use a 24-hour clock", self,
+                             NSLocalizedString(@"Use a 24-hour clock", nil), self,
                              @selector (toggleClock:));
   [view addSubview:hour24Button];
   y += DTSwitchStep;
   secondsButton = DTCheckbox (NSMakeRect (DTFieldX, y, 260,
                                           DTSwitchHeight),
-                              @"Show the seconds", self,
+                              NSLocalizedString(@"Show the seconds", nil), self,
                               @selector (toggleClock:));
   [view addSubview:secondsButton];
   y += DTSwitchStep;
   showDateButton = DTCheckbox (NSMakeRect (DTFieldX, y, 260,
                                           DTSwitchHeight),
-                               @"Show the date", self,
+                               NSLocalizedString(@"Show the date", nil), self,
                                @selector (toggleClock:));
   [view addSubview:showDateButton];
   y += DTSwitchHeight + DTGroupGap;
 
   [view addSubview:DTLabel (NSMakeRect (DTTabInset, y, width, 32),
                             clockInstalled
-                              ? @"The Dock's clock changes at once. These "
-                                @"settings need no password."
-                              : @"The Dock's clock isn't installed; these "
-                                @"settings are kept for when it is.",
+                              ? NSLocalizedString(@"The Dock's clock changes at once. These "
+                                @"settings need no password.", nil)
+                              : NSLocalizedString(@"The Dock's clock isn't installed; these "
+                                @"settings are kept for when it is.", nil),
                             DTSmallFont ())];
   return view;
 }
@@ -634,7 +634,7 @@ enum
                                                     DTButtonInset,
                                                     DTButtonWidth,
                                                     DTButtonHeight)]);
-  [revert setTitle:@"Revert"];
+  [revert setTitle:NSLocalizedString(@"Revert", nil)];
   [revert setTarget:self];
   [revert setAction:@selector (revert:)];
   [row addSubview:revert];
@@ -645,7 +645,7 @@ enum
                                                       DTButtonInset,
                                                       DTButtonWidth,
                                                       DTButtonHeight)]);
-  [defaults setTitle:@"Defaults"];
+  [defaults setTitle:NSLocalizedString(@"Defaults", nil)];
   [defaults setTarget:self];
   [defaults setAction:@selector (useDefaults:)];
   [row addSubview:defaults];
@@ -730,22 +730,22 @@ enum
   [dateField setEnabled:unlocked && !networkTime];
   [timeField setEnabled:unlocked && !networkTime];
   if (networkTime)
-    [dateNote setStringValue:@"The date and time are kept right by the "
+    [dateNote setStringValue:NSLocalizedString(@"The date and time are kept right by the "
                              @"time server. Turn that off to set them "
-                             @"by hand."];
+                             @"by hand.", nil)];
   else
-    [dateNote setStringValue:@"Type the date or time and press Return to "
-                             @"set the clock."];
+    [dateNote setStringValue:NSLocalizedString(@"Type the date or time and press Return to "
+                             @"set the clock.", nil)];
   [zoneNote setStringValue:
-      [NSString stringWithFormat:@"Time zone: %@ (%@).",
-                zoneName != nil ? zoneName : @"not set",
+      [NSString stringWithFormat:NSLocalizedString(@"Time zone: %@ (%@).", nil),
+                zoneName != nil ? zoneName : NSLocalizedString(@"not set", nil),
                 DTZoneOffset (zone)]];
 
   [zoneLabel setStringValue:
       zoneName != nil
         ? [NSString stringWithFormat:@"%@ — %@", zoneName,
                     DTZoneOffset (zone)]
-        : @"No time zone has been chosen."];
+        : NSLocalizedString(@"No time zone has been chosen.", nil)];
   [self selectCurrentZone];
 
   [showInDockButton setState:dockHidden ? NSOffState : NSOnState];
@@ -1037,11 +1037,11 @@ enum
         return NO;		/* cancelled: nothing to say */
     }
   if (status == NBAuthorizationInvalid && op == DTOpNetworkTime)
-    NSRunAlertPanel (@"Date & Time", @"\"%@\" isn't a time server's name "
-                     @"or address.", @"OK", nil, nil,
+    NSRunAlertPanel (NSLocalizedString(@"Date & Time", nil), NSLocalizedString(@"\"%@\" isn't a time server's name "
+                     @"or address.", nil), @"OK", nil, nil,
                      [value objectForKey:@"server"]);
   else if (status != NBAuthorizationOK)
-    NSRunAlertPanel (@"Date & Time", @"%@", @"OK", nil, nil,
+    NSRunAlertPanel (NSLocalizedString(@"Date & Time", nil), @"%@", @"OK", nil, nil,
                      [NBAuthorization messageForStatus:status]);
   if (status == NBAuthorizationOK && op == DTOpNetworkTime)
     {
@@ -1100,9 +1100,9 @@ enum
       || day < 1 || day > 31 || hour < 0 || hour > 23 || minute < 0
       || minute > 59 || second < 0 || second > 59)
     {
-      NSRunAlertPanel (@"Date & Time", @"Type the date as year-month-day "
+      NSRunAlertPanel (NSLocalizedString(@"Date & Time", nil), NSLocalizedString(@"Type the date as year-month-day "
                        @"(2026-11-18) and the time as hours:minutes:seconds "
-                       @"(14:05:00).", @"OK", nil, nil);
+                       @"(14:05:00).", nil), @"OK", nil, nil);
       return;
     }
   when = [NSCalendarDate dateWithYear:year month:month day:day hour:hour
@@ -1110,7 +1110,7 @@ enum
                              timeZone:[self zone]];
   if ([when dayOfMonth] != day)
     {
-      NSRunAlertPanel (@"Date & Time", @"There's no %d-%02d-%02d.", @"OK",
+      NSRunAlertPanel (NSLocalizedString(@"Date & Time", nil), NSLocalizedString(@"There's no %d-%02d-%02d.", nil), @"OK",
                        nil, nil, year, month, day);
       return;
     }

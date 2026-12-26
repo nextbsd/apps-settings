@@ -1,0 +1,482 @@
+/* Network/NWController.m:59 */
+"change the network settings" = "ネットワーク設定の変更";
+
+/* Network/NWController.m:352 */
+"Inactive" = "非アクティブ";
+
+/* Network/NWController.m:353 */
+"%@ is turned off." = "%@ はオフです。";
+
+/* Network/NWController.m:362, Network/NWController.m:376 */
+"Joining" = "接続中";
+
+/* Network/NWController.m:363, Network/NWController.m:377 */
+"%@ is joining \"%@\"." = "%1$@ は「%2$@」に接続中です。";
+
+/* Network/NWController.m:369 */
+"Not Connected" = "未接続";
+
+/* Network/NWController.m:371 */
+"%@ is on but isn't connected to a network." = "%@ はオンですが、ネットワークに接続されていません。";
+
+/* Network/NWController.m:383, Network/NWController.m:412 */
+"Self-Assigned IP" = "自己割り当て IP";
+
+/* Network/NWController.m:383, Network/NWController.m:412 */
+"No IP Address" = "IP アドレスなし";
+
+/* Network/NWController.m:385 */
+"%@ is connected to \"%@\" but has no address from it yet%@." = "%1$@ は「%2$@」に接続されていますが、まだアドレスを取得していません%3$@。";
+
+/* Network/NWController.m:387 */
+" (it gave itself one)" = " (自己割り当て)";
+
+/* Network/NWController.m:390, Network/NWController.m:419 */
+"Connected" = "接続済み";
+
+/* Network/NWController.m:392 */
+"%@ is connected to \"%@\" and has the IP address %@." = "%1$@ は「%2$@」に接続されていて、IP アドレスは %3$@ です。";
+
+/* Network/NWController.m:398 */
+"Cable Unplugged" = "ケーブル未接続";
+
+/* Network/NWController.m:400 */
+"The cable for %@ isn't plugged in." = "%@ のケーブルが接続されていません。";
+
+/* Network/NWController.m:405 */
+"Not Configured" = "未設定";
+
+/* Network/NWController.m:407 */
+"%@ has IPv4 and IPv6 turned off." = "%@ は IPv4 と IPv6 がオフです。";
+
+/* Network/NWController.m:414 */
+"%@ is connected but has no address%@." = "%1$@ は接続されていますが、アドレスがありません%2$@。";
+
+/* Network/NWController.m:415 */
+" from DHCP (it gave itself one)" = " (DHCP から取得できず、自己割り当て)";
+
+/* Network/NWController.m:416 */
+" yet" = " (まだ)";
+
+/* Network/NWController.m:421 */
+"%@ is connected and has the IP address %@." = "%1$@ は接続されていて、IP アドレスは %2$@ です。";
+
+/* Network/NWController.m:532, Network/NWController.m:631, Network/NWController.m:741, Network/NWController.m:1604, Network/NWController.m:1623, Network/NWController.m:1736, Network/NWController.m:1764 */
+"Network" = "ネットワーク";
+
+/* Network/NWController.m:631 */
+"You have changed the network settings. Apply the changes?" = "ネットワーク設定が変更されました。変更を適用しますか?";
+
+/* Network/NWController.m:632, Network/NWController.m:1009 */
+"Apply" = "適用";
+
+/* Network/NWController.m:633, Network/NWJoinPanel.m:359, Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "キャンセル";
+
+/* Network/NWController.m:633 */
+"Don't Apply" = "適用しない";
+
+/* Network/NWController.m:742, Network/NWController.m:750 */
+"Edit" = "編集";
+
+/* Network/NWController.m:743, Network/NWController.m:758 */
+"Window" = "ウインドウ";
+
+/* Network/NWController.m:746 */
+"About Network" = "ネットワークについて";
+
+/* Network/NWController.m:751 */
+"Cut" = "カット";
+
+/* Network/NWController.m:752 */
+"Copy" = "コピー";
+
+/* Network/NWController.m:753 */
+"Paste" = "ペースト";
+
+/* Network/NWController.m:755 */
+"Select All" = "すべてを選択";
+
+/* Network/NWController.m:759 */
+"Minimize" = "最小化";
+
+/* Network/NWController.m:762 */
+"Close" = "閉じる";
+
+/* Network/NWController.m:767 */
+"Hide" = "隠す";
+
+/* Network/NWController.m:768 */
+"Quit" = "終了";
+
+/* Network/NWController.m:788 */
+"Computer Name:" = "コンピュータ名:";
+
+/* Network/NWController.m:792 */
+"Local Hostname:" = "ローカルホスト名:";
+
+/* Network/NWController.m:816 */
+"Status:" = "状態:";
+
+/* Network/NWController.m:836, Network/NWJoinPanel.m:253 */
+"Network Name:" = "ネットワーク名:";
+
+/* Network/NWController.m:848 */
+"Join Other Network…" = "ほかのネットワークに接続...";
+
+/* Network/NWController.m:857 */
+"Disconnect" = "接続解除";
+
+/* Network/NWController.m:858 */
+"Leave the network. WLAN doesn't join it again by itself until you choose it." = "ネットワークから切断します。もう一度選ぶまで、WLAN は自動的には接続しません。";
+
+/* Network/NWController.m:869 */
+"Show WLAN status in Dock" = "Dock に WLAN の状態を表示";
+
+/* Network/NWController.m:885 */
+"TCP/IP" = "TCP/IP";
+
+/* Network/NWController.m:893 */
+"Hardware" = "ハードウェア";
+
+/* Network/NWController.m:905 */
+"Configure IPv4:" = "IPv4 の設定:";
+
+/* Network/NWController.m:910 */
+"Using DHCP" = "DHCP サーバを使用";
+
+/* Network/NWController.m:911 */
+"Using DHCP with manual address" = "DHCP (アドレスは手入力)";
+
+/* Network/NWController.m:912, Network/NWController.m:937 */
+"Manually" = "手動";
+
+/* Network/NWController.m:913, Network/NWController.m:939 */
+"Off" = "オフ";
+
+/* Network/NWController.m:918 */
+"IPv4 Address:" = "IPv4 アドレス:";
+
+/* Network/NWController.m:922 */
+"Subnet Mask:" = "サブネットマスク:";
+
+/* Network/NWController.m:926, Network/NWController.m:952 */
+"Router:" = "ルータ:";
+
+/* Network/NWController.m:931 */
+"Configure IPv6:" = "IPv6 の設定:";
+
+/* Network/NWController.m:936 */
+"Automatically" = "自動";
+
+/* Network/NWController.m:938 */
+"Link-local only" = "リンクローカルのみ";
+
+/* Network/NWController.m:944 */
+"IPv6 Address:" = "IPv6 アドレス:";
+
+/* Network/NWController.m:948 */
+"Prefix Length:" = "プレフィックス長:";
+
+/* Network/NWController.m:964 */
+"DNS Servers:" = "DNS サーバ:";
+
+/* Network/NWController.m:968 */
+"Search Domains:" = "検索ドメイン:";
+
+/* Network/NWController.m:1021 */
+"Revert" = "元に戻す";
+
+/* Network/NWController.m:1153 */
+"Computers on your local network can reach this computer at %@.local." = "ローカルネットワーク上のコンピュータからは、%@.local でこのコンピュータにアクセスできます。";
+
+/* Network/NWController.m:1155 */
+"This computer has no local host name yet." = "このコンピュータにはまだローカルホスト名がありません。";
+
+/* Network/NWController.m:1174 */
+"There are no network services. They're made when a network interface appears." = "ネットワークサービスはありません。ネットワークインターフェイスが現れると作られます。";
+
+/* Network/NWController.m:1208, Network/NWController.m:1229 */
+"Other (set with scutil)" = "その他 (scutil で設定)";
+
+/* Network/NWController.m:1259 */
+"In use: %@" = "使用中: %@";
+
+/* Network/NWController.m:1262 */
+"no DNS servers" = "DNS サーバなし";
+
+/* Network/NWController.m:1264 */
+"; searching %@" = "、検索ドメイン %@";
+
+/* Network/NWController.m:1267 */
+"Leave a field empty to use what DHCP gives. Separate several with commas or spaces." = "空欄にすると DHCP から得た値を使います。複数指定するときはカンマか空白で区切ります。";
+
+/* Network/NWController.m:1289 */
+"No network selected" = "ネットワークが選択されていません";
+
+/* Network/NWController.m:1319 */
+"Looking for networks…" = "ネットワークを探しています...";
+
+/* Network/NWController.m:1320 */
+"No other networks found" = "ほかのネットワークは見つかりません";
+
+/* Network/NWController.m:1333 */
+"Interface: %@\n" = "インターフェイス: %@\n";
+
+/* Network/NWController.m:1335 */
+"Type: %@\n" = "種類: %@\n";
+
+/* Network/NWController.m:1335 */
+"WLAN (IEEE 802.11)" = "WLAN (IEEE 802.11)";
+
+/* Network/NWController.m:1336 */
+"Ethernet" = "Ethernet";
+
+/* Network/NWController.m:1337 */
+"Hardware address: %@\n" = "ハードウェアアドレス: %@\n";
+
+/* Network/NWController.m:1340 */
+"Service ID: %@\n" = "サービス ID: %@\n";
+
+/* Network/NWController.m:1358 */
+"Network: %@\n" = "ネットワーク: %@\n";
+
+/* Network/NWController.m:1359 */
+"Access point (BSSID): %@\n" = "アクセスポイント (BSSID): %@\n";
+
+/* Network/NWController.m:1361 */
+"Channel: %d\n" = "チャンネル: %d\n";
+
+/* Network/NWController.m:1362 */
+"Signal: %d dBm\n" = "信号: %d dBm\n";
+
+/* Network/NWController.m:1363 */
+"Security: %@\n" = "セキュリティ: %@\n";
+
+/* Network/NWController.m:1604 */
+"Couldn't join \"%@\": %s" = "「%1$@」に接続できませんでした: %2$s";
+
+/* Network/NWController.m:1643 */
+"The Dock's WLAN extra isn't installed." = "Dock の WLAN 表示がインストールされていません。";
+
+/* Network/NWController.m:1659 */
+"Choose how to configure IPv4 and IPv6." = "IPv4 と IPv6 の設定方法を選んでください。";
+
+/* Network/NWController.m:1662 */
+"Type an IPv4 address, such as 192.168.1.20." = "IPv4 アドレスを入力してください (例: 192.168.1.20)。";
+
+/* Network/NWController.m:1664 */
+"Type a subnet mask, such as 255.255.255.0." = "サブネットマスクを入力してください (例: 255.255.255.0)。";
+
+/* Network/NWController.m:1667 */
+"The router must be an IPv4 address." = "ルータには IPv4 アドレスを指定してください。";
+
+/* Network/NWController.m:1674 */
+"Type an IPv6 address that isn't link-local (not fe80::...)." = "リンクローカルでない IPv6 アドレスを入力してください (fe80::... 以外)。";
+
+/* Network/NWController.m:1677 */
+"The prefix length is a number from 1 to 128." = "プレフィックス長は 1 〜 128 の数値です。";
+
+/* Network/NWController.m:1680 */
+"The IPv6 router must be an IPv6 address." = "IPv6 ルータには IPv6 アドレスを指定してください。";
+
+/* Network/NWController.m:1684 */
+"Give at most eight DNS servers and eight search domains." = "DNS サーバと検索ドメインは、それぞれ 8 つまでです。";
+
+/* Network/NWController.m:1688 */
+"\"%@\" isn't a DNS server's address." = "「%@」は DNS サーバのアドレスではありません。";
+
+/* Network/NWController.m:1693 */
+"\"%@\" isn't a domain name." = "「%@」はドメイン名ではありません。";
+
+/* Network/NWController.m:1738 */
+"The settings weren't accepted." = "設定は受け付けられませんでした。";
+
+/* Network/NWController.m:1757 */
+"Type a name for the computer." = "コンピュータの名前を入力してください。";
+
+/* Network/NWController.m:1759 */
+"The local host name can have letters, digits and hyphens (not at either end), at most 63." = "ローカルホスト名には英字、数字、ハイフン (両端以外) を 63 文字まで使えます。";
+
+/* Network/NWJoinPanel.m:215 */
+"Join a WLAN Network" = "WLAN ネットワークに接続";
+
+/* Network/NWJoinPanel.m:235 */
+"The WLAN network \"%@\" needs a %@." = "WLAN ネットワーク「%1$@」には%2$@が必要です。";
+
+/* Network/NWJoinPanel.m:238 */
+"user name and password" = "ユーザ名とパスワード";
+
+/* Network/NWJoinPanel.m:239 */
+"password" = "パスワード";
+
+/* Network/NWJoinPanel.m:240 */
+"Type the name of the network to join, and its security." = "接続するネットワークの名前とセキュリティを入力してください。";
+
+/* Network/NWJoinPanel.m:258 */
+"None" = "なし";
+
+/* Network/NWJoinPanel.m:259 */
+"WPA/WPA2/WPA3 Personal" = "WPA/WPA2/WPA3 パーソナル";
+
+/* Network/NWJoinPanel.m:260 */
+"WPA/WPA2 Enterprise" = "WPA/WPA2 エンタープライズ";
+
+/* Network/NWJoinPanel.m:265 */
+"Security:" = "セキュリティ:";
+
+/* Network/NWJoinPanel.m:269, Network/NWJoinPanel.m:299, Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "パスワード:";
+
+/* Network/NWJoinPanel.m:280 */
+"TLS (certificate)" = "TLS (証明書)";
+
+/* Network/NWJoinPanel.m:284 */
+"Authentication:" = "認証:";
+
+/* Network/NWJoinPanel.m:292 */
+"Inner Authentication:" = "内部認証:";
+
+/* Network/NWJoinPanel.m:296 */
+"User Name:" = "ユーザ名:";
+
+/* Network/NWJoinPanel.m:303 */
+"Sent before the encrypted tunnel starts, instead of the user name. Leave it empty unless the network asks for one." = "暗号化トンネルが始まる前に、ユーザ名の代わりに送られます。ネットワークが求めない限り空欄にします。";
+
+/* Network/NWJoinPanel.m:306 */
+"Outer Identity:" = "外部 ID:";
+
+/* Network/NWJoinPanel.m:308 */
+"The server's certificate must carry this name, or a name ending in it." = "サーバの証明書には、この名前か、この名前で終わる名前が入っている必要があります。";
+
+/* Network/NWJoinPanel.m:310 */
+"Server Name:" = "サーバ名:";
+
+/* Network/NWJoinPanel.m:313 */
+"A PEM file, or hash://server/sha256/<hex> to pin the server's certificate." = "PEM ファイル、またはサーバの証明書を固定する hash://server/sha256/<hex>。";
+
+/* Network/NWJoinPanel.m:315 */
+"CA Certificate:" = "CA 証明書:";
+
+/* Network/NWJoinPanel.m:323 */
+"Don't check the server" = "サーバを確認しない";
+
+/* Network/NWJoinPanel.m:329 */
+"Client Certificate:" = "クライアント証明書:";
+
+/* Network/NWJoinPanel.m:334 */
+"PEM or PKCS#12. It must be readable only by you." = "PEM または PKCS#12。自分だけが読めるファイルにしてください。";
+
+/* Network/NWJoinPanel.m:336 */
+"Private Key:" = "秘密鍵:";
+
+/* Network/NWJoinPanel.m:341 */
+"Key Password:" = "鍵のパスワード:";
+
+/* Network/NWJoinPanel.m:349 */
+"Join" = "接続";
+
+/* Network/NWJoinPanel.m:410 */
+"Choose…" = "選択...";
+
+/* Network/NWJoinPanel.m:424 */
+"Show password" = "パスワードを表示";
+
+/* Network/NWJoinPanel.m:580 */
+"Type the network's name." = "ネットワークの名前を入力してください。";
+
+/* Network/NWJoinPanel.m:583 */
+"A network's name is at most 32 bytes long." = "ネットワーク名は 32 バイトまでです。";
+
+/* Network/NWJoinPanel.m:585 */
+"A WLAN password is 8 to 63 characters long (or 64 hexadecimal digits)." = "WLAN のパスワードは 8 〜 63 文字 (または 16 進数 64 桁) です。";
+
+/* Network/NWJoinPanel.m:589 */
+"Type your user name." = "ユーザ名を入力してください。";
+
+/* Network/NWJoinPanel.m:592 */
+"Type your password." = "パスワードを入力してください。";
+
+/* Network/NWJoinPanel.m:595 */
+"Choose your private key." = "秘密鍵を選んでください。";
+
+/* Network/NWJoinPanel.m:599 */
+"Say how to check the network's server: its name or a CA certificate. (Or choose not to check it, which lets anyone who uses the network's name collect your password.)" = "ネットワークのサーバの確認方法 (名前または CA 証明書) を指定してください。(確認しないこともできますが、その場合、同じネットワーク名を使う誰にでもパスワードを集められてしまいます。)";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "完了しました。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "画面の前にいるユーザだけが変更できます。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "これを変更する権限がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "変更するにはカギをクリックしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "名前またはパスワードが正しくありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "そのアカウントは管理者ではありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "この設定には SettingsRights.plist の規則がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "その値は使えません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "このコンピュータはその設定に対応していません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "変更できませんでした。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "その名前のアカウントはすでにあります。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "これは唯一の管理者です。先に別のアカウントを管理者にしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "そのアカウントはこのコンピュータの画面でログイン中です。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "すでにアップデートの確認、ダウンロード、またはインストールが行われています。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "設定ヘルパ (org.nextbsd.SettingsHelper) を利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "変更を許可しますか?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%1$@ が次の操作をしようとしています: %2$@。お使いのアカウント (%3$@) にはパスワードがないため、パスワードは求められません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "許可";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ が変更を加えようとしています。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "次の操作を許可するには、パスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "次の操作を許可するには、管理者の名前とパスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "名前:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "ロック解除";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "設定ヘルパを利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "画面の前のユーザだけが解除できます。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "カギをクリックすると変更できなくなります。";

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keyboard Help, in Japanese: same ids and links as ../main.xlp. The
+     format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>キーボード ヘルプ</title>
+</header>
+
+<chapter id="input-sources" name="キーボード配列" keywords="input sources layout language add remove switch 入力ソース 配列 言語 追加 削除 切り替え">
+<p>キーボードでは、入力に使うキーボード配列、キーのリピート、一部のキーの働きを設定します。ウインドウには<b>入力ソース</b>、<b>キーボード</b>、<b>ショートカット</b>の 3 つのタブがあります。変更はすぐに有効になります。</p>
+
+<aside>
+  <related>
+    <ref id="switching">配列を切り替える</ref>
+    <ref id="keys">キーリピートと修飾キー</ref>
+    <ref id="trouble">うまくいかないとき</ref>
+  </related>
+</aside>
+
+<img src="keyboard-window.png" width="600"/>
+
+<p><b>入力ソース</b>の一覧には、使う配列が 4 つまで並びます。チェックマークが付いているのが使用中の配列です。<b>入力メニュー</b>の列には、Dock で使う短い名前が表示されます。</p>
+<ul>
+  <li>配列を<b>追加</b>するには、<b>+</b> をクリックします。配列と、必要ならそのバリエーションを選んで、<b>追加</b>をクリックします。検索欄に入力すると、名前で配列を探せます。</li>
+  <li><b>削除</b>するには、選択して <b>−</b> をクリックします。配列は最低 1 つ残ります。</li>
+  <li><b>使う</b>には、ダブルクリックするか、選択して<b>切り替え</b>をクリックします。</li>
+  <li><b>順番を変える</b>には、配列を上下にドラッグします。</li>
+</ul>
+</chapter>
+
+<chapter id="switching" name="配列を切り替える" keywords="switch shortcut control space caps lock input menu dock 切り替え ショートカット 入力メニュー">
+<p><b>配列の切り替え</b>で、一覧の次の配列に移るキーを選びます。<b>Control+Space</b>、<b>Command+Space</b>、<b>Option+Shift</b>、<b>Caps Lock</b>、または<b>なし</b>です。</p>
+
+<p><b>Dock に入力メニューを表示</b>をオンにすると、Dock に入力メニューが表示され、使用中の配列を確かめたり変えたりできます。配列が 2 つ以上あるときだけ表示されます。</p>
+
+<tip>Caps Lock で配列を切り替えるようにすると、Caps Lock で大文字を固定できなくなり、キーボードタブの Caps Lock の設定も変えられなくなります。</tip>
+</chapter>
+
+<chapter id="keys" name="キーリピートと修飾キー" keywords="repeat rate delay caps lock control escape command option alt windows pc リピート 速度 時間 修飾キー">
+<p><b>キーボード</b>タブでは:</p>
+<ul>
+  <li><b>キーのリピート速度</b>: キーを押し続けたときの繰り返しの速さ。<b>オフ</b>にすると繰り返しません。</li>
+  <li><b>リピート開始までの時間</b>: キーを押してから繰り返しが始まるまでの時間。</li>
+  <li><b>試す</b>: この欄でキーを押し続けると、新しい設定を試せます。</li>
+  <li><b>Caps Lock キー</b>: Caps Lock を <b>Control</b> キーや <b>Escape</b> キーとして使うか、何もしないようにします。</li>
+  <li><b>Command と Option を入れ替える</b>: PC のキーボード向けです。スペースバーの横の Alt キーが Command に、Windows キーが Option になり、Mac のキーボードと同じ並びになります。</li>
+</ul>
+
+<p><b>ショートカット</b>タブには、次のアプリに移る <kbd>⌘Tab</kbd> やアプリを終了する <kbd>⌘Q</kbd> など、システム全体で使うキーが並びます。これらはまだ変更できません。ラテン文字以外の配列を使っているときは、一覧で最初のラテン文字の配列を使っているものとして Command のショートカットが働きます。</p>
+
+<p><b>デフォルト</b>は、すべての設定を NextBSD の初めの設定に戻します。<b>元に戻す</b>は、キーボードを開いたときの設定に戻します。</p>
+</chapter>
+
+<chapter id="trouble" name="うまくいかないとき" keywords="problem error windowserver keymap 問題 エラー キーマップ">
+<ul>
+  <li><b>「WindowServer が動いていません」</b>: コントロールは淡色表示になります。WindowServer が起動すると、キーボードは自動的に接続します。</li>
+  <li><b>「ディスプレイの前でログインしているユーザだけがキーボードの設定を変更できます」</b>: 別のログインからではなく、画面でログインしているアカウントから変えてください。</li>
+  <li><b>「WindowServer がその配列のキーマップを作れなかった...」</b>: その配列は使えません。別のものを選んでください。</li>
+  <li><b>+ ボタンが淡色表示になっている</b>: すでに配列が 4 つあります。先に 1 つ削除してください。</li>
+  <li><b>「Dock に入力メニューを表示」が淡色表示になっている</b>: Dock に表示できる入力メニューがありません。</li>
+</ul>
+</chapter>
+</document>

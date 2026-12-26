@@ -1,0 +1,101 @@
+/* Screenshot/SSController.m:62 */
+"%Y-%m-%d at %H.%M.%S" = "%Y-%m-%d at %H.%M.%S";
+
+/* Screenshot/SSController.m:230, Screenshot/SSController.m:703 */
+"Desktop" = "Desktop";
+
+/* Screenshot/SSController.m:692, Screenshot/SSController.m:737, Screenshot/SSToolbar.m:290 */
+"Options" = "Options";
+
+/* Screenshot/SSController.m:702 */
+"Save to" = "Save to";
+
+/* Screenshot/SSController.m:705 */
+"Documents" = "Documents";
+
+/* Screenshot/SSController.m:707 */
+"Clipboard" = "Clipboard";
+
+/* Screenshot/SSController.m:713 */
+"Other Folder..." = "Other Folder...";
+
+/* Screenshot/SSController.m:716 */
+"Timer" = "Timer";
+
+/* Screenshot/SSController.m:717 */
+"None" = "None";
+
+/* Screenshot/SSController.m:719 */
+"5 Seconds" = "5 Seconds";
+
+/* Screenshot/SSController.m:721 */
+"10 Seconds" = "10 Seconds";
+
+/* Screenshot/SSController.m:724 */
+"Recording" = "Recording";
+
+/* Screenshot/SSController.m:725 */
+"Microphone: None" = "Microphone: None";
+
+/* Screenshot/SSController.m:732 */
+"Microphone: %s" = "Microphone: %s";
+
+/* Screenshot/SSController.m:738 */
+"Show the Pointer" = "Show the Pointer";
+
+/* Screenshot/SSController.m:741 */
+"Show the Thumbnail" = "Show the Thumbnail";
+
+/* Screenshot/SSController.m:744 */
+"Remember the Last Selection" = "Remember the Last Selection";
+
+/* Screenshot/SSController.m:749 */
+"Screenshot Help" = "Screenshot Help";
+
+/* Screenshot/SSController.m:775 */
+"Save Screenshots To" = "Save Screenshots To";
+
+/* Screenshot/SSController.m:783 */
+"Other" = "Other";
+
+/* Screenshot/SSController.m:906 */
+"Screen recording isn't allowed for Screenshot." = "Screen recording isn't allowed for Screenshot.";
+
+/* Screenshot/SSController.m:938, Screenshot/SSController.m:961 */
+"The screenshot couldn't be taken" = "The screenshot couldn't be taken";
+
+/* Screenshot/SSController.m:971 */
+"Copied to the clipboard" = "Copied to the clipboard";
+
+/* Screenshot/SSController.m:977 */
+"Screenshot " = "Screenshot ";
+
+/* Screenshot/SSController.m:981 */
+"The screenshot couldn't be saved" = "The screenshot couldn't be saved";
+
+/* Screenshot/SSController.m:984 */
+"Saved to %@ · drag it into a document, or click to open" = "Saved to %@ · drag it into a document, or click to open";
+
+/* Screenshot/SSController.m:996 */
+"Screenshot" = "Screenshot";
+
+/* Screenshot/SSController.m:1078, Screenshot/SSController.m:1145 */
+"The recording couldn't start" = "The recording couldn't start";
+
+/* Screenshot/SSController.m:1122 */
+"Screen Recording " = "Screen Recording ";
+
+/* Screenshot/SSController.m:1242 */
+"The recording couldn't be saved" = "The recording couldn't be saved";
+
+/* Screenshot/SSController.m:1257 */
+"Recording, %d:%02d · drag it into a document, or click to open" = "Recording, %d:%02d · drag it into a document, or click to open";
+
+/* Screenshot/SSToolbar.m:236 */
+"Stop" = "Stop";
+
+/* Screenshot/SSToolbar.m:237 */
+"Record" = "Record";
+
+/* Screenshot/SSToolbar.m:237 */
+"Capture" = "Capture";

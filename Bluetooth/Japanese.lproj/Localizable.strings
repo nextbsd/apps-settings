@@ -1,0 +1,383 @@
+/* Bluetooth/BTController.m:182 */
+"bluetoothd isn't answering" = "bluetoothd が応答しません";
+
+/* Bluetooth/BTController.m:183 */
+"the request wasn't valid" = "要求が正しくありません";
+
+/* Bluetooth/BTController.m:184 */
+"there's no Bluetooth controller" = "Bluetooth コントローラがありません";
+
+/* Bluetooth/BTController.m:185 */
+"the device or controller can't do that" = "デバイスまたはコントローラが対応していません";
+
+/* Bluetooth/BTController.m:186 */
+"Bluetooth is off" = "Bluetooth はオフです";
+
+/* Bluetooth/BTController.m:187 */
+"Bluetooth is busy; try again" = "Bluetooth が処理中です。もう一度試してください";
+
+/* Bluetooth/BTController.m:188 */
+"the device isn't paired" = "デバイスがペアリングされていません";
+
+/* Bluetooth/BTController.m:189 */
+"the device isn't connected" = "デバイスが接続されていません";
+
+/* Bluetooth/BTController.m:190 */
+"the device isn't there" = "デバイスが見つかりません";
+
+/* Bluetooth/BTController.m:191 */
+"pairing failed" = "ペアリングに失敗しました";
+
+/* Bluetooth/BTController.m:192 */
+"the device didn't answer in time" = "デバイスが時間内に応答しませんでした";
+
+/* Bluetooth/BTController.m:193 */
+"the device refused" = "デバイスが拒否しました";
+
+/* Bluetooth/BTController.m:194 */
+"there was nothing to answer" = "応答する対象がありませんでした";
+
+/* Bluetooth/BTController.m:195 */
+"the pairing store couldn't be updated" = "ペアリング情報を更新できませんでした";
+
+/* Bluetooth/BTController.m:196 */
+"something went wrong in bluetoothd" = "bluetoothd で問題が起きました";
+
+/* Bluetooth/BTController.m:313, Bluetooth/BTController.m:428, Bluetooth/BTController.m:446, Bluetooth/BTController.m:479, Bluetooth/BTController.m:496, Bluetooth/BTController.m:530, Bluetooth/BTController.m:1092, Bluetooth/BTPairingPanel.m:157 */
+"Bluetooth" = "Bluetooth";
+
+/* Bluetooth/BTController.m:429 */
+"Couldn't pair with “%@”: %@." = "「%1$@」とペアリングできませんでした: %2$@。";
+
+/* Bluetooth/BTController.m:447, Bluetooth/BTController.m:453 */
+"Window" = "ウインドウ";
+
+/* Bluetooth/BTController.m:450 */
+"About Bluetooth" = "Bluetooth について";
+
+/* Bluetooth/BTController.m:454 */
+"Minimize" = "最小化";
+
+/* Bluetooth/BTController.m:457 */
+"Close" = "閉じる";
+
+/* Bluetooth/BTController.m:462 */
+"Hide" = "隠す";
+
+/* Bluetooth/BTController.m:463 */
+"Quit" = "終了";
+
+/* Bluetooth/BTController.m:480 */
+"My Devices" = "自分のデバイス";
+
+/* Bluetooth/BTController.m:482 */
+"Nearby Devices" = "近くのデバイス";
+
+/* Bluetooth/BTController.m:542, Bluetooth/BTController.m:919 */
+"Turn Bluetooth Off" = "Bluetooth をオフにする";
+
+/* Bluetooth/BTController.m:549 */
+"Show Bluetooth in Dock" = "Dock に Bluetooth を表示";
+
+/* Bluetooth/BTController.m:566, Bluetooth/BTController.m:641, Bluetooth/BTController.m:832, Bluetooth/BTDevice.m:146 */
+"Device" = "デバイス";
+
+/* Bluetooth/BTController.m:570, Bluetooth/BTController.m:644 */
+"Kind" = "種類";
+
+/* Bluetooth/BTController.m:572 */
+"Battery" = "バッテリー";
+
+/* Bluetooth/BTController.m:574 */
+"Status" = "状態";
+
+/* Bluetooth/BTController.m:586 */
+"Connect" = "接続";
+
+/* Bluetooth/BTController.m:591 */
+"Disconnect" = "接続解除";
+
+/* Bluetooth/BTController.m:596 */
+"Remove..." = "削除...";
+
+/* Bluetooth/BTController.m:600 */
+"Connect automatically" = "自動的に接続";
+
+/* Bluetooth/BTController.m:607 */
+"Play sound on this device" = "このデバイスでサウンドを再生";
+
+/* Bluetooth/BTController.m:613 */
+"Use it as:" = "使い方:";
+
+/* Bluetooth/BTController.m:620 */
+"Stereo headphones" = "ステレオヘッドフォン";
+
+/* Bluetooth/BTController.m:622 */
+"Headset with microphone" = "マイク付きヘッドセット";
+
+/* Bluetooth/BTController.m:646 */
+"Signal" = "信号";
+
+/* Bluetooth/BTController.m:664 */
+"Pair..." = "ペアリング...";
+
+/* Bluetooth/BTController.m:669 */
+"Search Again" = "もう一度検索";
+
+/* Bluetooth/BTController.m:874 */
+"Bluetooth: Unavailable" = "Bluetooth: 利用できません";
+
+/* Bluetooth/BTController.m:875 */
+"bluetoothd isn't running. Bluetooth will connect when it starts." = "bluetoothd が動いていません。起動すると Bluetooth が接続されます。";
+
+/* Bluetooth/BTController.m:880 */
+"Bluetooth: No Controller" = "Bluetooth: コントローラなし";
+
+/* Bluetooth/BTController.m:881 */
+"This computer has no Bluetooth controller that NextBSD can use." = "このコンピュータには、NextBSD で使える Bluetooth コントローラがありません。";
+
+/* Bluetooth/BTController.m:888 */
+"Bluetooth: Starting" = "Bluetooth: 起動中";
+
+/* Bluetooth/BTController.m:889 */
+"The Bluetooth controller is starting up." = "Bluetooth コントローラを起動しています。";
+
+/* Bluetooth/BTController.m:893 */
+"Bluetooth: Not Working" = "Bluetooth: 動作していません";
+
+/* Bluetooth/BTController.m:894 */
+"The Bluetooth controller failed to start." = "Bluetooth コントローラを起動できませんでした。";
+
+/* Bluetooth/BTController.m:898 */
+"Bluetooth: On" = "Bluetooth: オン";
+
+/* Bluetooth/BTController.m:901 */
+"Discoverable as “%@”." = "「%@」として検出可能です。";
+
+/* Bluetooth/BTController.m:902 */
+"Discoverable as “%@” while this window is open." = "このウインドウを開いている間、「%@」として検出可能です。";
+
+/* Bluetooth/BTController.m:905 */
+"Known as “%@”." = "「%@」という名前です。";
+
+/* Bluetooth/BTController.m:909 */
+"\nAddress: %s" = "\nアドレス: %s";
+
+/* Bluetooth/BTController.m:914 */
+"Bluetooth: Off" = "Bluetooth: オフ";
+
+/* Bluetooth/BTController.m:915 */
+"Turn Bluetooth on to use your devices and find new ones." = "デバイスを使ったり、新しいデバイスを探したりするには、Bluetooth をオンにしてください。";
+
+/* Bluetooth/BTController.m:919 */
+"Turn Bluetooth On" = "Bluetooth をオンにする";
+
+/* Bluetooth/BTController.m:954 */
+"No devices are paired. Pair one from Nearby Devices below." = "ペアリングしたデバイスはありません。下の「近くのデバイス」からペアリングしてください。";
+
+/* Bluetooth/BTController.m:957 */
+"Choose a device to connect, disconnect or remove it." = "デバイスを選んで、接続、接続の解除、削除ができます。";
+
+/* Bluetooth/BTController.m:968 */
+"Turn Bluetooth on to find devices." = "デバイスを探すには Bluetooth をオンにしてください。";
+
+/* Bluetooth/BTController.m:970 */
+"Searching..." = "検索中...";
+
+/* Bluetooth/BTController.m:972 */
+"No devices found. Make sure yours is in pairing mode." = "デバイスが見つかりません。デバイスがペアリングモードになっているか確認してください。";
+
+/* Bluetooth/BTController.m:974 */
+"Put your device in pairing mode, choose it, and click Pair." = "デバイスをペアリングモードにして選び、「ペアリング」をクリックしてください。";
+
+/* Bluetooth/BTController.m:1093 */
+"Couldn't %@: %@." = "次の操作ができませんでした: %1$@ (%2$@)。";
+
+/* Bluetooth/BTController.m:1106 */
+"turn Bluetooth off" = "Bluetooth のオフ";
+
+/* Bluetooth/BTController.m:1109 */
+"turn Bluetooth on" = "Bluetooth のオン";
+
+/* Bluetooth/BTController.m:1127 */
+"The Dock's Bluetooth extra isn't installed." = "Dock の Bluetooth 表示がインストールされていません。";
+
+/* Bluetooth/BTController.m:1137 */
+"connect to “%@”" = "「%@」への接続";
+
+/* Bluetooth/BTController.m:1149 */
+"disconnect “%@”" = "「%@」との接続の解除";
+
+/* Bluetooth/BTController.m:1160 */
+"Remove “%@”?" = "「%@」を削除しますか?";
+
+/* Bluetooth/BTController.m:1162 */
+"You'll have to pair it again to use it with this computer." = "このコンピュータで使うには、もう一度ペアリングする必要があります。";
+
+/* Bluetooth/BTController.m:1164 */
+"Remove" = "削除";
+
+/* Bluetooth/BTController.m:1164, Bluetooth/BTPairingPanel.m:226 */
+"Cancel" = "キャンセル";
+
+/* Bluetooth/BTController.m:1167 */
+"remove “%@”" = "「%@」の削除";
+
+/* Bluetooth/BTController.m:1191 */
+"change Connect automatically" = "「自動的に接続」の変更";
+
+/* Bluetooth/BTController.m:1203 */
+"change where sound plays" = "サウンドの出力先の変更";
+
+/* Bluetooth/BTController.m:1218 */
+"turn on the headset's microphone" = "ヘッドセットのマイクのオン";
+
+/* Bluetooth/BTController.m:1219 */
+"switch to stereo" = "ステレオへの切り替え";
+
+/* Bluetooth/BTController.m:1230 */
+"search for devices" = "デバイスの検索";
+
+/* Bluetooth/BTController.m:1251 */
+"pair with “%@”" = "「%@」とのペアリング";
+
+/* Bluetooth/BTDevice.m:18, Bluetooth/BTDevice.m:57 */
+"Computer" = "コンピュータ";
+
+/* Bluetooth/BTDevice.m:19, Bluetooth/BTDevice.m:56 */
+"Phone" = "電話";
+
+/* Bluetooth/BTDevice.m:20 */
+"Network" = "ネットワーク";
+
+/* Bluetooth/BTDevice.m:24, Bluetooth/BTDevice.m:137 */
+"Headset" = "ヘッドセット";
+
+/* Bluetooth/BTDevice.m:25 */
+"Hands-free" = "ハンズフリー";
+
+/* Bluetooth/BTDevice.m:26, Bluetooth/BTDevice.m:69 */
+"Speaker" = "スピーカー";
+
+/* Bluetooth/BTDevice.m:27, Bluetooth/BTDevice.m:70, Bluetooth/BTDevice.m:139 */
+"Headphones" = "ヘッドフォン";
+
+/* Bluetooth/BTDevice.m:28 */
+"Hi-Fi Audio" = "Hi-Fi オーディオ";
+
+/* Bluetooth/BTDevice.m:29 */
+"Audio" = "オーディオ";
+
+/* Bluetooth/BTDevice.m:34, Bluetooth/BTDevice.m:62 */
+"Keyboard" = "キーボード";
+
+/* Bluetooth/BTDevice.m:35, Bluetooth/BTDevice.m:63 */
+"Mouse" = "マウス";
+
+/* Bluetooth/BTDevice.m:36 */
+"Keyboard and Mouse" = "キーボードとマウス";
+
+/* Bluetooth/BTDevice.m:37, Bluetooth/BTDevice.m:67, Bluetooth/BTDevice.m:142 */
+"Input Device" = "入力デバイス";
+
+/* Bluetooth/BTDevice.m:39 */
+"Printer or Camera" = "プリンタまたはカメラ";
+
+/* Bluetooth/BTDevice.m:40 */
+"Wearable" = "ウェアラブル";
+
+/* Bluetooth/BTDevice.m:41 */
+"Toy" = "おもちゃ";
+
+/* Bluetooth/BTDevice.m:42 */
+"Health" = "健康機器";
+
+/* Bluetooth/BTDevice.m:58 */
+"Watch" = "腕時計";
+
+/* Bluetooth/BTDevice.m:64 */
+"Joystick" = "ジョイスティック";
+
+/* Bluetooth/BTDevice.m:65 */
+"Gamepad" = "ゲームパッド";
+
+/* Bluetooth/BTDevice.m:66 */
+"Tablet" = "タブレット";
+
+/* Bluetooth/BTDevice.m:144 */
+"Audio Source" = "オーディオソース";
+
+/* Bluetooth/BTDevice.m:236 */
+"%d%% (low)" = "%d%% (残りわずか)";
+
+/* Bluetooth/BTDevice.m:252 */
+"Connected, microphone on" = "接続済み、マイクオン";
+
+/* Bluetooth/BTDevice.m:254 */
+"Connected, audio" = "接続済み、オーディオ";
+
+/* Bluetooth/BTDevice.m:255 */
+"Connected" = "接続済み";
+
+/* Bluetooth/BTDevice.m:257 */
+"Connecting..." = "接続中...";
+
+/* Bluetooth/BTDevice.m:259 */
+"Pairing..." = "ペアリング中...";
+
+/* Bluetooth/BTDevice.m:261 */
+"Not Connected" = "未接続";
+
+/* Bluetooth/BTDevice.m:270 */
+"Strong" = "強い";
+
+/* Bluetooth/BTDevice.m:272 */
+"Good" = "良好";
+
+/* Bluetooth/BTDevice.m:274 */
+"Fair" = "普通";
+
+/* Bluetooth/BTDevice.m:275 */
+"Weak" = "弱い";
+
+/* Bluetooth/BTDevice.m:283 */
+"   Services: %@" = "   サービス: %@";
+
+/* Bluetooth/BTDevice.m:286 */
+"   Battery: %d%%" = "   バッテリー: %d%%";
+
+/* Bluetooth/BTPairingPanel.m:213, Bluetooth/BTPairingPanel.m:361 */
+"Pair" = "ペアリング";
+
+/* Bluetooth/BTPairingPanel.m:349 */
+"The request ends in %d %@." = "この要求は %1$d %2$@後に終わります。";
+
+/* Bluetooth/BTPairingPanel.m:350 */
+"second" = "秒";
+
+/* Bluetooth/BTPairingPanel.m:350 */
+"seconds" = "秒";
+
+/* Bluetooth/BTPairingPanel.m:360 */
+"Pairing with %@" = "%@ とペアリング";
+
+/* Bluetooth/BTPairingPanel.m:365 */
+"Connecting to %@..." = "%@ に接続中...";
+
+/* Bluetooth/BTPairingPanel.m:366 */
+"Pairing with %@..." = "%@ とペアリング中...";
+
+/* Bluetooth/BTPairingPanel.m:372 */
+"Pair with %@ if it shows this code:" = "%@ にこのコードが表示されていればペアリングしてください:";
+
+/* Bluetooth/BTPairingPanel.m:376 */
+"Type the code that %@ shows:" = "%@ に表示されているコードを入力してください:";
+
+/* Bluetooth/BTPairingPanel.m:380 */
+"Type this code on %@, then press Return or Enter on it:" = "%@ でこのコードを入力し、Return キーか Enter キーを押してください:";
+
+/* Bluetooth/BTPairingPanel.m:385 */
+"Type the PIN for %@. Headsets often use 0000 or 1234." = "%@ の PIN を入力してください。ヘッドセットでは 0000 か 1234 がよく使われます。";
+
+/* Bluetooth/BTPairingPanel.m:390 */
+"%@ wants to pair with this computer." = "%@ がこのコンピュータとのペアリングを求めています。";

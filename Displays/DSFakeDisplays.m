@@ -176,7 +176,7 @@ FakeNormalize (FakeState *s)
   fake->_target = target;
   fake->_selector = selector;
   fake->_settings = [[NSMutableDictionary alloc] initWithObjectsAndKeys:
-      @"Off", @"NightShift",
+      NSLocalizedString(@"Off", nil), @"NightShift",
       @"22:00-07:00", @"NightShiftSchedule",
       @"3400", @"NightShiftTemperature", nil];
   NSLog (@"Displays: %d made-up displays (DS_FAKE_DISPLAYS)",

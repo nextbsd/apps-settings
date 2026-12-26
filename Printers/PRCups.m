@@ -329,21 +329,21 @@ PRMediaKnownName (NSString *pwg)
 
   if (names == nil)
     names = [[NSDictionary alloc] initWithObjectsAndKeys:
-                @"US Letter", @"na_letter",
-                @"US Legal", @"na_legal",
-                @"Executive", @"na_executive",
-                @"Tabloid", @"na_ledger",
-                @"Statement", @"na_invoice",
-                @"Envelope #10", @"na_number-10",
-                @"Envelope Monarch", @"na_monarch",
-                @"Index card 3 × 5", @"na_index-3x5",
-                @"Index card 4 × 6", @"na_index-4x6",
-                @"Photo 5 × 7", @"na_5x7",
+                NSLocalizedString(@"US Letter", nil), @"na_letter",
+                NSLocalizedString(@"US Legal", nil), @"na_legal",
+                NSLocalizedString(@"Executive", nil), @"na_executive",
+                NSLocalizedString(@"Tabloid", nil), @"na_ledger",
+                NSLocalizedString(@"Statement", nil), @"na_invoice",
+                NSLocalizedString(@"Envelope #10", nil), @"na_number-10",
+                NSLocalizedString(@"Envelope Monarch", nil), @"na_monarch",
+                NSLocalizedString(@"Index card 3 × 5", nil), @"na_index-3x5",
+                NSLocalizedString(@"Index card 4 × 6", nil), @"na_index-4x6",
+                NSLocalizedString(@"Photo 5 × 7", nil), @"na_5x7",
                 @"A3", @"iso_a3", @"A4", @"iso_a4", @"A5", @"iso_a5",
-                @"A6", @"iso_a6", @"B5", @"iso_b5", @"JIS B5", @"jis_b5",
-                @"Envelope DL", @"iso_dl", @"Envelope C5", @"iso_c5",
-                @"Envelope C6", @"iso_c6",
-                @"Hagaki", @"jpn_hagaki", nil];
+                @"A6", @"iso_a6", @"B5", @"iso_b5", NSLocalizedString(@"JIS B5", nil), @"jis_b5",
+                NSLocalizedString(@"Envelope DL", nil), @"iso_dl", NSLocalizedString(@"Envelope C5", nil), @"iso_c5",
+                NSLocalizedString(@"Envelope C6", nil), @"iso_c6",
+                NSLocalizedString(@"Hagaki", nil), @"jpn_hagaki", nil];
   {
     NSRange last = [pwg rangeOfString:@"_" options:NSBackwardsSearch];
 
@@ -359,11 +359,11 @@ PRCupsValueName (NSString *option, NSString *value)
   if ([option isEqual:PROptionSides])
     {
       if ([value isEqual:@"one-sided"])
-        return @"Off";
+        return NSLocalizedString(@"Off", nil);
       if ([value isEqual:@"two-sided-long-edge"])
-        return @"Long-edge binding";
+        return NSLocalizedString(@"Long-edge binding", nil);
       if ([value isEqual:@"two-sided-short-edge"])
-        return @"Short-edge binding";
+        return NSLocalizedString(@"Short-edge binding", nil);
       return value;
     }
   if ([option isEqual:PROptionMedia])
@@ -377,11 +377,11 @@ PRCupsValueName (NSString *option, NSString *value)
         name = m->ppd != NULL ? PRString (m->ppd) : value;
       /* North American sizes in inches, the others in millimetres. */
       if ([value hasPrefix:@"na_"] || [value hasSuffix:@"in"])
-        size = [NSString stringWithFormat:@"%@ × %@ in",
+        size = [NSString stringWithFormat:NSLocalizedString(@"%@ × %@ in", nil),
                          PRLength (m->width / 2540.0),
                          PRLength (m->length / 2540.0)];
       else
-        size = [NSString stringWithFormat:@"%@ × %@ mm",
+        size = [NSString stringWithFormat:NSLocalizedString(@"%@ × %@ mm", nil),
                          PRLength (m->width / 100.0),
                          PRLength (m->length / 100.0)];
       return [NSString stringWithFormat:@"%@ (%@)", name, size];
@@ -401,15 +401,15 @@ PRReasonText (NSString *reason)
 
   if (texts == nil)
     texts = [[NSDictionary alloc] initWithObjectsAndKeys:
-                @"out of paper", @"media-empty",
-                @"out of paper", @"media-needed",
-                @"paper jam", @"media-jam",
-                @"toner low", @"toner-low",
-                @"out of toner", @"toner-empty",
-                @"ink low", @"marker-supply-low",
-                @"out of ink", @"marker-supply-empty",
-                @"a door is open", @"door-open",
-                @"a cover is open", @"cover-open",
+                NSLocalizedString(@"out of paper", nil), @"media-empty",
+                NSLocalizedString(@"out of paper", nil), @"media-needed",
+                NSLocalizedString(@"paper jam", nil), @"media-jam",
+                NSLocalizedString(@"toner low", nil), @"toner-low",
+                NSLocalizedString(@"out of toner", nil), @"toner-empty",
+                NSLocalizedString(@"ink low", nil), @"marker-supply-low",
+                NSLocalizedString(@"out of ink", nil), @"marker-supply-empty",
+                NSLocalizedString(@"a door is open", nil), @"door-open",
+                NSLocalizedString(@"a cover is open", nil), @"cover-open",
                 @"offline", @"offline",
                 @"connecting", @"connecting-to-device",
                 @"", @"none", @"", @"paused", @"", @"other", nil];
@@ -436,13 +436,13 @@ PRCupsStateText (NSDictionary *printer)
   switch ([[printer objectForKey:PRState] intValue])
     {
     case IPP_PSTATE_PROCESSING:
-      state = @"Printing";
+      state = NSLocalizedString(@"Printing", nil);
       break;
     case IPP_PSTATE_STOPPED:
-      state = @"Stopped";
+      state = NSLocalizedString(@"Stopped", nil);
       break;
     default:
-      state = @"Idle";
+      state = NSLocalizedString(@"Idle", nil);
     }
   e = [[[printer objectForKey:PRReasons] componentsSeparatedByString:@","]
         objectEnumerator];
@@ -453,7 +453,7 @@ PRCupsStateText (NSDictionary *printer)
         [parts addObject:text];
     }
   if (![[printer objectForKey:PRAccepting] boolValue])
-    [parts addObject:@"not accepting jobs"];
+    [parts addObject:NSLocalizedString(@"not accepting jobs", nil)];
   if ([parts count] == 0)
     return state;
   return [NSString stringWithFormat:@"%@, %@", state,

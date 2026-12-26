@@ -1,0 +1,290 @@
+/* Welcome/WLController.m:282, Welcome/WLController.m:496 */
+"Welcome to NextBSD" = "NextBSD へようこそ";
+
+/* Welcome/WLController.m:311 */
+"Back" = "戻る";
+
+/* Welcome/WLController.m:410 */
+"Welcome" = "ようこそ";
+
+/* Welcome/WLController.m:410 */
+"Your desktop" = "デスクトップ";
+
+/* Welcome/WLController.m:410 */
+"Language" = "言語";
+
+/* Welcome/WLController.m:411, Welcome/WLController.m:759, Welcome/WLController.m:796 */
+"Time zone" = "時間帯";
+
+/* Welcome/WLController.m:411 */
+"Network" = "ネットワーク";
+
+/* Welcome/WLController.m:412, Welcome/WLController.m:1099 */
+"Where things are" = "どこに何があるか";
+
+/* Welcome/WLController.m:412 */
+"Install" = "インストール";
+
+/* Welcome/WLController.m:453 */
+"Install…" = "インストール...";
+
+/* Welcome/WLController.m:453 */
+"Done" = "完了";
+
+/* Welcome/WLController.m:453, Welcome/WLController.m:727 */
+"Continue" = "続ける";
+
+/* Welcome/WLController.m:459 */
+"Keep Trying" = "試し続ける";
+
+/* Welcome/WLController.m:459 */
+"Skip to the End" = "最後へスキップ";
+
+/* Welcome/WLController.m:498 */
+"You are trying NextBSD from live media." = "ライブメディアで NextBSD を試しています。";
+
+/* Welcome/WLController.m:499 */
+"A few questions, then the desktop is yours." = "いくつか質問に答えたら、デスクトップを使い始められます。";
+
+/* Welcome/WLController.m:502 */
+"Running from live media. Nothing is written to disk: look around as long as you like, and install when you are ready. What you choose here comes along when you install." = "ライブメディアから起動しています。ディスクには何も書き込みません。好きなだけ試して、準備ができたらインストールしてください。ここで選んだ内容はインストール時に引き継がれます。";
+
+/* Welcome/WLController.m:505 */
+"Everything asked here can be changed later. The desktop style is in Workspace → Preferences → Desktop; the rest is in the settings apps, under Preferences in the Dock." = "ここで設定する内容はあとで変更できます。デスクトップのスタイルは Workspace → 環境設定 → デスクトップで、それ以外は Dock の「環境設定」にある設定アプリで変更します。";
+
+/* Welcome/WLController.m:575 */
+"Mac" = "Mac";
+
+/* Welcome/WLController.m:575 */
+"Windows" = "Windows";
+
+/* Welcome/WLController.m:577 */
+"Dock at the right, menus that float, miniaturize and close." = "Dock は右、メニューは浮かせて表示、最小化ボタンと閉じるボタン。";
+
+/* Welcome/WLController.m:578 */
+"Dock at the bottom, one menu bar at the top, close at the left." = "Dock は下、メニューバーは上に 1 つ、閉じるボタンは左。";
+
+/* Welcome/WLController.m:579 */
+"A taskbar with a Start menu, menus in each window, close at the right." = "スタートメニュー付きのタスクバー、ウインドウごとのメニュー、閉じるボタンは右。";
+
+/* Welcome/WLController.m:584 */
+"Which desktop are you used to?" = "どのデスクトップに慣れていますか?";
+
+/* Welcome/WLController.m:585 */
+"NextBSD puts its Dock, menus and window buttons where you expect them." = "NextBSD は、Dock、メニュー、ウインドウのボタンを慣れた場所に置きます。";
+
+/* Welcome/WLController.m:598 */
+"Appearance:" = "外観:";
+
+/* Welcome/WLController.m:610, Welcome/WLController.m:648 */
+"Keyboard:" = "キーボード:";
+
+/* Welcome/WLController.m:614 */
+"Make a PC keyboard act like a Mac keyboard" = "PC キーボードを Mac のキーボードのように使う";
+
+/* Welcome/WLController.m:620 */
+"On: Command is the key next to the space bar (Alt), as on a Mac. Off: Command is the Windows key." = "オン: Mac と同じく、スペースバーの隣のキー (Alt) が Command になります。オフ: Windows キーが Command になります。";
+
+/* Welcome/WLController.m:640 */
+"Language and keyboard" = "言語とキーボード";
+
+/* Welcome/WLController.m:641 */
+"The keyboard below is the one in use now." = "下のキーボードが現在使われています。";
+
+/* Welcome/WLController.m:642 */
+"Language:" = "言語:";
+
+/* Welcome/WLController.m:660 */
+"A new language is used from the next login. More layouts, and a second one to switch to, are in Keyboard." = "新しい言語は次回のログインから使われます。ほかの配列や、切り替えて使う 2 つ目の配列は「キーボード」で設定します。";
+
+/* Welcome/WLController.m:717 */
+"Chosen: %@ (%@)" = "選択中: %1$@ (%2$@)";
+
+/* Welcome/WLController.m:727 */
+"Join" = "接続";
+
+/* Welcome/WLController.m:760 */
+"The clock is set from the network. Search for your city, or the nearest large one." = "時計はネットワークから合わせます。お住まいの都市か、最寄りの大きな都市を検索してください。";
+
+/* Welcome/WLController.m:766 */
+"Search cities and countries" = "都市と国を検索";
+
+/* Welcome/WLController.m:774 */
+"Chosen: %@" = "選択中: %@";
+
+/* Welcome/WLController.m:775 */
+"Not set. Pick a city, or search for one." = "未設定です。都市を選ぶか、検索してください。";
+
+/* Welcome/WLController.m:790 */
+"set the time zone" = "時間帯の設定";
+
+/* Welcome/WLController.m:824 */
+"wlan(8) is missing" = "wlan(8) がありません";
+
+/* Welcome/WLController.m:904 */
+"No networks found yet. Still looking…" = "まだネットワークが見つかりません。探しています...";
+
+/* Welcome/WLController.m:959 */
+"No network yet" = "ネットワークはまだありません";
+
+/* Welcome/WLController.m:959 */
+"No cable is plugged in and there is no wireless card." = "ケーブルが接続されておらず、無線カードもありません。";
+
+/* Welcome/WLController.m:960 */
+"Nothing to set up now. Plug in a cable at any time and NextBSD connects by itself. Until then the clock is not set from the network and Software cannot fetch apps." = "今は設定するものはありません。ケーブルをいつ接続しても、NextBSD は自動的に接続します。それまでは、時計はネットワークから合わせられず、Software はアプリを取得できません。";
+
+/* Welcome/WLController.m:966 */
+"Connect to a network" = "ネットワークに接続";
+
+/* Welcome/WLController.m:967 */
+"Choose a wireless network, or plug in a cable and this page moves on by itself." = "無線ネットワークを選ぶか、ケーブルを接続してください。接続すると自動的に次へ進みます。";
+
+/* Welcome/WLController.m:972 */
+"Passphrase:" = "パスフレーズ:";
+
+/* Welcome/WLController.m:981 */
+"Show password" = "パスワードを表示";
+
+/* Welcome/WLController.m:987 */
+"Looking for networks…" = "ネットワークを探しています...";
+
+/* Welcome/WLController.m:1026 */
+"A passphrase has 8 to 63 characters." = "パスフレーズは 8 〜 63 文字です。";
+
+/* Welcome/WLController.m:1032 */
+"Joining “%@”…" = "「%@」に接続中...";
+
+/* Welcome/WLController.m:1052 */
+"Connected to “%@”." = "「%@」に接続しました。";
+
+/* Welcome/WLController.m:1057 */
+"“%@” is secured. Type its passphrase, then Join." = "「%@」は保護されています。パスフレーズを入力して「接続」をクリックしてください。";
+
+/* Welcome/WLController.m:1060 */
+"The passphrase for “%@” is incorrect. Type it again, then Join." = "「%@」のパスフレーズが違います。もう一度入力して「接続」をクリックしてください。";
+
+/* Welcome/WLController.m:1061 */
+"The saved passphrase for “%@” is incorrect. Type it again, then Join." = "保存されている「%@」のパスフレーズが違います。もう一度入力して「接続」をクリックしてください。";
+
+/* Welcome/WLController.m:1064 */
+"“%@” is not in range. Choose another network, or move closer and Join again." = "「%@」は範囲外です。別のネットワークを選ぶか、近づいてからもう一度「接続」をクリックしてください。";
+
+/* Welcome/WLController.m:1073 */
+"Could not join “%@”%@%@." = "「%1$@」に接続できませんでした%2$@%3$@。";
+
+/* Welcome/WLController.m:1100 */
+"Preferences" = "環境設定";
+
+/* Welcome/WLController.m:1101 */
+"The settings apps, from the Dock." = "Dock から開く設定アプリです。";
+
+/* Welcome/WLController.m:1103 */
+"Software" = "Software";
+
+/* Welcome/WLController.m:1103 */
+"Find and install apps." = "アプリを探してインストールします。";
+
+/* Welcome/WLController.m:1104 */
+"NextBSD Help" = "NextBSD ヘルプ";
+
+/* Welcome/WLController.m:1105 */
+"In every app's Help menu. Welcome is there too." = "どのアプリにもヘルプメニューがあります。「ようこそ」もそこから開けます。";
+
+/* Welcome/WLController.m:1110 */
+"Install NextBSD on this computer" = "このコンピュータに NextBSD をインストール";
+
+/* Welcome/WLController.m:1111 */
+"Keep trying it from the media, or put it on a disk." = "メディアからこのまま試すか、ディスクにインストールします。";
+
+/* Welcome/WLController.m:1112 */
+"The installer asks its own questions, so they are not asked here." = "インストーラが独自に質問するので、ここではたずねません。";
+
+/* Welcome/WLViews.m:292 */
+"Light" = "ライト";
+
+/* Welcome/WLViews.m:292 */
+"Dark" = "ダーク";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "完了しました。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "画面の前にいるユーザだけが変更できます。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "これを変更する権限がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "変更するにはカギをクリックしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "名前またはパスワードが正しくありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "そのアカウントは管理者ではありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "この設定には SettingsRights.plist の規則がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "その値は使えません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "このコンピュータはその設定に対応していません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "変更できませんでした。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "その名前のアカウントはすでにあります。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "これは唯一の管理者です。先に別のアカウントを管理者にしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "そのアカウントはこのコンピュータの画面でログイン中です。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "すでにアップデートの確認、ダウンロード、またはインストールが行われています。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "設定ヘルパ (org.nextbsd.SettingsHelper) を利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "変更を許可しますか?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%1$@ が次の操作をしようとしています: %2$@。お使いのアカウント (%3$@) にはパスワードがないため、パスワードは求められません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "許可";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "キャンセル";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ が変更を加えようとしています。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "次の操作を許可するには、パスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "次の操作を許可するには、管理者の名前とパスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "名前:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "パスワード:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "ロック解除";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "設定ヘルパを利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "画面の前のユーザだけが解除できます。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "カギをクリックすると変更できなくなります。";

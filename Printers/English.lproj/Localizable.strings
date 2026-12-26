@@ -1,0 +1,347 @@
+/* Printers/PRAddPanel.m:104 */
+"Looking for printers nearby…" = "Looking for printers nearby…";
+
+/* Printers/PRAddPanel.m:194 */
+"Add Printer" = "Add Printer";
+
+/* Printers/PRAddPanel.m:200 */
+"Printers nearby:" = "Printers nearby:";
+
+/* Printers/PRAddPanel.m:220 */
+"Name" = "Name";
+
+/* Printers/PRAddPanel.m:225 */
+"Kind" = "Kind";
+
+/* Printers/PRAddPanel.m:244, Printers/PRController.m:510 */
+"Address:" = "Address:";
+
+/* Printers/PRAddPanel.m:245 */
+"printer.local, 192.168.1.20 or ipp://…" = "printer.local, 192.168.1.20 or ipp://…";
+
+/* Printers/PRAddPanel.m:248, Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "Name:";
+
+/* Printers/PRAddPanel.m:250, Printers/PRController.m:502 */
+"Location:" = "Location:";
+
+/* Printers/PRAddPanel.m:251 */
+"Optional" = "Optional";
+
+/* Printers/PRAddPanel.m:260, Printers/PRController.m:899, Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "Cancel";
+
+/* Printers/PRAddPanel.m:272 */
+"Add" = "Add";
+
+/* Printers/PRAddPanel.m:347 */
+"Choose a printer, or type its address." = "Choose a printer, or type its address.";
+
+/* Printers/PRAddPanel.m:348 */
+"No driverless (IPP Everywhere) printers found nearby. Type a printer's address instead." = "No driverless (IPP Everywhere) printers found nearby. Type a printer's address instead.";
+
+/* Printers/PRAddPanel.m:397 */
+"Printer" = "Printer";
+
+/* Printers/PRController.m:39 */
+"add and remove printers" = "add and remove printers";
+
+/* Printers/PRController.m:121, Printers/PRCups.m:439 */
+"Printing" = "Printing";
+
+/* Printers/PRController.m:123 */
+"On hold" = "On hold";
+
+/* Printers/PRController.m:125, Printers/PRCups.m:442 */
+"Stopped" = "Stopped";
+
+/* Printers/PRController.m:127 */
+"Waiting" = "Waiting";
+
+/* Printers/PRController.m:229, Printers/PRController.m:383, Printers/PRController.m:448, Printers/PRController.m:852, Printers/PRController.m:858, Printers/PRController.m:861, Printers/PRController.m:865, Printers/PRController.m:898, Printers/PRController.m:915, Printers/PRController.m:933 */
+"Printers" = "Printers";
+
+/* Printers/PRController.m:251 */
+"Default printer:" = "Default printer:";
+
+/* Printers/PRController.m:384, Printers/PRController.m:392 */
+"Edit" = "Edit";
+
+/* Printers/PRController.m:385, Printers/PRController.m:400 */
+"Window" = "Window";
+
+/* Printers/PRController.m:388 */
+"About Printers" = "About Printers";
+
+/* Printers/PRController.m:393 */
+"Cut" = "Cut";
+
+/* Printers/PRController.m:394 */
+"Copy" = "Copy";
+
+/* Printers/PRController.m:395 */
+"Paste" = "Paste";
+
+/* Printers/PRController.m:397 */
+"Select All" = "Select All";
+
+/* Printers/PRController.m:401 */
+"Minimize" = "Minimize";
+
+/* Printers/PRController.m:404 */
+"Close" = "Close";
+
+/* Printers/PRController.m:409 */
+"Hide" = "Hide";
+
+/* Printers/PRController.m:410 */
+"Quit" = "Quit";
+
+/* Printers/PRController.m:488 */
+"Document" = "Document";
+
+/* Printers/PRController.m:488 */
+"Owner" = "Owner";
+
+/* Printers/PRController.m:488 */
+"Status" = "Status";
+
+/* Printers/PRController.m:498 */
+"Status:" = "Status:";
+
+/* Printers/PRController.m:506 */
+"Kind:" = "Kind:";
+
+/* Printers/PRController.m:515 */
+"Queue:" = "Queue:";
+
+/* Printers/PRController.m:547 */
+"Paper size:" = "Paper size:";
+
+/* Printers/PRController.m:557 */
+"Two-sided:" = "Two-sided:";
+
+/* Printers/PRController.m:567 */
+"Yours alone: no password needed." = "Yours alone: no password needed.";
+
+/* Printers/PRController.m:588 */
+"Revert" = "Revert";
+
+/* Printers/PRController.m:599 */
+"Defaults" = "Defaults";
+
+/* Printers/PRController.m:651 */
+"None" = "None";
+
+/* Printers/PRController.m:663 */
+"The printing system (cupsd) isn't answering. Is nextbsd-printing-support installed?" = "The printing system (cupsd) isn't answering. Is nextbsd-printing-support installed?";
+
+/* Printers/PRController.m:667 */
+"No printers are set up.\nClick + to add one." = "No printers are set up.\nClick + to add one.";
+
+/* Printers/PRController.m:691 */
+"No documents waiting" = "No documents waiting";
+
+/* Printers/PRController.m:692 */
+"1 document" = "1 document";
+
+/* Printers/PRController.m:693 */
+"%lu documents" = "%lu documents";
+
+/* Printers/PRController.m:723 */
+"Not offered" = "Not offered";
+
+/* Printers/PRController.m:792 */
+"Adding %@…" = "Adding %@…";
+
+/* Printers/PRController.m:792 */
+"Removing %@…" = "Removing %@…";
+
+/* Printers/PRController.m:852 */
+"%@ couldn't be added. Check that the printer is on and that it's a driverless (IPP Everywhere or AirPrint) printer; others need drivers that aren't installed yet." = "%@ couldn't be added. Check that the printer is on and that it's a driverless (IPP Everywhere or AirPrint) printer; others need drivers that aren't installed yet.";
+
+/* Printers/PRController.m:858 */
+"%@ couldn't be removed." = "%@ couldn't be removed.";
+
+/* Printers/PRController.m:861 */
+"Printing isn't installed on this computer (nextbsd-printing-support)." = "Printing isn't installed on this computer (nextbsd-printing-support).";
+
+/* Printers/PRController.m:898 */
+"Remove %@? Documents waiting for it are cancelled." = "Remove %@? Documents waiting for it are cancelled.";
+
+/* Printers/PRController.m:899 */
+"Remove" = "Remove";
+
+/* Printers/PRController.m:915 */
+"The default printer couldn't be saved (~/.cups/lpoptions)." = "The default printer couldn't be saved (~/.cups/lpoptions).";
+
+/* Printers/PRController.m:933 */
+"The setting couldn't be saved (~/.cups/lpoptions)." = "The setting couldn't be saved (~/.cups/lpoptions).";
+
+/* Printers/PRCups.m:332 */
+"US Letter" = "US Letter";
+
+/* Printers/PRCups.m:333 */
+"US Legal" = "US Legal";
+
+/* Printers/PRCups.m:334 */
+"Executive" = "Executive";
+
+/* Printers/PRCups.m:335 */
+"Tabloid" = "Tabloid";
+
+/* Printers/PRCups.m:336 */
+"Statement" = "Statement";
+
+/* Printers/PRCups.m:337 */
+"Envelope #10" = "Envelope #10";
+
+/* Printers/PRCups.m:338 */
+"Envelope Monarch" = "Envelope Monarch";
+
+/* Printers/PRCups.m:339 */
+"Index card 3 × 5" = "Index card 3 × 5";
+
+/* Printers/PRCups.m:340 */
+"Index card 4 × 6" = "Index card 4 × 6";
+
+/* Printers/PRCups.m:341 */
+"Photo 5 × 7" = "Photo 5 × 7";
+
+/* Printers/PRCups.m:343 */
+"JIS B5" = "JIS B5";
+
+/* Printers/PRCups.m:344 */
+"Envelope DL" = "Envelope DL";
+
+/* Printers/PRCups.m:344 */
+"Envelope C5" = "Envelope C5";
+
+/* Printers/PRCups.m:345 */
+"Envelope C6" = "Envelope C6";
+
+/* Printers/PRCups.m:346 */
+"Hagaki" = "Hagaki";
+
+/* Printers/PRCups.m:362 */
+"Off" = "Off";
+
+/* Printers/PRCups.m:364 */
+"Long-edge binding" = "Long-edge binding";
+
+/* Printers/PRCups.m:366 */
+"Short-edge binding" = "Short-edge binding";
+
+/* Printers/PRCups.m:380 */
+"%@ × %@ in" = "%@ × %@ in";
+
+/* Printers/PRCups.m:384 */
+"%@ × %@ mm" = "%@ × %@ mm";
+
+/* Printers/PRCups.m:404, Printers/PRCups.m:405 */
+"out of paper" = "out of paper";
+
+/* Printers/PRCups.m:406 */
+"paper jam" = "paper jam";
+
+/* Printers/PRCups.m:407 */
+"toner low" = "toner low";
+
+/* Printers/PRCups.m:408 */
+"out of toner" = "out of toner";
+
+/* Printers/PRCups.m:409 */
+"ink low" = "ink low";
+
+/* Printers/PRCups.m:410 */
+"out of ink" = "out of ink";
+
+/* Printers/PRCups.m:411 */
+"a door is open" = "a door is open";
+
+/* Printers/PRCups.m:412 */
+"a cover is open" = "a cover is open";
+
+/* Printers/PRCups.m:445 */
+"Idle" = "Idle";
+
+/* Printers/PRCups.m:456 */
+"not accepting jobs" = "not accepting jobs";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "Done.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "Only the user at the computer's screen can change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "You aren't allowed to change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "Click the lock to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "The name or password wasn't right.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "That account isn't an administrator's.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "This setting has no rule in SettingsRights.plist.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "That value isn't allowed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "This computer doesn't support that setting.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "The change couldn't be made.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "There's already an account with that name.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "That's the only administrator. Make another account an administrator first.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "That account is logged in at the computer's screen.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "An update is already being checked for, downloaded or installed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "The settings helper (org.nextbsd.SettingsHelper) isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "Allow changes?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%@ wants to %@. Your account (%@) has no password, so none is asked for.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "Allow";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ wants to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "Enter your password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "Enter an administrator's name and password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "Password:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "Unlock";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "The settings helper isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "Only the user at the screen can unlock.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "Click the lock to prevent further changes.";

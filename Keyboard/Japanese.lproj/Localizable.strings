@@ -1,0 +1,275 @@
+/* Keyboard/KBController.m:50, Keyboard/KBController.m:1053 */
+"None" = "なし";
+
+/* Keyboard/KBController.m:50, Keyboard/KBController.m:59 */
+"Caps Lock" = "Caps Lock";
+
+/* Keyboard/KBController.m:59 */
+"Control" = "Control";
+
+/* Keyboard/KBController.m:59 */
+"Escape" = "Escape";
+
+/* Keyboard/KBController.m:59 */
+"No Action" = "何もしない";
+
+/* Keyboard/KBController.m:318 */
+"Input" = "入力";
+
+/* Keyboard/KBController.m:321, Keyboard/KBController.m:375, Keyboard/KBController.m:514, Keyboard/KBController.m:569, Keyboard/KBController.m:584, Keyboard/KBController.m:1205 */
+"Keyboard" = "キーボード";
+
+/* Keyboard/KBController.m:375 */
+"%@ is already in the list." = "%@ はすでに一覧にあります。";
+
+/* Keyboard/KBController.m:385 */
+"add the input source" = "入力ソースの追加";
+
+/* Keyboard/KBController.m:502 */
+"change the order" = "順番の変更";
+
+/* Keyboard/KBController.m:515, Keyboard/KBController.m:523 */
+"Edit" = "編集";
+
+/* Keyboard/KBController.m:516, Keyboard/KBController.m:530 */
+"Window" = "ウインドウ";
+
+/* Keyboard/KBController.m:519 */
+"About Keyboard" = "キーボードについて";
+
+/* Keyboard/KBController.m:524 */
+"Cut" = "カット";
+
+/* Keyboard/KBController.m:525 */
+"Copy" = "コピー";
+
+/* Keyboard/KBController.m:526 */
+"Paste" = "ペースト";
+
+/* Keyboard/KBController.m:527 */
+"Select All" = "すべてを選択";
+
+/* Keyboard/KBController.m:531 */
+"Minimize" = "最小化";
+
+/* Keyboard/KBController.m:534 */
+"Close" = "閉じる";
+
+/* Keyboard/KBController.m:539 */
+"Hide" = "隠す";
+
+/* Keyboard/KBController.m:540 */
+"Quit" = "終了";
+
+/* Keyboard/KBController.m:569, Keyboard/KBController.m:778 */
+"Input Sources" = "入力ソース";
+
+/* Keyboard/KBController.m:570 */
+"Shortcuts" = "ショートカット";
+
+/* Keyboard/KBController.m:619 */
+"Revert" = "元に戻す";
+
+/* Keyboard/KBController.m:632 */
+"Defaults" = "デフォルト";
+
+/* Keyboard/KBController.m:672 */
+"The layouts you type with, up to four. Drag one to reorder; double-click one to switch to it." = "入力に使う配列です (4 つまで)。ドラッグで並べ替え、ダブルクリックで切り替えます。";
+
+/* Keyboard/KBController.m:699 */
+"Input Source" = "入力ソース";
+
+/* Keyboard/KBController.m:704 */
+"Input Menu" = "入力メニュー";
+
+/* Keyboard/KBController.m:741 */
+"Switch To" = "切り替え";
+
+/* Keyboard/KBController.m:752 */
+"Switch layouts with:" = "配列の切り替え:";
+
+/* Keyboard/KBController.m:765 */
+"Show Input menu in Dock" = "Dock に入力メニューを表示";
+
+/* Keyboard/KBController.m:772 */
+"It shows when there are two layouts or more." = "配列が 2 つ以上あるときに表示されます。";
+
+/* Keyboard/KBController.m:779 */
+"Switching" = "切り替え";
+
+/* Keyboard/KBController.m:795 */
+"Key repeat rate:" = "キーのリピート速度:";
+
+/* Keyboard/KBController.m:803 */
+"Off" = "オフ";
+
+/* Keyboard/KBController.m:806 */
+"Slow" = "遅く";
+
+/* Keyboard/KBController.m:807 */
+"Fast" = "速く";
+
+/* Keyboard/KBController.m:813 */
+"Delay until repeat:" = "リピート開始までの時間:";
+
+/* Keyboard/KBController.m:821 */
+"Long" = "長く";
+
+/* Keyboard/KBController.m:823 */
+"Short" = "短く";
+
+/* Keyboard/KBController.m:829 */
+"Try it:" = "試す:";
+
+/* Keyboard/KBController.m:833 */
+"Hold down a key here" = "ここでキーを押し続けてください";
+
+/* Keyboard/KBController.m:841 */
+"Caps Lock key:" = "Caps Lock キー:";
+
+/* Keyboard/KBController.m:855 */
+"Swap Command and Option" = "Command と Option を入れ替える";
+
+/* Keyboard/KBController.m:862 */
+"For PC keyboards: the Alt key beside the space bar becomes Command, and the Windows key Option, as on a Mac keyboard." = "PC キーボード向け: Mac のキーボードと同じように、スペースバーの隣の Alt キーが Command に、Windows キーが Option になります。";
+
+/* Keyboard/KBController.m:869 */
+"Key Repeat" = "キーリピート";
+
+/* Keyboard/KBController.m:870 */
+"Modifier Keys" = "修飾キー";
+
+/* Keyboard/KBController.m:895, Keyboard/KBController.m:1058 */
+"Action" = "動作";
+
+/* Keyboard/KBController.m:900, Keyboard/KBController.m:1058 */
+"Keys" = "キー";
+
+/* Keyboard/KBController.m:912 */
+"These can't be changed yet. While a layout that isn't Latin is in use, Command shortcuts use the first Latin layout in the list." = "これらはまだ変更できません。ラテン文字以外の配列を使っている間、Command のショートカットは一覧の最初のラテン文字の配列で働きます。";
+
+/* Keyboard/KBController.m:919 */
+"Keyboard Shortcuts" = "キーボードショートカット";
+
+/* Keyboard/KBController.m:990 */
+"WindowServer isn't running. Keyboard will connect when it starts." = "WindowServer が動いていません。起動するとキーボードに接続します。";
+
+/* Keyboard/KBController.m:1016, Keyboard/KBController.m:1019 */
+"%d ms" = "%d ミリ秒";
+
+/* Keyboard/KBController.m:1033 */
+"It switches layouts (Input Sources)." = "配列 (入力ソース) を切り替えます。";
+
+/* Keyboard/KBController.m:1063 */
+"Switch to the next input source" = "次の入力ソースに切り替え";
+
+/* Keyboard/KBController.m:1065, Keyboard/KBController.m:1066, Keyboard/KBController.m:1067 */
+"Show the overview" = "概要を表示";
+
+/* Keyboard/KBController.m:1065 */
+"Start key (tap)" = "スタートキー (タップ)";
+
+/* Keyboard/KBController.m:1066 */
+"Control+Up" = "Control+上矢印";
+
+/* Keyboard/KBController.m:1067 */
+"Mission Control key" = "Mission Control キー";
+
+/* Keyboard/KBController.m:1068 */
+"Switch to the next app" = "次のアプリに切り替え";
+
+/* Keyboard/KBController.m:1068 */
+"Command+Tab" = "Command+Tab";
+
+/* Keyboard/KBController.m:1069 */
+"Quit the app" = "アプリを終了";
+
+/* Keyboard/KBController.m:1069 */
+"Command+Q" = "Command+Q";
+
+/* Keyboard/KBController.m:1070 */
+"Hide the app" = "アプリを隠す";
+
+/* Keyboard/KBController.m:1070 */
+"Command+H" = "Command+H";
+
+/* Keyboard/KBController.m:1071 */
+"Close the window" = "ウインドウを閉じる";
+
+/* Keyboard/KBController.m:1071 */
+"Command+W" = "Command+W";
+
+/* Keyboard/KBController.m:1072 */
+"Minimize the window" = "ウインドウを最小化";
+
+/* Keyboard/KBController.m:1072 */
+"Command+M" = "Command+M";
+
+/* Keyboard/KBController.m:1073 */
+"Cut, Copy, Paste" = "カット、コピー、ペースト";
+
+/* Keyboard/KBController.m:1073 */
+"Command+X, C, V" = "Command+X、C、V";
+
+/* Keyboard/KBController.m:1074 */
+"Undo" = "取り消す";
+
+/* Keyboard/KBController.m:1074 */
+"Command+Z" = "Command+Z";
+
+/* Keyboard/KBController.m:1192 */
+"Only the user logged in at the display can change the keyboard settings." = "キーボードの設定を変更できるのは、このディスプレイでログインしているユーザだけです。";
+
+/* Keyboard/KBController.m:1195 */
+"WindowServer couldn't make a keymap of that layout, so Keyboard couldn't %@." = "WindowServer がその配列のキーマップを作れなかったため、次の操作ができませんでした: %@。";
+
+/* Keyboard/KBController.m:1198 */
+"WindowServer doesn't take that value of %@, so Keyboard couldn't %@." = "WindowServer が %1$@ のその値を受け付けないため、次の操作ができませんでした: %2$@。";
+
+/* Keyboard/KBController.m:1201 */
+"This WindowServer has no keyboard settings." = "この WindowServer にはキーボードの設定がありません。";
+
+/* Keyboard/KBController.m:1203 */
+"WindowServer couldn't %@ (%s)." = "WindowServer で次の操作ができませんでした: %1$@ (%2$s)。";
+
+/* Keyboard/KBController.m:1225 */
+"remove the input source" = "入力ソースの削除";
+
+/* Keyboard/KBController.m:1241 */
+"switch to the layout" = "配列の切り替え";
+
+/* Keyboard/KBController.m:1253 */
+"change the switching keys" = "切り替えキーの変更";
+
+/* Keyboard/KBController.m:1277 */
+"change the key repeat rate" = "キーのリピート速度の変更";
+
+/* Keyboard/KBController.m:1287 */
+"change the key repeat delay" = "キーのリピート開始までの時間の変更";
+
+/* Keyboard/KBController.m:1301 */
+"change what Caps Lock does" = "Caps Lock の動作の変更";
+
+/* Keyboard/KBController.m:1311 */
+"swap Command and Option" = "Command と Option の入れ替え";
+
+/* Keyboard/KBController.m:1329 */
+"go back to the default settings" = "デフォルト設定への復帰";
+
+/* Keyboard/KBController.m:1345 */
+"revert the settings" = "設定の復帰";
+
+/* Keyboard/KBSourcePicker.m:152 */
+"Add Input Source" = "入力ソースを追加";
+
+/* Keyboard/KBSourcePicker.m:161 */
+"Choose a keyboard layout to add:" = "追加するキーボード配列を選択:";
+
+/* Keyboard/KBSourcePicker.m:176 */
+"Search" = "検索";
+
+/* Keyboard/KBSourcePicker.m:197 */
+"Cancel" = "キャンセル";
+
+/* Keyboard/KBSourcePicker.m:210 */
+"Add" = "追加";
