@@ -57,7 +57,9 @@ SSStamp (void)
   struct tm tm;
 
   localtime_r (&now, &tm);
-  strftime (buf, sizeof (buf), "%Y-%m-%d at %H.%M.%S", &tm);
+  /* strftime format of the date in a file name */
+  strftime (buf, sizeof (buf),
+            [NSLocalizedString(@"%Y-%m-%d at %H.%M.%S", nil) UTF8String], &tm);
   return [NSString stringWithUTF8String:buf];
 }
 
@@ -225,7 +227,7 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
   _thumbnail = [[SSThumbnail alloc] init];
   [[NSUserDefaults standardUserDefaults] registerDefaults:
     [NSDictionary dictionaryWithObjectsAndKeys:
-                    @"Desktop", SSSaveToKey,
+                    NSLocalizedString(@"Desktop", nil), SSSaveToKey,
                   [NSNumber numberWithInt:0], SSTimerKey,
                   @"", SSMicrophoneKey,
                   [NSNumber numberWithBool:YES], SSShowPointerKey,
@@ -687,7 +689,7 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
 
 - (void)toolbar:(id)toolbar showOptions:(NSEvent *)event inRect:(NSRect)rect
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Options"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Options", nil)]);
   NSString *saveTo = SSUserDefault (SSSaveToKey);
   NSString *mic = SSUserDefault (SSMicrophoneKey);
   NSInteger timer = [[NSUserDefaults standardUserDefaults]
@@ -697,54 +699,54 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
   int n = SSRecorderMicrophones (paths, names, SSMaxMicrophones), i;
 
   [menu setAutoenablesItems:NO];
-  [self addHeading:@"Save to" to:menu];
-  [self addOption:@"Desktop" to:menu action:@selector (setSaveTo:)
+  [self addHeading:NSLocalizedString(@"Save to", nil) to:menu];
+  [self addOption:NSLocalizedString(@"Desktop", nil) to:menu action:@selector (setSaveTo:)
             value:@"Desktop" on:[saveTo isEqualToString:@"Desktop"]];
-  [self addOption:@"Documents" to:menu action:@selector (setSaveTo:)
+  [self addOption:NSLocalizedString(@"Documents", nil) to:menu action:@selector (setSaveTo:)
             value:@"Documents" on:[saveTo isEqualToString:@"Documents"]];
-  [self addOption:@"Clipboard" to:menu action:@selector (setSaveTo:)
+  [self addOption:NSLocalizedString(@"Clipboard", nil) to:menu action:@selector (setSaveTo:)
             value:@"Clipboard" on:[saveTo isEqualToString:@"Clipboard"]];
   if (other != nil && [other length] > 0)
     [self addOption:[other lastPathComponent] to:menu
              action:@selector (setSaveTo:) value:@"Other"
                  on:[saveTo isEqualToString:@"Other"]];
-  [self addOption:@"Other Folder..." to:menu
+  [self addOption:NSLocalizedString(@"Other Folder...", nil) to:menu
            action:@selector (chooseOtherFolder:) value:nil on:NO];
   [menu addItem:[NSMenuItem separatorItem]];
-  [self addHeading:@"Timer" to:menu];
-  [self addOption:@"None" to:menu action:@selector (setTimer:)
+  [self addHeading:NSLocalizedString(@"Timer", nil) to:menu];
+  [self addOption:NSLocalizedString(@"None", nil) to:menu action:@selector (setTimer:)
             value:[NSNumber numberWithInt:0] on:timer == 0];
-  [self addOption:@"5 Seconds" to:menu action:@selector (setTimer:)
+  [self addOption:NSLocalizedString(@"5 Seconds", nil) to:menu action:@selector (setTimer:)
             value:[NSNumber numberWithInt:5] on:timer == 5];
-  [self addOption:@"10 Seconds" to:menu action:@selector (setTimer:)
+  [self addOption:NSLocalizedString(@"10 Seconds", nil) to:menu action:@selector (setTimer:)
             value:[NSNumber numberWithInt:10] on:timer == 10];
   [menu addItem:[NSMenuItem separatorItem]];
-  [self addHeading:@"Recording" to:menu];
-  [self addOption:@"Microphone: None" to:menu
+  [self addHeading:NSLocalizedString(@"Recording", nil) to:menu];
+  [self addOption:NSLocalizedString(@"Microphone: None", nil) to:menu
            action:@selector (setMicrophone:) value:@""
                on:mic == nil || [mic length] == 0];
   for (i = 0; i < n; i++)
     {
       NSString *path = [NSString stringWithUTF8String:paths[i]];
 
-      [self addOption:[NSString stringWithFormat:@"Microphone: %s", names[i]]
+      [self addOption:[NSString stringWithFormat:NSLocalizedString(@"Microphone: %s", nil), names[i]]
                    to:menu action:@selector (setMicrophone:) value:path
                    on:[mic isEqualToString:path]];
     }
   [menu addItem:[NSMenuItem separatorItem]];
-  [self addHeading:@"Options" to:menu];
-  [self addOption:@"Show the Pointer" to:menu
+  [self addHeading:NSLocalizedString(@"Options", nil) to:menu];
+  [self addOption:NSLocalizedString(@"Show the Pointer", nil) to:menu
            action:@selector (toggleOption:) value:SSShowPointerKey
                on:SSBoolDefault (SSShowPointerKey, YES)];
-  [self addOption:@"Show the Thumbnail" to:menu
+  [self addOption:NSLocalizedString(@"Show the Thumbnail", nil) to:menu
            action:@selector (toggleOption:) value:SSShowThumbnailKey
                on:SSBoolDefault (SSShowThumbnailKey, YES)];
-  [self addOption:@"Remember the Last Selection" to:menu
+  [self addOption:NSLocalizedString(@"Remember the Last Selection", nil) to:menu
            action:@selector (toggleOption:) value:SSRememberKey
                on:SSBoolDefault (SSRememberKey, YES)];
   /* The app's menu, and its Help menu, are under the overlay. */
   [menu addItem:[NSMenuItem separatorItem]];
-  [self addOption:@"Screenshot Help" to:menu
+  [self addOption:NSLocalizedString(@"Screenshot Help", nil) to:menu
            action:@selector (showScreenshotHelp:) value:nil on:NO];
   [NSMenu popUpContextMenu:menu withEvent:event forView:toolbar];
 }
@@ -770,7 +772,7 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
   [panel setCanChooseDirectories:YES];
   [panel setCanChooseFiles:NO];
   [panel setAllowsMultipleSelection:NO];
-  [panel setTitle:@"Save Screenshots To"];
+  [panel setTitle:NSLocalizedString(@"Save Screenshots To", nil)];
   [panel setLevel:SSToolbarLevel + 1];
   if ([panel runModalForDirectory:NSHomeDirectory () file:nil types:nil]
       == NSOKButton)
@@ -778,7 +780,7 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
       NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
 
       [d setObject:[panel filename] forKey:SSOtherFolderKey];
-      [d setObject:@"Other" forKey:SSSaveToKey];
+      [d setObject:NSLocalizedString(@"Other", nil) forKey:SSSaveToKey];
     }
   [_overlay makeKeyWindow];
 }
@@ -901,7 +903,7 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
 - (void)failed:(NSString *)what error:(int)error
 {
   NSString *why = error == EPERM
-    ? @"Screen recording isn't allowed for Screenshot."
+    ? NSLocalizedString(@"Screen recording isn't allowed for Screenshot.", nil)
     : [NSString stringWithUTF8String:strerror (error)];
 
   NSLog (@"Screenshot: %@: %@", what, why);
@@ -933,7 +935,7 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
       int e = errno;
 
       _busy = NO;
-      [self failed:@"The screenshot couldn't be taken" error:e];
+      [self failed:NSLocalizedString(@"The screenshot couldn't be taken", nil) error:e];
       return;
     }
   cw = img.width;
@@ -956,7 +958,7 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
   _busy = NO;
   if (rep == nil)
     {
-      [self failed:@"The screenshot couldn't be taken" error:ENOMEM];
+      [self failed:NSLocalizedString(@"The screenshot couldn't be taken", nil) error:ENOMEM];
       return;
     }
   folder = [self destinationFolder];
@@ -966,21 +968,21 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
 
       [pb declareTypes:[NSArray arrayWithObject:NSTIFFPboardType] owner:nil];
       [pb setData:[rep TIFFRepresentation] forType:NSTIFFPboardType];
-      detail = @"Copied to the clipboard";
+      detail = NSLocalizedString(@"Copied to the clipboard", nil);
     }
   else
     {
       NSData *png = [rep representationUsingType:NSPNGFileType properties:nil];
 
-      path = SSFreePath (folder, [@"Screenshot " stringByAppendingString:SSStamp ()],
+      path = SSFreePath (folder, [NSLocalizedString(@"Screenshot ", nil) stringByAppendingString:SSStamp ()],
                          @"png");
       if (png == nil || ![png writeToFile:path atomically:YES])
         {
-          [self failed:@"The screenshot couldn't be saved" error:errno];
+          [self failed:NSLocalizedString(@"The screenshot couldn't be saved", nil) error:errno];
           return;
         }
-      detail = [NSString stringWithFormat:@"Saved to %@ · drag it into "
-                         @"a document, or click to open",
+      detail = [NSString stringWithFormat:NSLocalizedString(@"Saved to %@ · drag it into "
+                         @"a document, or click to open", nil),
                          [self nameOfFolder:folder]];
     }
   if (SSBoolDefault (SSShowThumbnailKey, YES))
@@ -991,7 +993,7 @@ SSImageRep (const SSImage *img, int cx, int cy, int cw, int ch)
       [image addRepresentation:rep];
       [_thumbnail showImage:image path:path
                       title:(path != nil ? [path lastPathComponent]
-                             : @"Screenshot")
+                             : NSLocalizedString(@"Screenshot", nil))
                      detail:detail];
     }
   [self giveBackFocus];
@@ -1073,7 +1075,7 @@ SSStreamEnded (int error, void *context)
   if (SSWSStreamStart (SSBoolDefault (SSShowPointerKey, YES), SSRecorderFPS,
                        SSGotFrame, SSStreamEnded, self) < 0)
     {
-      [self failed:@"The recording couldn't start" error:errno];
+      [self failed:NSLocalizedString(@"The recording couldn't start", nil) error:errno];
       return;
     }
   _streaming = YES;
@@ -1117,7 +1119,7 @@ SSStreamEnded (int error, void *context)
       folder = [NSHomeDirectory () stringByAppendingPathComponent:@"Desktop"];
     }
   ASSIGN (_recordPath, SSFreePath (folder,
-                                   [@"Screen Recording "
+                                   [NSLocalizedString(@"Screen Recording ", nil)
                                      stringByAppendingString:SSStamp ()],
                                    @"mov"));
   mic = SSUserDefault (SSMicrophoneKey);
@@ -1140,7 +1142,7 @@ SSStreamEnded (int error, void *context)
       NSString *why = [NSString stringWithUTF8String:error];
 
       DESTROY (_recordPath);
-      NSRunAlertPanel (@"The recording couldn't start", @"%@", @"OK", nil,
+      NSRunAlertPanel (NSLocalizedString(@"The recording couldn't start", nil), @"%@", @"OK", nil,
                        nil, why);
       return NO;
     }
@@ -1237,7 +1239,7 @@ SSStreamEnded (int error, void *context)
   if (error != nil)
     {
       [NSApp activateIgnoringOtherApps:YES];
-      NSRunAlertPanel (@"The recording couldn't be saved", @"%@", @"OK", nil,
+      NSRunAlertPanel (NSLocalizedString(@"The recording couldn't be saved", nil), @"%@", @"OK", nil,
                        nil, error);
       return;
     }
@@ -1252,8 +1254,8 @@ SSStreamEnded (int error, void *context)
       [_thumbnail showMovie:image path:path
                       title:[path lastPathComponent]
                      detail:[NSString stringWithFormat:
-                                        @"Recording, %d:%02d · drag it into "
-                                      @"a document, or click to open",
+                                        NSLocalizedString(@"Recording, %d:%02d · drag it into "
+                                      @"a document, or click to open", nil),
                                       seconds / 60, seconds % 60]];
       return;
     }

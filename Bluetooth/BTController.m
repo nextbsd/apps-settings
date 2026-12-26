@@ -179,21 +179,21 @@ BTStatusText (int st)
 {
   switch (st)
     {
-    case BTStatusRPCFailed: return @"bluetoothd isn't answering";
-    case 1: return @"the request wasn't valid";
-    case 2: return @"there's no Bluetooth controller";
-    case 5: return @"the device or controller can't do that";
-    case BTStatusPoweredOff: return @"Bluetooth is off";
-    case 7: return @"Bluetooth is busy; try again";
-    case 8: return @"the device isn't paired";
-    case BTStatusNotConnected: return @"the device isn't connected";
-    case 10: return @"the device isn't there";
-    case 11: return @"pairing failed";
-    case 12: return @"the device didn't answer in time";
-    case 13: return @"the device refused";
-    case BTStatusNoPrompt: return @"there was nothing to answer";
-    case 15: return @"the pairing store couldn't be updated";
-    default: return @"something went wrong in bluetoothd";
+    case BTStatusRPCFailed: return NSLocalizedString(@"bluetoothd isn't answering", nil);
+    case 1: return NSLocalizedString(@"the request wasn't valid", nil);
+    case 2: return NSLocalizedString(@"there's no Bluetooth controller", nil);
+    case 5: return NSLocalizedString(@"the device or controller can't do that", nil);
+    case BTStatusPoweredOff: return NSLocalizedString(@"Bluetooth is off", nil);
+    case 7: return NSLocalizedString(@"Bluetooth is busy; try again", nil);
+    case 8: return NSLocalizedString(@"the device isn't paired", nil);
+    case BTStatusNotConnected: return NSLocalizedString(@"the device isn't connected", nil);
+    case 10: return NSLocalizedString(@"the device isn't there", nil);
+    case 11: return NSLocalizedString(@"pairing failed", nil);
+    case 12: return NSLocalizedString(@"the device didn't answer in time", nil);
+    case 13: return NSLocalizedString(@"the device refused", nil);
+    case BTStatusNoPrompt: return NSLocalizedString(@"there was nothing to answer", nil);
+    case 15: return NSLocalizedString(@"the pairing store couldn't be updated", nil);
+    default: return NSLocalizedString(@"something went wrong in bluetoothd", nil);
     }
 }
 
@@ -310,7 +310,7 @@ BTCompareNearby (id a, id b, void *context)
     NSLog (@"Bluetooth: no pipe for notifications: %s", strerror (errno));
   client = BTClientOpen (wakeFDs[1]);
   dockExtra = [[NBDockExtra alloc] initWithIdentifier:NBDockExtraBluetooth
-                                           bundleName:@"Bluetooth"];
+                                           bundleName:NSLocalizedString(@"Bluetooth", nil)];
   [dockExtra setTarget:self action:@selector (dockExtraChanged:)];
   pairingPanel = [[BTPairingPanel alloc] initWithClient:client delegate:self];
 
@@ -425,8 +425,8 @@ BTCompareNearby (id a, id b, void *context)
 {
   [self reload];
   [self showNearby];
-  NSRunAlertPanel (@"Bluetooth",
-                   [NSString stringWithFormat:@"Couldn't pair with “%@”: %@.",
+  NSRunAlertPanel (NSLocalizedString(@"Bluetooth", nil),
+                   [NSString stringWithFormat:NSLocalizedString(@"Couldn't pair with “%@”: %@.", nil),
                              name, BTStatusText (st)],
                    @"OK", nil, nil);
 }
@@ -443,24 +443,24 @@ BTCompareNearby (id a, id b, void *context)
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Bluetooth"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Bluetooth", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Bluetooth"
+  [menu addItemWithTitle:NSLocalizedString(@"About Bluetooth", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -476,10 +476,10 @@ BTCompareNearby (id a, id b, void *context)
   NSUInteger i;
 
   sections = [NSArray arrayWithObjects:
-                        BTGroup (@"Bluetooth", [self powerSection:inner], width),
-                        BTGroup (@"My Devices", [self myDevicesSection:inner],
+                        BTGroup (NSLocalizedString(@"Bluetooth", nil), [self powerSection:inner], width),
+                        BTGroup (NSLocalizedString(@"My Devices", nil), [self myDevicesSection:inner],
                                  width),
-                        BTGroup (@"Nearby Devices", [self nearbySection:inner],
+                        BTGroup (NSLocalizedString(@"Nearby Devices", nil), [self nearbySection:inner],
                                  width),
                         nil];
   height = BTTopMargin;
@@ -493,7 +493,7 @@ BTCompareNearby (id a, id b, void *context)
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Bluetooth"];
+  [window setTitle:NSLocalizedString(@"Bluetooth", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"Bluetooth"];
 
@@ -527,7 +527,7 @@ BTCompareNearby (id a, id b, void *context)
   [icon setEditable:NO];
   [view addSubview:icon];
 
-  powerTitle = BTLabel (NSMakeRect (textX, 0, textW, 20), @"Bluetooth",
+  powerTitle = BTLabel (NSMakeRect (textX, 0, textW, 20), NSLocalizedString(@"Bluetooth", nil),
                         [NSFont boldSystemFontOfSize:13]);
   [view addSubview:powerTitle];
   powerDetail = BTLabel (NSMakeRect (textX, 20, textW, 30), @"",
@@ -539,14 +539,14 @@ BTCompareNearby (id a, id b, void *context)
                                       (BTIconSize - BTButtonHeight) / 2,
                                       buttonW,
                                       BTButtonHeight),
-                          @"Turn Bluetooth Off", self,
+                          NSLocalizedString(@"Turn Bluetooth Off", nil), self,
                           @selector (togglePower:));
   [view addSubview:powerButton];
 
   /* As macOS's "Show Bluetooth in menu bar". */
   dockSwitch = BTSwitch (NSMakeRect (textX, BTIconSize + BTLabelGap, textW,
                                      BTSwitchHeight),
-                         @"Show Bluetooth in Dock", self,
+                         NSLocalizedString(@"Show Bluetooth in Dock", nil), self,
                          @selector (toggleDockExtra:));
   [view addSubview:dockSwitch];
   [view setFrameSize:NSMakeSize (width, BTIconSize + BTLabelGap
@@ -563,15 +563,15 @@ BTCompareNearby (id a, id b, void *context)
 
   pairedTable = BTTable (view, NSMakeRect (0, y, width, BTTableHeight),
                          [NSArray arrayWithObjects:
-                                    @"name", @"Device",
+                                    @"name", NSLocalizedString(@"Device", nil),
                                     [NSNumber numberWithFloat:
                                                 width - kindW - batteryW
                                                 - statusW - 24],
-                                    @"kind", @"Kind",
+                                    @"kind", NSLocalizedString(@"Kind", nil),
                                     [NSNumber numberWithFloat:kindW],
-                                    @"battery", @"Battery",
+                                    @"battery", NSLocalizedString(@"Battery", nil),
                                     [NSNumber numberWithFloat:batteryW],
-                                    @"status", @"Status",
+                                    @"status", NSLocalizedString(@"Status", nil),
                                     [NSNumber numberWithFloat:statusW], nil],
                          self);
   [pairedTable setDoubleAction:@selector (pairedDoubleClicked:)];
@@ -583,43 +583,43 @@ BTCompareNearby (id a, id b, void *context)
 
   /* Connect, Disconnect, Remove; Connect automatically on their right. */
   connectButton = BTButton (NSMakeRect (0, y, BTButtonWidth, BTButtonHeight),
-                            @"Connect", self, @selector (connectDevice:));
+                            NSLocalizedString(@"Connect", nil), self, @selector (connectDevice:));
   [view addSubview:connectButton];
   x = BTButtonWidth + BTButtonGap;
   disconnectButton = BTButton (NSMakeRect (x, y, BTButtonWidth,
                                            BTButtonHeight),
-                               @"Disconnect", self,
+                               NSLocalizedString(@"Disconnect", nil), self,
                                @selector (disconnectDevice:));
   [view addSubview:disconnectButton];
   x += BTButtonWidth + BTButtonGap;
   removeButton = BTButton (NSMakeRect (x, y, BTButtonWidth, BTButtonHeight),
-                           @"Remove...", self, @selector (removeDevice:));
+                           NSLocalizedString(@"Remove...", nil), self, @selector (removeDevice:));
   [view addSubview:removeButton];
   autoconnectSwitch = BTSwitch (NSMakeRect (width - 190, y + 1, 190,
                                               BTSwitchHeight),
-                                @"Connect automatically", self,
+                                NSLocalizedString(@"Connect automatically", nil), self,
                                 @selector (toggleAutoconnect:));
   [view addSubview:autoconnectSwitch];
   y += BTButtonHeight + BTRowGap;
 
   /* A headset's audio. */
   audioSwitch = BTSwitch (NSMakeRect (0, y + 2, 210, BTSwitchHeight),
-                          @"Play sound on this device", self,
+                          NSLocalizedString(@"Play sound on this device", nil), self,
                           @selector (toggleAudio:));
   [view addSubview:audioSwitch];
   routeLabel = BTLabel (NSMakeRect (width - 220 - BTLabelWidth - BTLabelGap,
                                     y + 1,
                                     BTLabelWidth, 20),
-                        @"Use it as:", nil);
+                        NSLocalizedString(@"Use it as:", nil), nil);
   [routeLabel setAlignment:NSRightTextAlignment];
   [view addSubview:routeLabel];
   routePopup = AUTORELEASE ([[NSPopUpButton alloc]
                               initWithFrame:NSMakeRect (width - 220, y, 220,
                                                         BTPopupHeight)
                                   pullsDown:NO]);
-  [routePopup addItemWithTitle:@"Stereo headphones"];
+  [routePopup addItemWithTitle:NSLocalizedString(@"Stereo headphones", nil)];
   [[routePopup lastItem] setTag:BTRouteItemStereo];
-  [routePopup addItemWithTitle:@"Headset with microphone"];
+  [routePopup addItemWithTitle:NSLocalizedString(@"Headset with microphone", nil)];
   [[routePopup lastItem] setTag:BTRouteItemHeadset];
   [routePopup setTarget:self];
   [routePopup setAction:@selector (chooseRoute:)];
@@ -638,12 +638,12 @@ BTCompareNearby (id a, id b, void *context)
 
   nearbyTable = BTTable (view, NSMakeRect (0, y, width, BTTableHeight),
                          [NSArray arrayWithObjects:
-                                    @"name", @"Device",
+                                    @"name", NSLocalizedString(@"Device", nil),
                                     [NSNumber numberWithFloat:
                                                 width - kindW - signalW - 24],
-                                    @"kind", @"Kind",
+                                    @"kind", NSLocalizedString(@"Kind", nil),
                                     [NSNumber numberWithFloat:kindW],
-                                    @"signal", @"Signal",
+                                    @"signal", NSLocalizedString(@"Signal", nil),
                                     [NSNumber numberWithFloat:signalW], nil],
                          self);
   [nearbyTable setDoubleAction:@selector (pairDevice:)];
@@ -661,12 +661,12 @@ BTCompareNearby (id a, id b, void *context)
   [view addSubview:searchStatus];
   pairButton = BTButton (NSMakeRect (width - BTButtonWidth, y, BTButtonWidth,
                                      BTButtonHeight),
-                         @"Pair...", self, @selector (pairDevice:));
+                         NSLocalizedString(@"Pair...", nil), self, @selector (pairDevice:));
   [view addSubview:pairButton];
   searchButton = BTButton (NSMakeRect (width - BTButtonWidth - BTButtonGap
                                        - 120, y, 120,
                                        BTButtonHeight),
-                           @"Search Again", self, @selector (search:));
+                           NSLocalizedString(@"Search Again", nil), self, @selector (search:));
   [view addSubview:searchButton];
   y += BTButtonHeight;
 
@@ -829,7 +829,7 @@ BTCompareNearby (id a, id b, void *context)
       /* As on macOS, not the nameless advertisers around (beacons,
          phones' LE chatter): a device with no name shows only if it
          says what it is. */
-      if (![device hasName] && [[device kind] isEqual:@"Device"])
+      if (![device hasName] && [[device kind] isEqual:NSLocalizedString(@"Device", nil)])
         continue;
       [list addObject:device];
     }
@@ -871,52 +871,52 @@ BTCompareNearby (id a, id b, void *context)
     ? [NSString stringWithUTF8String:adapter.name] : nil;
   if (!reachable)
     {
-      title = @"Bluetooth: Unavailable";
-      detail = @"bluetoothd isn't running. Bluetooth will connect when "
-               @"it starts.";
+      title = NSLocalizedString(@"Bluetooth: Unavailable", nil);
+      detail = NSLocalizedString(@"bluetoothd isn't running. Bluetooth will connect when "
+               @"it starts.", nil);
     }
   else if (!haveAdapter)
     {
-      title = @"Bluetooth: No Controller";
-      detail = @"This computer has no Bluetooth controller that NextBSD "
-               @"can use.";
+      title = NSLocalizedString(@"Bluetooth: No Controller", nil);
+      detail = NSLocalizedString(@"This computer has no Bluetooth controller that NextBSD "
+               @"can use.", nil);
     }
   else if (adapter.state == BTAdapterFirmware
            || adapter.state == BTAdapterInitializing
            || adapter.state == BTAdapterArrived)
     {
-      title = @"Bluetooth: Starting";
-      detail = @"The Bluetooth controller is starting up.";
+      title = NSLocalizedString(@"Bluetooth: Starting", nil);
+      detail = NSLocalizedString(@"The Bluetooth controller is starting up.", nil);
     }
   else if (adapter.state == BTAdapterError)
     {
-      title = @"Bluetooth: Not Working";
-      detail = @"The Bluetooth controller failed to start.";
+      title = NSLocalizedString(@"Bluetooth: Not Working", nil);
+      detail = NSLocalizedString(@"The Bluetooth controller failed to start.", nil);
     }
   else if (powered)
     {
-      title = @"Bluetooth: On";
+      title = NSLocalizedString(@"Bluetooth: On", nil);
       if (adapter.discoverable && name != nil)
         detail = [NSString stringWithFormat:status.discoverable
-                           ? @"Discoverable as “%@”."
-                           : @"Discoverable as “%@” while this "
-                             @"window is open.", name];
+                           ? NSLocalizedString(@"Discoverable as “%@”.", nil)
+                           : NSLocalizedString(@"Discoverable as “%@” while this "
+                             @"window is open.", nil), name];
       else if (name != nil)
-        detail = [NSString stringWithFormat:@"Known as “%@”.", name];
+        detail = [NSString stringWithFormat:NSLocalizedString(@"Known as “%@”.", nil), name];
       else
         detail = @"";
       if (adapter.address[0] != '\0')
-        detail = [detail stringByAppendingFormat:@"\nAddress: %s",
+        detail = [detail stringByAppendingFormat:NSLocalizedString(@"\nAddress: %s", nil),
                          adapter.address];
     }
   else
     {
-      title = @"Bluetooth: Off";
-      detail = @"Turn Bluetooth on to use your devices and find new ones.";
+      title = NSLocalizedString(@"Bluetooth: Off", nil);
+      detail = NSLocalizedString(@"Turn Bluetooth on to use your devices and find new ones.", nil);
     }
   [powerTitle setStringValue:title];
   [powerDetail setStringValue:detail];
-  [powerButton setTitle:powered ? @"Turn Bluetooth Off" : @"Turn Bluetooth On"];
+  [powerButton setTitle:powered ? NSLocalizedString(@"Turn Bluetooth Off", nil) : NSLocalizedString(@"Turn Bluetooth On", nil)];
   [powerButton setEnabled:canToggle];
 }
 
@@ -951,10 +951,10 @@ BTCompareNearby (id a, id b, void *context)
     [deviceDetail setStringValue:[device detailText]];
   else if ([pairedDevices count] == 0)
     [deviceDetail setStringValue:
-        @"No devices are paired. Pair one from Nearby Devices below."];
+        NSLocalizedString(@"No devices are paired. Pair one from Nearby Devices below.", nil)];
   else
     [deviceDetail setStringValue:
-        @"Choose a device to connect, disconnect or remove it."];
+        NSLocalizedString(@"Choose a device to connect, disconnect or remove it.", nil)];
 }
 
 - (void)showNearby
@@ -965,13 +965,13 @@ BTCompareNearby (id a, id b, void *context)
   if (!reachable || !haveAdapter)
     text = @"";
   else if (!powered)
-    text = @"Turn Bluetooth on to find devices.";
+    text = NSLocalizedString(@"Turn Bluetooth on to find devices.", nil);
   else if (scanning)
-    text = @"Searching...";
+    text = NSLocalizedString(@"Searching...", nil);
   else if (count == 0)
-    text = @"No devices found. Make sure yours is in pairing mode.";
+    text = NSLocalizedString(@"No devices found. Make sure yours is in pairing mode.", nil);
   else
-    text = @"Put your device in pairing mode, choose it, and click Pair.";
+    text = NSLocalizedString(@"Put your device in pairing mode, choose it, and click Pair.", nil);
   [searchStatus setStringValue:text];
   if (scanning && powered)
     [searchSpinner startAnimation:self];
@@ -1089,8 +1089,8 @@ BTCompareNearby (id a, id b, void *context)
 {
   if (st == BTStatusSuccess)
     return YES;
-  NSRunAlertPanel (@"Bluetooth",
-                   [NSString stringWithFormat:@"Couldn't %@: %@.", what,
+  NSRunAlertPanel (NSLocalizedString(@"Bluetooth", nil),
+                   [NSString stringWithFormat:NSLocalizedString(@"Couldn't %@: %@.", nil), what,
                              BTStatusText (st)],
                    @"OK", nil, nil);
   return NO;
@@ -1103,10 +1103,10 @@ BTCompareNearby (id a, id b, void *context)
   if (powered)
     {
       [self endDiscoverable];
-      [self report:BTClientSetPower (client, 0) what:@"turn Bluetooth off"];
+      [self report:BTClientSetPower (client, 0) what:NSLocalizedString(@"turn Bluetooth off", nil)];
     }
   else
-    [self report:BTClientSetPower (client, 1) what:@"turn Bluetooth on"];
+    [self report:BTClientSetPower (client, 1) what:NSLocalizedString(@"turn Bluetooth on", nil)];
   [self reload];
 }
 
@@ -1124,7 +1124,7 @@ BTCompareNearby (id a, id b, void *context)
               ? NSOnState : NSOffState];
   [dockSwitch setEnabled:installed];
   [dockSwitch setToolTip:installed ? nil
-              : @"The Dock's Bluetooth extra isn't installed."];
+              : NSLocalizedString(@"The Dock's Bluetooth extra isn't installed.", nil)];
 }
 
 - (void)connectDevice:(id)sender
@@ -1134,7 +1134,7 @@ BTCompareNearby (id a, id b, void *context)
   if (device == nil)
     return;
   [self report:BTClientConnect (client, [[device address] UTF8String])
-          what:[NSString stringWithFormat:@"connect to “%@”",
+          what:[NSString stringWithFormat:NSLocalizedString(@"connect to “%@”", nil),
                          [device displayName]]];
   [self reload];
 }
@@ -1146,7 +1146,7 @@ BTCompareNearby (id a, id b, void *context)
   if (device == nil)
     return;
   [self report:BTClientDisconnect (client, [[device address] UTF8String])
-          what:[NSString stringWithFormat:@"disconnect “%@”",
+          what:[NSString stringWithFormat:NSLocalizedString(@"disconnect “%@”", nil),
                          [device displayName]]];
   [self reload];
 }
@@ -1157,14 +1157,14 @@ BTCompareNearby (id a, id b, void *context)
 
   if (device == nil)
     return;
-  if (NSRunAlertPanel ([NSString stringWithFormat:@"Remove “%@”?",
+  if (NSRunAlertPanel ([NSString stringWithFormat:NSLocalizedString(@"Remove “%@”?", nil),
                                  [device displayName]],
-                       @"You'll have to pair it again to use it with this "
-                       @"computer.",
-                       @"Remove", @"Cancel", nil) != NSAlertDefaultReturn)
+                       NSLocalizedString(@"You'll have to pair it again to use it with this "
+                       @"computer.", nil),
+                       NSLocalizedString(@"Remove", nil), NSLocalizedString(@"Cancel", nil), nil) != NSAlertDefaultReturn)
     return;
   [self report:BTClientUnpair (client, [[device address] UTF8String])
-          what:[NSString stringWithFormat:@"remove “%@”",
+          what:[NSString stringWithFormat:NSLocalizedString(@"remove “%@”", nil),
                          [device displayName]]];
   [self reload];
 }
@@ -1188,7 +1188,7 @@ BTCompareNearby (id a, id b, void *context)
   if (device != nil)
     [self report:BTClientSetAutoconnect (client, [[device address] UTF8String],
                                          [sender state] == NSOnState)
-            what:@"change Connect automatically"];
+            what:NSLocalizedString(@"change Connect automatically", nil)];
   [self reload];
   [self showDevice];
 }
@@ -1200,7 +1200,7 @@ BTCompareNearby (id a, id b, void *context)
   if (device != nil)
     [self report:BTClientSetAudio (client, [[device address] UTF8String],
                                    [sender state] == NSOnState)
-            what:@"change where sound plays"];
+            what:NSLocalizedString(@"change where sound plays", nil)];
   [self reload];
   [self showDevice];
 }
@@ -1215,8 +1215,8 @@ BTCompareNearby (id a, id b, void *context)
     return;
   [self report:BTClientSetAudioRoute (client, [[device address] UTF8String],
                                       route)
-          what:(route == BTRouteHFP ? @"turn on the headset's microphone"
-                                    : @"switch to stereo")];
+          what:(route == BTRouteHFP ? NSLocalizedString(@"turn on the headset's microphone", nil)
+                                    : NSLocalizedString(@"switch to stereo", nil))];
   [self reload];
   [self showDevice];
 }
@@ -1227,7 +1227,7 @@ BTCompareNearby (id a, id b, void *context)
 
   /* The searches the window starts by itself fail quietly. */
   if (sender != nil)
-    [self report:st what:@"search for devices"];
+    [self report:st what:NSLocalizedString(@"search for devices", nil)];
   if (st == BTStatusSuccess)
     {
       scanning = YES;
@@ -1248,7 +1248,7 @@ BTCompareNearby (id a, id b, void *context)
                                 name:[device displayName]
                           overWindow:window];
   [self report:st
-          what:[NSString stringWithFormat:@"pair with “%@”",
+          what:[NSString stringWithFormat:NSLocalizedString(@"pair with “%@”", nil),
                          [device displayName]]];
   [self showNearby];
 }

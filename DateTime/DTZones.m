@@ -162,7 +162,7 @@ DTZonesLoad (void)
     [zones setObject:AUTORELEASE ([[DTZone alloc]
                                      initWithName:@"UTC"
                                           country:@""
-                                          comment:@"Coordinated Universal Time"])
+                                          comment:NSLocalizedString(@"Coordinated Universal Time", nil)])
               forKey:@"UTC"];
   return [[zones allValues] sortedArrayUsingSelector:@selector (compareName:)];
 }

@@ -1,0 +1,212 @@
+/* DateTime/DTController.m:46 */
+"change the date and time settings" = "日付と時刻の設定の変更";
+
+/* DateTime/DTController.m:147 */
+"%@, UTC%c%02ld:%02ld" = "%@、UTC%c%02ld:%02ld";
+
+/* DateTime/DTController.m:282, DateTime/DTController.m:299, DateTime/DTController.m:409, DateTime/DTController.m:1040, DateTime/DTController.m:1044, DateTime/DTController.m:1103, DateTime/DTController.m:1113 */
+"Date & Time" = "日付と時刻";
+
+/* DateTime/DTController.m:303, DateTime/DTController.m:510 */
+"Time Zone" = "時間帯";
+
+/* DateTime/DTController.m:307 */
+"Clock" = "時計";
+
+/* DateTime/DTController.m:410, DateTime/DTController.m:418 */
+"Edit" = "編集";
+
+/* DateTime/DTController.m:411, DateTime/DTController.m:426 */
+"Window" = "ウインドウ";
+
+/* DateTime/DTController.m:414 */
+"About Date & Time" = "日付と時刻について";
+
+/* DateTime/DTController.m:419 */
+"Cut" = "カット";
+
+/* DateTime/DTController.m:420 */
+"Copy" = "コピー";
+
+/* DateTime/DTController.m:421 */
+"Paste" = "ペースト";
+
+/* DateTime/DTController.m:423 */
+"Select All" = "すべてを選択";
+
+/* DateTime/DTController.m:427 */
+"Minimize" = "最小化";
+
+/* DateTime/DTController.m:430 */
+"Close" = "閉じる";
+
+/* DateTime/DTController.m:435 */
+"Hide" = "隠す";
+
+/* DateTime/DTController.m:436 */
+"Quit" = "終了";
+
+/* DateTime/DTController.m:451 */
+"Set date and time automatically" = "日付と時刻を自動的に設定";
+
+/* DateTime/DTController.m:456 */
+"Time server:" = "タイムサーバ:";
+
+/* DateTime/DTController.m:469 */
+"Date:" = "日付:";
+
+/* DateTime/DTController.m:480 */
+"Time:" = "時刻:";
+
+/* DateTime/DTController.m:488 */
+"24-hour, hh:mm:ss" = "24 時間制、hh:mm:ss";
+
+/* DateTime/DTController.m:510 */
+"Country" = "国";
+
+/* DateTime/DTController.m:510 */
+"Region" = "地域";
+
+/* DateTime/DTController.m:573 */
+"Show date and time in Dock" = "Dock に日付と時刻を表示";
+
+/* DateTime/DTController.m:579 */
+"Style:" = "スタイル:";
+
+/* DateTime/DTController.m:584 */
+"Digital" = "デジタル";
+
+/* DateTime/DTController.m:585 */
+"Analog" = "アナログ";
+
+/* DateTime/DTController.m:593 */
+"Use a 24-hour clock" = "24 時間表示にする";
+
+/* DateTime/DTController.m:599 */
+"Show the seconds" = "秒を表示";
+
+/* DateTime/DTController.m:605 */
+"Show the date" = "日付を表示";
+
+/* DateTime/DTController.m:612 */
+"The Dock's clock changes at once. These settings need no password." = "Dock の時計はすぐに変わります。この設定にパスワードは不要です。";
+
+/* DateTime/DTController.m:614 */
+"The Dock's clock isn't installed; these settings are kept for when it is." = "Dock の時計はインストールされていません。この設定はインストールされたときのために保存されます。";
+
+/* DateTime/DTController.m:637 */
+"Revert" = "元に戻す";
+
+/* DateTime/DTController.m:648 */
+"Defaults" = "デフォルト";
+
+/* DateTime/DTController.m:733 */
+"The date and time are kept right by the time server. Turn that off to set them by hand." = "日付と時刻はタイムサーバで正しく保たれます。手動で設定するには、これをオフにしてください。";
+
+/* DateTime/DTController.m:737 */
+"Type the date or time and press Return to set the clock." = "日付か時刻を入力して Return キーを押すと、時計が設定されます。";
+
+/* DateTime/DTController.m:740 */
+"Time zone: %@ (%@)." = "時間帯: %1$@ (%2$@)。";
+
+/* DateTime/DTController.m:741 */
+"not set" = "未設定";
+
+/* DateTime/DTController.m:748 */
+"No time zone has been chosen." = "時間帯が選択されていません。";
+
+/* DateTime/DTController.m:1040 */
+"\"%@\" isn't a time server's name or address." = "「%@」はタイムサーバの名前でもアドレスでもありません。";
+
+/* DateTime/DTController.m:1103 */
+"Type the date as year-month-day (2026-11-18) and the time as hours:minutes:seconds (14:05:00)." = "日付は 年-月-日 (2026-11-18)、時刻は 時:分:秒 (14:05:00) の形で入力してください。";
+
+/* DateTime/DTController.m:1113 */
+"There's no %d-%02d-%02d." = "%d-%02d-%02d という日付はありません。";
+
+/* DateTime/DTZones.m:165 */
+"Coordinated Universal Time" = "協定世界時";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "完了しました。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "画面の前にいるユーザだけが変更できます。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "これを変更する権限がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "変更するにはカギをクリックしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "名前またはパスワードが正しくありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "そのアカウントは管理者ではありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "この設定には SettingsRights.plist の規則がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "その値は使えません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "このコンピュータはその設定に対応していません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "変更できませんでした。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "その名前のアカウントはすでにあります。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "これは唯一の管理者です。先に別のアカウントを管理者にしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "そのアカウントはこのコンピュータの画面でログイン中です。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "すでにアップデートの確認、ダウンロード、またはインストールが行われています。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "設定ヘルパ (org.nextbsd.SettingsHelper) を利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "変更を許可しますか?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%1$@ が次の操作をしようとしています: %2$@。お使いのアカウント (%3$@) にはパスワードがないため、パスワードは求められません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "許可";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "キャンセル";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ が変更を加えようとしています。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "次の操作を許可するには、パスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "次の操作を許可するには、管理者の名前とパスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "名前:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "パスワード:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "ロック解除";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "設定ヘルパを利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "画面の前のユーザだけが解除できます。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "カギをクリックすると変更できなくなります。";

@@ -1,0 +1,107 @@
+/* Webcam/WCController.m:333, Webcam/WCController.m:385, Webcam/WCController.m:466, Webcam/WCController.m:689, Webcam/WCController.m:697, Webcam/WCController.m:787, Webcam/WCController.m:900, Webcam/WCController.m:919, Webcam/WCController.m:939, Webcam/WCController.m:951, Webcam/WCController.m:972 */
+"Webcam" = "Web カメラ";
+
+/* Webcam/WCController.m:335 */
+"No app is set to open “%@”." = "「%@」を開くアプリが設定されていません。";
+
+/* Webcam/WCController.m:386, Webcam/WCController.m:395, Webcam/WCController.m:438 */
+"Capture" = "撮影";
+
+/* Webcam/WCController.m:387, Webcam/WCController.m:408 */
+"Options" = "オプション";
+
+/* Webcam/WCController.m:388, Webcam/WCController.m:424 */
+"Window" = "ウインドウ";
+
+/* Webcam/WCController.m:391 */
+"About Webcam" = "Web カメラについて";
+
+/* Webcam/WCController.m:396, Webcam/WCController.m:812 */
+"Take Photo" = "写真を撮る";
+
+/* Webcam/WCController.m:400, Webcam/WCController.m:439 */
+"Open" = "開く";
+
+/* Webcam/WCController.m:403, Webcam/WCController.m:442 */
+"Show in Workspace" = "Workspace で表示";
+
+/* Webcam/WCController.m:409 */
+"Mirror Image" = "左右反転";
+
+/* Webcam/WCController.m:415 */
+"Save Photos as PNG" = "写真を PNG で保存";
+
+/* Webcam/WCController.m:418 */
+"Save Photos as JPEG" = "写真を JPEG で保存";
+
+/* Webcam/WCController.m:425 */
+"Minimize" = "最小化";
+
+/* Webcam/WCController.m:428 */
+"Close" = "閉じる";
+
+/* Webcam/WCController.m:433 */
+"Hide" = "隠す";
+
+/* Webcam/WCController.m:434 */
+"Quit" = "終了";
+
+/* Webcam/WCController.m:524, Webcam/WCController.m:909 */
+"Photo" = "写真";
+
+/* Webcam/WCController.m:525, Webcam/WCController.m:945 */
+"Video" = "ビデオ";
+
+/* Webcam/WCController.m:546 */
+"Countdown" = "カウントダウン";
+
+/* Webcam/WCController.m:560 */
+"Looking for cameras…" = "カメラを探しています...";
+
+/* Webcam/WCController.m:647, Webcam/WCController.m:696 */
+"No camera" = "カメラなし";
+
+/* Webcam/WCController.m:688 */
+"No camera is connected" = "カメラが接続されていません";
+
+/* Webcam/WCController.m:689 */
+"Webcam — Test Pattern" = "Web カメラ — テストパターン";
+
+/* Webcam/WCController.m:691 */
+"Test Pattern — %@" = "テストパターン — %@";
+
+/* Webcam/WCController.m:717 */
+"Can't use “%@”: %@" = "「%1$@」を使えません: %2$@";
+
+/* Webcam/WCController.m:722 */
+"Starting the camera…" = "カメラを起動中...";
+
+/* Webcam/WCController.m:789 */
+"The recording stopped: %@" = "録画が停止しました: %@";
+
+/* Webcam/WCController.m:809 */
+"Stop Recording" = "録画を停止";
+
+/* Webcam/WCController.m:811 */
+"Record Video" = "ビデオを録画";
+
+/* Webcam/WCController.m:873 */
+"%Y-%m-%d at %H.%M.%S" = "%Y-%m-%d %H.%M.%S";
+
+/* Webcam/WCController.m:901 */
+"The photo couldn't be saved: there's no folder for photos, and one can't be made." = "写真を保存できませんでした: 写真用のフォルダがなく、作成もできません。";
+
+/* Webcam/WCController.m:921 */
+"The photo couldn't be saved to “%@”: %@" = "写真を「%1$@」に保存できませんでした: %2$@";
+
+/* Webcam/WCController.m:940 */
+"Recording couldn't start: there's no folder for videos, and one can't be made." = "録画を開始できませんでした: ビデオ用のフォルダがなく、作成もできません。";
+
+/* Webcam/WCController.m:953 */
+"Recording couldn't start in “%@”: %@" = "「%1$@」で録画を開始できませんでした: %2$@";
+
+/* Webcam/WCController.m:974 */
+"The recording “%@” couldn't be finished: %@" = "録画「%1$@」を完了できませんでした: %2$@";
+
+/* Webcam/WCStripView.m:164 */
+"Photos and videos you take show here." = "撮影した写真とビデオがここに表示されます。";

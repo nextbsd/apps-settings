@@ -219,7 +219,7 @@ DSParseTime (NSString *text)
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Displays"];
+  [window setTitle:NSLocalizedString(@"Displays", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"Displays"];
 
@@ -278,7 +278,7 @@ DSParseTime (NSString *text)
   selectedID = displayID;
   if (display != nil)
     [self report:[connection setOrigin:origin forDisplay:display]
-            what:@"move the display"];
+            what:NSLocalizedString(@"move the display", nil)];
   [self reload];
 }
 
@@ -289,7 +289,7 @@ DSParseTime (NSString *text)
 
   if (display != nil)
     [self report:[connection setMainDisplay:display]
-            what:@"make it the main display"];
+            what:NSLocalizedString(@"make it the main display", nil)];
   [self reload];
 }
 
@@ -302,7 +302,7 @@ DSParseTime (NSString *text)
   sawPending = NO;
   /* ENOENT: nothing was pending any more. */
   if (e != ENOENT)
-    [self report:e what:@"keep the settings"];
+    [self report:e what:NSLocalizedString(@"keep the settings", nil)];
   [self reload];
 }
 
@@ -333,9 +333,9 @@ DSParseTime (NSString *text)
   mode = [resolutions objectAtIndex:row];
   title = [mode sizeTitle];
   if ([mode isInterlaced])
-    title = [title stringByAppendingString:@" (interlaced)"];
+    title = [title stringByAppendingString:NSLocalizedString(@" (interlaced)", nil)];
   if ([mode isDefault])
-    title = [title stringByAppendingString:@" (default)"];
+    title = [title stringByAppendingString:NSLocalizedString(@" (default)", nil)];
   return title;
 }
 
@@ -351,24 +351,24 @@ DSParseTime (NSString *text)
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Displays"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Displays", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Displays"
+  [menu addItemWithTitle:NSLocalizedString(@"About Displays", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -477,20 +477,20 @@ DSParseTime (NSString *text)
 
   arrangementView = nil;
   if (![connection isConnected])
-    note = @"WindowServer isn't running. Displays will connect when it starts.";
+    note = NSLocalizedString(@"WindowServer isn't running. Displays will connect when it starts.", nil);
   else if (display == nil)
-    note = @"This WindowServer has no display settings.";
+    note = NSLocalizedString(@"This WindowServer has no display settings.", nil);
 
   if (display != nil && [connection hasDisplayList] && [displays count] > 1)
-    [sections addObject:DSGroup (@"Arrangement",
+    [sections addObject:DSGroup (NSLocalizedString(@"Arrangement", nil),
                                  [self arrangementSection:inner],
                                  DSWindowWidth - 2 * DSMargin)];
   if (display != nil)
-    [sections addObject:DSGroup ([displays count] > 1 ? @"Display" : [display name],
+    [sections addObject:DSGroup ([displays count] > 1 ? NSLocalizedString(@"Display", nil) : [display name],
                                  [self displaySection:display width:inner],
                                  DSWindowWidth - 2 * DSMargin)];
   if ([settings objectForKey:@"NightShift"] != nil)
-    [sections addObject:DSGroup (@"Night Shift",
+    [sections addObject:DSGroup (NSLocalizedString(@"Night Shift", nil),
                                  [self nightShiftSection:inner],
                                  DSWindowWidth - 2 * DSMargin)];
 
@@ -539,8 +539,8 @@ DSParseTime (NSString *text)
   CGFloat y = 0;
 
   help = DSLabel (NSMakeRect (0, y, width, 32),
-                  @"Drag the displays to arrange them. Drag the white menu bar "
-                  @"to another display to make it the main display.",
+                  NSLocalizedString(@"Drag the displays to arrange them. Drag the white menu bar "
+                  @"to another display to make it the main display.", nil),
                   DSSmallFont ());
   [[help cell] setWraps:YES];
   [view addSubview:help];
@@ -558,7 +558,7 @@ DSParseTime (NSString *text)
                           initWithFrame:NSMakeRect (0, y, 220,
                                                     DSSwitchHeight)]);
   [mirror setButtonType:NSSwitchButton];
-  [mirror setTitle:@"Mirror Displays"];
+  [mirror setTitle:NSLocalizedString(@"Mirror Displays", nil)];
   [mirror setState:[self isMirroring] ? NSOnState : NSOffState];
   [mirror setTarget:self];
   [mirror setAction:@selector (toggleMirror:)];
@@ -580,7 +580,7 @@ DSParseTime (NSString *text)
       NSUInteger i;
 
       y += DSRowGap;
-      [view addSubview:DSRowLabel (y, @"Optimize for:")];
+      [view addSubview:DSRowLabel (y, NSLocalizedString(@"Optimize for:", nil))];
       for (i = 0; i < [displays count]; i++)
         {
           DSDisplay *d = [displays objectAtIndex:i];
@@ -625,12 +625,12 @@ DSParseTime (NSString *text)
           initWithFrame:NSMakeRect (DSLabelWidth + 8, y, 260, DSPopupHeight)
               pullsDown:NO]);
 
-      [view addSubview:DSRowLabel (y, @"Settings for:")];
+      [view addSubview:DSRowLabel (y, NSLocalizedString(@"Settings for:", nil))];
       for (i = 0; i < [displays count]; i++)
         {
           DSDisplay *d = [displays objectAtIndex:i];
           [choose addItemWithTitle:[NSString stringWithFormat:@"%@%@", [d name],
-                                             [d isMain] ? @" (main)" : @""]];
+                                             [d isMain] ? NSLocalizedString(@" (main)", nil) : @""]];
           [[choose lastItem] setTag:(NSInteger) [d displayID]];
         }
       [choose selectItemWithTag:(NSInteger) [display displayID]];
@@ -650,27 +650,27 @@ DSParseTime (NSString *text)
   textX = DSIconSize + DSRowGap;
   textW = width - textX;
 
-  panelText = [NSMutableString stringWithFormat:@"%u x %u pixels",
+  panelText = [NSMutableString stringWithFormat:NSLocalizedString(@"%u x %u pixels", nil),
                                [display panelWidth], [display panelHeight]];
   if ([display refreshMHz] > 0)
     [panelText appendFormat:@", %@", DSRefreshTitle ([display refreshMHz])];
   if ([display isBuiltin])
-    [panelText appendString:@", built-in"];
+    [panelText appendString:NSLocalizedString(@", built-in", nil)];
   else if ([[display connector] length] > 0)
     [panelText appendFormat:@", %@", [display connector]];
   if (several)
     {
       DSDisplay *of = [self displayWithID:[display mirrorOf]];
       if ([display isMirror])
-        roleText = [NSString stringWithFormat:@"Mirroring %@",
-                             of != nil ? [of name] : @"another display"];
+        roleText = [NSString stringWithFormat:NSLocalizedString(@"Mirroring %@", nil),
+                             of != nil ? [of name] : NSLocalizedString(@"another display", nil)];
       else
-        roleText = [display isMain] ? @"Main display" : @"Extended display";
+        roleText = [display isMain] ? NSLocalizedString(@"Main display", nil) : NSLocalizedString(@"Extended display", nil);
     }
-  looksText = [NSString stringWithFormat:@"Looks like %.0f x %.0f",
+  looksText = [NSString stringWithFormat:NSLocalizedString(@"Looks like %.0f x %.0f", nil),
                         NSWidth ([display frame]), NSHeight ([display frame])];
   if ([display scale] > 1)
-    looksText = [looksText stringByAppendingFormat:@" (HiDPI, %ux)",
+    looksText = [looksText stringByAppendingFormat:NSLocalizedString(@" (HiDPI, %ux)", nil),
                            [display scale]];
   if (roleText != nil)
     looksText = [NSString stringWithFormat:@"%@. %@", roleText, looksText];
@@ -690,18 +690,18 @@ DSParseTime (NSString *text)
           initWithFrame:NSMakeRect (DSLabelWidth + 8, y, 260, DSPopupHeight)
               pullsDown:NO]);
 
-      [view addSubview:DSRowLabel (y, @"Use as:")];
+      [view addSubview:DSRowLabel (y, NSLocalizedString(@"Use as:", nil))];
       [useAs setAutoenablesItems:NO];
-      [useAs addItemWithTitle:@"Main Display"];
+      [useAs addItemWithTitle:NSLocalizedString(@"Main Display", nil)];
       [[useAs lastItem] setTag:DSUseAsMain];
-      [useAs addItemWithTitle:@"Extended Display"];
+      [useAs addItemWithTitle:NSLocalizedString(@"Extended Display", nil)];
       [[useAs lastItem] setTag:DSUseAsExtended];
       for (i = 0; i < [displays count]; i++)
         {
           DSDisplay *d = [displays objectAtIndex:i];
           if ([d displayID] == [display displayID] || [d isMirror])
             continue;
-          [useAs addItemWithTitle:[NSString stringWithFormat:@"Mirror for %@",
+          [useAs addItemWithTitle:[NSString stringWithFormat:NSLocalizedString(@"Mirror for %@", nil),
                                             [d name]]];
           [[useAs lastItem] setTag:(NSInteger) [d displayID]];
         }
@@ -731,15 +731,15 @@ DSParseTime (NSString *text)
     {
       NSButton *defaultButton;
 
-      [view addSubview:DSLabel (NSMakeRect (0, y, 200, 20), @"Looks like:", bold)];
+      [view addSubview:DSLabel (NSMakeRect (0, y, 200, 20), NSLocalizedString(@"Looks like:", nil), bold)];
       y += 20 + 8;	/* METRICS_SPACE_8: a heading and its control */
       defaultButton = AUTORELEASE ([[NSButton alloc]
           initWithFrame:NSMakeRect (0, y, 360, DSSwitchHeight)]);
       [defaultButton setButtonType:NSSwitchButton];
       [defaultButton setTitle:defaultSize != nil
-          ? [NSString stringWithFormat:@"Default for display (%@)",
+          ? [NSString stringWithFormat:NSLocalizedString(@"Default for display (%@)", nil),
                       [defaultSize sizeTitle]]
-          : @"Default for display"];
+          : NSLocalizedString(@"Default for display", nil)];
       [defaultButton setState:[display followsDefault] ? NSOnState : NSOffState];
       [defaultButton setTarget:self];
       [defaultButton setAction:@selector (chooseDefault:)];
@@ -815,8 +815,8 @@ DSParseTime (NSString *text)
       [view addSubview:scroll];
       [view addSubview:DSLabel (NSMakeRect (320 + DSRowGap, y,
                                             width - 320 - DSRowGap, 64),
-                                @"The modes the display has, in pixels. "
-                                @"Choosing one runs the display at it.",
+                                NSLocalizedString(@"The modes the display has, in pixels. "
+                                @"Choosing one runs the display at it.", nil),
                                 DSSmallFont ())];
       [[[[view subviews] lastObject] cell] setWraps:YES];
       y += listHeight + DSRowGap;
@@ -853,16 +853,16 @@ DSParseTime (NSString *text)
             {
               NSTextField *mark = DSLabel (
                   NSMakeRect (x, y + DSButtonHeight + 2, buttonWidth, 16),
-                  @"Default", DSSmallFont ());
+                  NSLocalizedString(@"Default", nil), DSSmallFont ());
               [mark setAlignment:NSCenterTextAlignment];
               [view addSubview:mark];
             }
         }
       y += DSButtonHeight + 18;
       NSTextField *larger = DSLabel (NSMakeRect (x0, y, 140, 16),
-                                     @"Larger Text", DSSmallFont ());
+                                     NSLocalizedString(@"Larger Text", nil), DSSmallFont ());
       NSTextField *more = DSLabel (NSMakeRect (x0 + rowWidth - 140, y, 140, 16),
-                                   @"More Space", DSSmallFont ());
+                                   NSLocalizedString(@"More Space", nil), DSSmallFont ());
       [more setAlignment:NSRightTextAlignment];
       [view addSubview:larger];
       [view addSubview:more];
@@ -871,7 +871,7 @@ DSParseTime (NSString *text)
   else if (!listed)
     {
       [view addSubview:DSLabel (NSMakeRect (0, y, width, 20),
-                                @"This display offers no other sizes.", nil)];
+                                NSLocalizedString(@"This display offers no other sizes.", nil), nil)];
       y += 20 + DSRowGap;
     }
 
@@ -885,7 +885,7 @@ DSParseTime (NSString *text)
       unsigned best = 0;
 
       [all setButtonType:NSSwitchButton];
-      [all setTitle:@"Show all resolutions"];
+      [all setTitle:NSLocalizedString(@"Show all resolutions", nil)];
       [all setState:showAll ? NSOnState : NSOffState];
       [all setTarget:self];
       [all setAction:@selector (toggleShowAll:)];
@@ -908,7 +908,7 @@ DSParseTime (NSString *text)
                                [[list reverseObjectEnumerator] allObjects]];
       ASSIGN (refreshRates, list);
 
-      [view addSubview:DSRowLabel (y, @"Refresh rate:")];
+      [view addSubview:DSRowLabel (y, NSLocalizedString(@"Refresh rate:", nil))];
       rates = AUTORELEASE ([[NSPopUpButton alloc]
           initWithFrame:NSMakeRect (DSLabelWidth + 8, y, 160, DSPopupHeight)
               pullsDown:NO]);
@@ -928,7 +928,7 @@ DSParseTime (NSString *text)
       if ([list count] == 0)
         {
           [rates addItemWithTitle:[display refreshMHz] > 0
-                   ? DSRefreshTitle ([display refreshMHz]) : @"Unknown"];
+                   ? DSRefreshTitle ([display refreshMHz]) : NSLocalizedString(@"Unknown", nil)];
           [rates setEnabled:NO];
         }
       else
@@ -963,19 +963,19 @@ DSParseTime (NSString *text)
     kelvin = DSDefaultWarmth;
 
   [view addSubview:DSLabel (NSMakeRect (0, y, width, 32),
-      @"Night Shift warms the colours of every display, which may be easier "
-      @"on the eyes at night.", DSSmallFont ())];
+      NSLocalizedString(@"Night Shift warms the colours of every display, which may be easier "
+      @"on the eyes at night.", nil), DSSmallFont ())];
   [[[[view subviews] lastObject] cell] setWraps:YES];
   y += 36;
 
-  [view addSubview:DSRowLabel (y, @"Night Shift:")];
+  [view addSubview:DSRowLabel (y, NSLocalizedString(@"Night Shift:", nil))];
   popup = AUTORELEASE ([[NSPopUpButton alloc]
       initWithFrame:NSMakeRect (x, y, 180, DSPopupHeight) pullsDown:NO]);
-  [popup addItemWithTitle:@"Off"];
+  [popup addItemWithTitle:NSLocalizedString(@"Off", nil)];
   [[popup lastItem] setRepresentedObject:@"Off"];
-  [popup addItemWithTitle:@"On"];
+  [popup addItemWithTitle:NSLocalizedString(@"On", nil)];
   [[popup lastItem] setRepresentedObject:@"On"];
-  [popup addItemWithTitle:@"Scheduled"];
+  [popup addItemWithTitle:NSLocalizedString(@"Scheduled", nil)];
   [[popup lastItem] setRepresentedObject:@"Schedule"];
   if ([mode caseInsensitiveCompare:@"On"] == NSOrderedSame)
     [popup selectItemAtIndex:1];
@@ -996,7 +996,7 @@ DSParseTime (NSString *text)
       NSString *to = [ends count] == 2 ? [ends objectAtIndex:1] : @"07:00";
       NSTextField *field;
 
-      [view addSubview:DSRowLabel (y, @"From:")];
+      [view addSubview:DSRowLabel (y, NSLocalizedString(@"From:", nil))];
       field = AUTORELEASE ([[NSTextField alloc]
                              initWithFrame:NSMakeRect (x, y, 64, DSPopupHeight)]);
       [field setStringValue:from];
@@ -1004,7 +1004,8 @@ DSParseTime (NSString *text)
       [field setTarget:self];
       [field setAction:@selector (setScheduleFrom:)];
       [view addSubview:field];
-      [view addSubview:DSLabel (NSMakeRect (x + 72, y + 1, 24, 20), @"to", nil)];
+      [view addSubview:DSLabel (NSMakeRect (x + 72, y + 1, 24, 20),
+                                NSLocalizedString(@"to", @"Night Shift: From 22:00 to 07:00"), nil)];
       field = AUTORELEASE ([[NSTextField alloc]
                              initWithFrame:NSMakeRect (x + 100, y, 64, DSPopupHeight)]);
       [field setStringValue:to];
@@ -1013,12 +1014,12 @@ DSParseTime (NSString *text)
       [field setAction:@selector (setScheduleTo:)];
       [view addSubview:field];
       [view addSubview:DSLabel (NSMakeRect (x + 172, y + 1, width - x - 172, 20),
-                                @"24-hour time", DSSmallFont ())];
+                                NSLocalizedString(@"24-hour time", nil), DSSmallFont ())];
       y += DSPopupHeight + DSRowGap;
     }
 
   /* Less Warm at the left: the slider runs the other way from kelvin. */
-  [view addSubview:DSRowLabel (y, @"Colour temperature:")];
+  [view addSubview:DSRowLabel (y, NSLocalizedString(@"Colour temperature:", nil))];
   slider = AUTORELEASE ([[NSSlider alloc]
                           initWithFrame:NSMakeRect (x, y + 1, 300, 20)]);
   [slider setMinValue:DSWarmest];
@@ -1029,8 +1030,8 @@ DSParseTime (NSString *text)
   [slider setAction:@selector (setWarmth:)];
   [view addSubview:slider];
   y += 22;
-  less = DSLabel (NSMakeRect (x, y, 100, 16), @"Less Warm", DSSmallFont ());
-  more = DSLabel (NSMakeRect (x + 200, y, 100, 16), @"More Warm", DSSmallFont ());
+  less = DSLabel (NSMakeRect (x, y, 100, 16), NSLocalizedString(@"Less Warm", nil), DSSmallFont ());
+  more = DSLabel (NSMakeRect (x + 200, y, 100, 16), NSLocalizedString(@"More Warm", nil), DSSmallFont ());
   [more setAlignment:NSRightTextAlignment];
   [view addSubview:less];
   [view addSubview:more];
@@ -1085,16 +1086,16 @@ DSParseTime (NSString *text)
   if (error == 0)
     return YES;
   if (error == EPERM)
-    why = @"Only the user logged in at the display can change it.";
+    why = NSLocalizedString(@"Only the user logged in at the display can change it.", nil);
   else if (error == EINVAL)
-    why = [NSString stringWithFormat:@"The display can't do that, so Displays "
-                    @"couldn't %@.", what];
+    why = [NSString stringWithFormat:NSLocalizedString(@"The display can't do that, so Displays "
+                    @"couldn't %@.", nil), what];
   else if (error == ENOENT)
-    why = @"The display was disconnected.";
+    why = NSLocalizedString(@"The display was disconnected.", nil);
   else
-    why = [NSString stringWithFormat:@"WindowServer couldn't %@ (%s).", what,
+    why = [NSString stringWithFormat:NSLocalizedString(@"WindowServer couldn't %@ (%s).", nil), what,
                     strerror (error)];
-  NSRunAlertPanel (@"Displays", @"%@", @"OK", nil, nil, why);
+  NSRunAlertPanel (NSLocalizedString(@"Displays", nil), @"%@", @"OK", nil, nil, why);
   return NO;
 }
 
@@ -1118,7 +1119,7 @@ DSParseTime (NSString *text)
   e = [connection setLooksLike:[sizes objectAtIndex:i]
                     forDisplay:display
                        confirm:YES];
-  if ([self report:e what:@"change the size"])
+  if ([self report:e what:NSLocalizedString(@"change the size", nil)])
     {
       if ([connection hasDisplayList])
         [self startConfirming];
@@ -1146,7 +1147,7 @@ DSParseTime (NSString *text)
   e = [connection setLooksLike:(toDefault ? nil : current)
                     forDisplay:display
                        confirm:confirm];
-  if ([self report:e what:@"change the size"])
+  if ([self report:e what:NSLocalizedString(@"change the size", nil)])
     {
       if (![connection hasDisplayList])
         [self performSelector:@selector (settle) withObject:nil afterDelay:1.0];
@@ -1194,7 +1195,7 @@ DSParseTime (NSString *text)
                                      height:[mode height]
                                  refreshMHz:refresh
                                  forDisplay:display]
-              what:@"change the resolution"])
+              what:NSLocalizedString(@"change the resolution", nil)])
     [self startConfirming];
   [self reload];
 }
@@ -1214,7 +1215,7 @@ DSParseTime (NSString *text)
                                      height:[display panelHeight]
                                  refreshMHz:mhz
                                  forDisplay:display]
-              what:@"change the refresh rate"])
+              what:NSLocalizedString(@"change the refresh rate", nil)])
     [self startConfirming];
   [self reload];
 }
@@ -1230,7 +1231,7 @@ DSParseTime (NSString *text)
   if (tag == DSUseAsMain)
     {
       [self report:[connection setMainDisplay:display]
-              what:@"make it the main display"];
+              what:NSLocalizedString(@"make it the main display", nil)];
       [self reload];
       return;
     }
@@ -1240,7 +1241,7 @@ DSParseTime (NSString *text)
     return;
   e = [connection setMirrorOf:(unsigned) tag forDisplay:display];
   if ([self report:e what:(tag == DSUseAsExtended
-                           ? @"stop mirroring" : @"mirror the display")])
+                           ? NSLocalizedString(@"stop mirroring", nil) : NSLocalizedString(@"mirror the display", nil))])
     [self startConfirming];
   [self reload];
 }
@@ -1270,7 +1271,7 @@ DSParseTime (NSString *text)
       if (err == 0)
         changed = YES;
     }
-  [self report:err what:(on ? @"mirror the displays" : @"stop mirroring")];
+  [self report:err what:(on ? NSLocalizedString(@"mirror the displays", nil) : NSLocalizedString(@"stop mirroring", nil))];
   if (changed)
     [self startConfirming];
   [self reload];
@@ -1287,7 +1288,7 @@ DSParseTime (NSString *text)
   if (main == nil || target == [main displayID])
     return;
   err = [connection setMirrorOf:target forDisplay:main];
-  [self report:err what:@"change which display the picture is made for"];
+  [self report:err what:NSLocalizedString(@"change which display the picture is made for", nil)];
   if (err == 0)
     [self startConfirming];
   [self reload];
@@ -1298,7 +1299,7 @@ DSParseTime (NSString *text)
   NSString *value = [[sender selectedItem] representedObject];
 
   [self report:[connection setSetting:@"NightShift" value:value]
-          what:@"change Night Shift"];
+          what:NSLocalizedString(@"change Night Shift", nil)];
   /* A schedule needs its times; give it the default ones if it has
      none. */
   if ([value isEqual:@"Schedule"]
@@ -1331,7 +1332,7 @@ DSParseTime (NSString *text)
   [self report:[connection setSetting:@"NightShiftSchedule"
                                 value:[NSString stringWithFormat:@"%@-%@",
                                                 from, to]]
-          what:@"change Night Shift's schedule"];
+          what:NSLocalizedString(@"change Night Shift's schedule", nil)];
   [self reload];
 }
 
@@ -1353,7 +1354,7 @@ DSParseTime (NSString *text)
   kelvin = (kelvin + 50) / 100 * 100;
   [self report:[connection setSetting:@"NightShiftTemperature"
                                 value:[NSString stringWithFormat:@"%d", kelvin]]
-          what:@"change the colour temperature"];
+          what:NSLocalizedString(@"change the colour temperature", nil)];
   [self reload];
 }
 

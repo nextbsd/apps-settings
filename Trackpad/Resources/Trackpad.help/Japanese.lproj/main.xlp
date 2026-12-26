@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trackpad Help, in Japanese: same ids and links as ../main.xlp. The
+     format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>トラックパッド ヘルプ</title>
+</header>
+
+<chapter id="trackpad" name="トラックパッドの設定" keywords="touchpad laptop defaults revert タッチパッド ノートパソコン デフォルト 元に戻す">
+<p>トラックパッドでは、ノートパソコンのトラックパッドでのクリック、ドラッグ、スクロールのしかたを設定します。ウインドウの上には、トラックパッドの名前が表示されます。</p>
+
+<img src="trackpad-window.png" width="560"/>
+
+<p>変更は、チェックボックスをクリックしたりスライダから指を離したりすると、すぐに有効になります。保存の操作はいりません。設定はトラックパッドが保存し、ログインするたびに戻ります。</p>
+
+<ul>
+  <li><b>デフォルト</b>は、すべての設定を NextBSD の初めの設定に戻します。</li>
+  <li><b>元に戻す</b>は、トラックパッドを開いたときの設定に戻します。</li>
+</ul>
+
+<related>
+  <ref id="pointing">ポイントとクリック</ref>
+  <ref id="scrolling">スクロールとジェスチャ</ref>
+</related>
+</chapter>
+
+<chapter id="pointing" name="ポイントとクリック" keywords="tap click drag secondary right click tracking speed three finger タップ クリック ドラッグ 副ボタン 右クリック 軌跡 速さ 3 本指">
+<p><b>ポイントとクリック</b>の設定:</p>
+<ul>
+  <li><b>タップでクリック</b>: トラックパッドを押し込む代わりに、1 本指でタップするとクリック、2 本指でタップすると副ボタンのクリック (右クリック) になります。</li>
+  <li><b>タップでドラッグ</b> (タップでクリックがオンのとき): タップしたあと、指を下ろしたままにするとドラッグします。</li>
+  <li><b>3 本指でドラッグ</b>: クリックせずに 3 本指でウインドウをドラッグしたり、テキストを選択したりします。このとき、3 本指のスワイプは 4 本指になります。</li>
+  <li><b>副ボタンのクリック</b>: 2 本指でクリック、右下隅をクリック、またはオフ。</li>
+  <li><b>軌跡の速さ</b>: 指を動かしたときにポインタが動く距離。遅くから速くまで。</li>
+</ul>
+<related>
+  <ref id="scrolling">スクロールとジェスチャ</ref>
+</related>
+</chapter>
+
+<chapter id="scrolling" name="スクロールとジェスチャ" keywords="scroll natural momentum speed swipe gestures windows スクロール ナチュラル 慣性 速度 スワイプ ジェスチャ ウインドウ">
+<p><b>スクロールとズーム</b>の設定:</p>
+<ul>
+  <li><b>ナチュラルスクロール</b>: 内容が指の動きに合わせて動きます。マウスのスクロール方向にもなります。</li>
+  <li><b>慣性スクロール</b>: 指を離したあとも、しばらくスクロールが続きます。</li>
+  <li><b>スクロールの速度</b>: 遅くから速くまで。マウスのスクロールの速度にもなります。</li>
+</ul>
+<note>ピンチでズームとスマートズームはまだ使えません。</note>
+
+<h2>スワイプ</h2>
+<table>
+  <tr><td><b>すべてのウインドウ</b></td><td>3 本指で上にスワイプ</td></tr>
+  <tr><td><b>アプリのウインドウ</b></td><td>3 本指で下にスワイプ</td></tr>
+</table>
+<p>スワイプは常にオンです。3 本指でドラッグがオンのときは、4 本指になります。ワークスペース間のスワイプはまだ使えません。</p>
+<related>
+  <ref id="pointing">ポイントとクリック</ref>
+</related>
+</chapter>
+
+<chapter id="trackpad-problems" name="うまくいかないとき" keywords="problem no trackpad found windowserver error 問題 トラックパッドが見つかりません エラー">
+<ul>
+  <li><b>トラックパッドが見つかりません</b>: コンピュータにトラックパッドがないか、接続されていません。接続されるとすぐに設定が表示されます。</li>
+  <li><b>WindowServer が動いていません</b>: 画面を受け持つサーバがありません。WindowServer が起動すると、トラックパッドは自動的に接続します。</li>
+  <li><b>この WindowServer ではトラックパッドの設定を変更できません</b>: 動いている WindowServer がトラックパッドより古く、これらの設定を受け付けません。</li>
+  <li><b>ディスプレイの前でログインしているユーザだけが変更できます</b>: トラックパッドの設定は画面を使っている人のものなので、ほかのアカウントからは変えられません。</li>
+</ul>
+<p>変更が拒否されたときは、トラックパッドがその理由を表示し、ウインドウには実際の設定が表示されます。</p>
+</chapter>
+</document>

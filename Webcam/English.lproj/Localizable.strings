@@ -1,0 +1,107 @@
+/* Webcam/WCController.m:333, Webcam/WCController.m:385, Webcam/WCController.m:466, Webcam/WCController.m:689, Webcam/WCController.m:697, Webcam/WCController.m:787, Webcam/WCController.m:900, Webcam/WCController.m:919, Webcam/WCController.m:939, Webcam/WCController.m:951, Webcam/WCController.m:972 */
+"Webcam" = "Webcam";
+
+/* Webcam/WCController.m:335 */
+"No app is set to open “%@”." = "No app is set to open “%@”.";
+
+/* Webcam/WCController.m:386, Webcam/WCController.m:395, Webcam/WCController.m:438 */
+"Capture" = "Capture";
+
+/* Webcam/WCController.m:387, Webcam/WCController.m:408 */
+"Options" = "Options";
+
+/* Webcam/WCController.m:388, Webcam/WCController.m:424 */
+"Window" = "Window";
+
+/* Webcam/WCController.m:391 */
+"About Webcam" = "About Webcam";
+
+/* Webcam/WCController.m:396, Webcam/WCController.m:812 */
+"Take Photo" = "Take Photo";
+
+/* Webcam/WCController.m:400, Webcam/WCController.m:439 */
+"Open" = "Open";
+
+/* Webcam/WCController.m:403, Webcam/WCController.m:442 */
+"Show in Workspace" = "Show in Workspace";
+
+/* Webcam/WCController.m:409 */
+"Mirror Image" = "Mirror Image";
+
+/* Webcam/WCController.m:415 */
+"Save Photos as PNG" = "Save Photos as PNG";
+
+/* Webcam/WCController.m:418 */
+"Save Photos as JPEG" = "Save Photos as JPEG";
+
+/* Webcam/WCController.m:425 */
+"Minimize" = "Minimize";
+
+/* Webcam/WCController.m:428 */
+"Close" = "Close";
+
+/* Webcam/WCController.m:433 */
+"Hide" = "Hide";
+
+/* Webcam/WCController.m:434 */
+"Quit" = "Quit";
+
+/* Webcam/WCController.m:524, Webcam/WCController.m:909 */
+"Photo" = "Photo";
+
+/* Webcam/WCController.m:525, Webcam/WCController.m:945 */
+"Video" = "Video";
+
+/* Webcam/WCController.m:546 */
+"Countdown" = "Countdown";
+
+/* Webcam/WCController.m:560 */
+"Looking for cameras…" = "Looking for cameras…";
+
+/* Webcam/WCController.m:647, Webcam/WCController.m:696 */
+"No camera" = "No camera";
+
+/* Webcam/WCController.m:688 */
+"No camera is connected" = "No camera is connected";
+
+/* Webcam/WCController.m:689 */
+"Webcam — Test Pattern" = "Webcam — Test Pattern";
+
+/* Webcam/WCController.m:691 */
+"Test Pattern — %@" = "Test Pattern — %@";
+
+/* Webcam/WCController.m:717 */
+"Can't use “%@”: %@" = "Can't use “%@”: %@";
+
+/* Webcam/WCController.m:722 */
+"Starting the camera…" = "Starting the camera…";
+
+/* Webcam/WCController.m:789 */
+"The recording stopped: %@" = "The recording stopped: %@";
+
+/* Webcam/WCController.m:809 */
+"Stop Recording" = "Stop Recording";
+
+/* Webcam/WCController.m:811 */
+"Record Video" = "Record Video";
+
+/* Webcam/WCController.m:873 */
+"%Y-%m-%d at %H.%M.%S" = "%Y-%m-%d at %H.%M.%S";
+
+/* Webcam/WCController.m:901 */
+"The photo couldn't be saved: there's no folder for photos, and one can't be made." = "The photo couldn't be saved: there's no folder for photos, and one can't be made.";
+
+/* Webcam/WCController.m:921 */
+"The photo couldn't be saved to “%@”: %@" = "The photo couldn't be saved to “%@”: %@";
+
+/* Webcam/WCController.m:940 */
+"Recording couldn't start: there's no folder for videos, and one can't be made." = "Recording couldn't start: there's no folder for videos, and one can't be made.";
+
+/* Webcam/WCController.m:953 */
+"Recording couldn't start in “%@”: %@" = "Recording couldn't start in “%@”: %@";
+
+/* Webcam/WCController.m:974 */
+"The recording “%@” couldn't be finished: %@" = "The recording “%@” couldn't be finished: %@";
+
+/* Webcam/WCStripView.m:164 */
+"Photos and videos you take show here." = "Photos and videos you take show here.";

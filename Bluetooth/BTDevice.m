@@ -15,31 +15,31 @@ BTClassKind (int cod)
 
   switch (major)
     {
-    case 0x01: return @"Computer";
-    case 0x02: return @"Phone";
-    case 0x03: return @"Network";
+    case 0x01: return NSLocalizedString(@"Computer", nil);
+    case 0x02: return NSLocalizedString(@"Phone", nil);
+    case 0x03: return NSLocalizedString(@"Network", nil);
     case 0x04:
       switch (minor)
         {
-        case 0x01: return @"Headset";
-        case 0x02: return @"Hands-free";
-        case 0x05: return @"Speaker";
-        case 0x06: return @"Headphones";
-        case 0x0a: return @"Hi-Fi Audio";
-        default: return @"Audio";
+        case 0x01: return NSLocalizedString(@"Headset", nil);
+        case 0x02: return NSLocalizedString(@"Hands-free", nil);
+        case 0x05: return NSLocalizedString(@"Speaker", nil);
+        case 0x06: return NSLocalizedString(@"Headphones", nil);
+        case 0x0a: return NSLocalizedString(@"Hi-Fi Audio", nil);
+        default: return NSLocalizedString(@"Audio", nil);
         }
     case 0x05:
       switch (minor & 0x30)
         {
-        case 0x10: return @"Keyboard";
-        case 0x20: return @"Mouse";
-        case 0x30: return @"Keyboard and Mouse";
-        default: return @"Input Device";
+        case 0x10: return NSLocalizedString(@"Keyboard", nil);
+        case 0x20: return NSLocalizedString(@"Mouse", nil);
+        case 0x30: return NSLocalizedString(@"Keyboard and Mouse", nil);
+        default: return NSLocalizedString(@"Input Device", nil);
         }
-    case 0x06: return @"Printer or Camera";
-    case 0x07: return @"Wearable";
-    case 0x08: return @"Toy";
-    case 0x09: return @"Health";
+    case 0x06: return NSLocalizedString(@"Printer or Camera", nil);
+    case 0x07: return NSLocalizedString(@"Wearable", nil);
+    case 0x08: return NSLocalizedString(@"Toy", nil);
+    case 0x09: return NSLocalizedString(@"Health", nil);
     default: return nil;
     }
 }
@@ -53,21 +53,21 @@ BTAppearanceKind (int appearance)
 
   switch (cat)
     {
-    case 0x001: return @"Phone";
-    case 0x002: return @"Computer";
-    case 0x003: return @"Watch";
+    case 0x001: return NSLocalizedString(@"Phone", nil);
+    case 0x002: return NSLocalizedString(@"Computer", nil);
+    case 0x003: return NSLocalizedString(@"Watch", nil);
     case 0x00f:
       switch (sub)
         {
-        case 0x01: return @"Keyboard";
-        case 0x02: return @"Mouse";
-        case 0x03: return @"Joystick";
-        case 0x04: return @"Gamepad";
-        case 0x05: return @"Tablet";
-        default: return @"Input Device";
+        case 0x01: return NSLocalizedString(@"Keyboard", nil);
+        case 0x02: return NSLocalizedString(@"Mouse", nil);
+        case 0x03: return NSLocalizedString(@"Joystick", nil);
+        case 0x04: return NSLocalizedString(@"Gamepad", nil);
+        case 0x05: return NSLocalizedString(@"Tablet", nil);
+        default: return NSLocalizedString(@"Input Device", nil);
         }
-    case 0x021: return @"Speaker";
-    case 0x025: return @"Headphones";
+    case 0x021: return NSLocalizedString(@"Speaker", nil);
+    case 0x025: return NSLocalizedString(@"Headphones", nil);
     default: return nil;
     }
 }
@@ -134,16 +134,16 @@ BTAppearanceKind (int appearance)
   if (kind == nil)
     {
       if ([_profiles containsObject:@"HFP"])
-        kind = @"Headset";
+        kind = NSLocalizedString(@"Headset", nil);
       else if ([_profiles containsObject:@"A2DPSink"])
-        kind = @"Headphones";
+        kind = NSLocalizedString(@"Headphones", nil);
       else if ([_profiles containsObject:@"HID"]
                || [_profiles containsObject:@"HOGP"])
-        kind = @"Input Device";
+        kind = NSLocalizedString(@"Input Device", nil);
       else if ([_profiles containsObject:@"A2DPSource"])
-        kind = @"Audio Source";
+        kind = NSLocalizedString(@"Audio Source", nil);
       else
-        kind = @"Device";
+        kind = NSLocalizedString(@"Device", nil);
     }
   return kind;
 }
@@ -233,7 +233,7 @@ BTAppearanceKind (int appearance)
 {
   if (_state != BTDeviceConnected || _battery < 0)
     return @"";
-  return [NSString stringWithFormat:[self batteryLow] ? @"%d%% (low)" : @"%d%%",
+  return [NSString stringWithFormat:[self batteryLow] ? NSLocalizedString(@"%d%% (low)", nil) : @"%d%%",
                    _battery];
 }
 
@@ -249,16 +249,16 @@ BTAppearanceKind (int appearance)
     {
     case BTDeviceConnected:
       if (_microphone)
-        return @"Connected, microphone on";
+        return NSLocalizedString(@"Connected, microphone on", nil);
       if (_playing)
-        return @"Connected, audio";
-      return @"Connected";
+        return NSLocalizedString(@"Connected, audio", nil);
+      return NSLocalizedString(@"Connected", nil);
     case BTDeviceConnecting:
-      return @"Connecting...";
+      return NSLocalizedString(@"Connecting...", nil);
     case BTDevicePairing:
-      return @"Pairing...";
+      return NSLocalizedString(@"Pairing...", nil);
     default:
-      return _paired ? @"Not Connected" : @"";
+      return _paired ? NSLocalizedString(@"Not Connected", nil) : @"";
     }
 }
 
@@ -267,12 +267,12 @@ BTAppearanceKind (int appearance)
   if (_rssi == 127)
     return @"";
   if (_rssi >= -55)
-    return @"Strong";
+    return NSLocalizedString(@"Strong", nil);
   if (_rssi >= -70)
-    return @"Good";
+    return NSLocalizedString(@"Good", nil);
   if (_rssi >= -80)
-    return @"Fair";
-  return @"Weak";
+    return NSLocalizedString(@"Fair", nil);
+  return NSLocalizedString(@"Weak", nil);
 }
 
 - (NSString *)detailText
@@ -280,10 +280,10 @@ BTAppearanceKind (int appearance)
   NSMutableString *s = [NSMutableString stringWithString:_address];
 
   if ([_profiles count] > 0)
-    [s appendFormat:@"   Services: %@",
+    [s appendFormat:NSLocalizedString(@"   Services: %@", nil),
        [_profiles componentsJoinedByString:@", "]];
   if (_battery >= 0)
-    [s appendFormat:@"   Battery: %d%%", _battery];
+    [s appendFormat:NSLocalizedString(@"   Battery: %d%%", nil), _battery];
   return s;
 }
 

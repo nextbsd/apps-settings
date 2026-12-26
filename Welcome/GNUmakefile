@@ -13,6 +13,8 @@ endif
 include $(GNUSTEP_MAKEFILES)/common.make
 
 APP_NAME = Welcome
+Welcome_LANGUAGES = English Japanese
+Welcome_LOCALIZED_RESOURCE_FILES = Localizable.strings
 Welcome_OBJC_FILES = main.m WLController.m WLViews.m ../DateTime/DTZones.m
 Welcome_HEADER_FILES = WLController.h WLViews.h
 Welcome_RESOURCE_FILES = Resources/Welcome.png Resources/Preferences.png

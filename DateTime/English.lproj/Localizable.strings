@@ -1,0 +1,212 @@
+/* DateTime/DTController.m:46 */
+"change the date and time settings" = "change the date and time settings";
+
+/* DateTime/DTController.m:147 */
+"%@, UTC%c%02ld:%02ld" = "%@, UTC%c%02ld:%02ld";
+
+/* DateTime/DTController.m:282, DateTime/DTController.m:299, DateTime/DTController.m:409, DateTime/DTController.m:1040, DateTime/DTController.m:1044, DateTime/DTController.m:1103, DateTime/DTController.m:1113 */
+"Date & Time" = "Date & Time";
+
+/* DateTime/DTController.m:303, DateTime/DTController.m:510 */
+"Time Zone" = "Time Zone";
+
+/* DateTime/DTController.m:307 */
+"Clock" = "Clock";
+
+/* DateTime/DTController.m:410, DateTime/DTController.m:418 */
+"Edit" = "Edit";
+
+/* DateTime/DTController.m:411, DateTime/DTController.m:426 */
+"Window" = "Window";
+
+/* DateTime/DTController.m:414 */
+"About Date & Time" = "About Date & Time";
+
+/* DateTime/DTController.m:419 */
+"Cut" = "Cut";
+
+/* DateTime/DTController.m:420 */
+"Copy" = "Copy";
+
+/* DateTime/DTController.m:421 */
+"Paste" = "Paste";
+
+/* DateTime/DTController.m:423 */
+"Select All" = "Select All";
+
+/* DateTime/DTController.m:427 */
+"Minimize" = "Minimize";
+
+/* DateTime/DTController.m:430 */
+"Close" = "Close";
+
+/* DateTime/DTController.m:435 */
+"Hide" = "Hide";
+
+/* DateTime/DTController.m:436 */
+"Quit" = "Quit";
+
+/* DateTime/DTController.m:451 */
+"Set date and time automatically" = "Set date and time automatically";
+
+/* DateTime/DTController.m:456 */
+"Time server:" = "Time server:";
+
+/* DateTime/DTController.m:469 */
+"Date:" = "Date:";
+
+/* DateTime/DTController.m:480 */
+"Time:" = "Time:";
+
+/* DateTime/DTController.m:488 */
+"24-hour, hh:mm:ss" = "24-hour, hh:mm:ss";
+
+/* DateTime/DTController.m:510 */
+"Country" = "Country";
+
+/* DateTime/DTController.m:510 */
+"Region" = "Region";
+
+/* DateTime/DTController.m:573 */
+"Show date and time in Dock" = "Show date and time in Dock";
+
+/* DateTime/DTController.m:579 */
+"Style:" = "Style:";
+
+/* DateTime/DTController.m:584 */
+"Digital" = "Digital";
+
+/* DateTime/DTController.m:585 */
+"Analog" = "Analog";
+
+/* DateTime/DTController.m:593 */
+"Use a 24-hour clock" = "Use a 24-hour clock";
+
+/* DateTime/DTController.m:599 */
+"Show the seconds" = "Show the seconds";
+
+/* DateTime/DTController.m:605 */
+"Show the date" = "Show the date";
+
+/* DateTime/DTController.m:612 */
+"The Dock's clock changes at once. These settings need no password." = "The Dock's clock changes at once. These settings need no password.";
+
+/* DateTime/DTController.m:614 */
+"The Dock's clock isn't installed; these settings are kept for when it is." = "The Dock's clock isn't installed; these settings are kept for when it is.";
+
+/* DateTime/DTController.m:637 */
+"Revert" = "Revert";
+
+/* DateTime/DTController.m:648 */
+"Defaults" = "Defaults";
+
+/* DateTime/DTController.m:733 */
+"The date and time are kept right by the time server. Turn that off to set them by hand." = "The date and time are kept right by the time server. Turn that off to set them by hand.";
+
+/* DateTime/DTController.m:737 */
+"Type the date or time and press Return to set the clock." = "Type the date or time and press Return to set the clock.";
+
+/* DateTime/DTController.m:740 */
+"Time zone: %@ (%@)." = "Time zone: %@ (%@).";
+
+/* DateTime/DTController.m:741 */
+"not set" = "not set";
+
+/* DateTime/DTController.m:748 */
+"No time zone has been chosen." = "No time zone has been chosen.";
+
+/* DateTime/DTController.m:1040 */
+"\"%@\" isn't a time server's name or address." = "\"%@\" isn't a time server's name or address.";
+
+/* DateTime/DTController.m:1103 */
+"Type the date as year-month-day (2026-11-18) and the time as hours:minutes:seconds (14:05:00)." = "Type the date as year-month-day (2026-11-18) and the time as hours:minutes:seconds (14:05:00).";
+
+/* DateTime/DTController.m:1113 */
+"There's no %d-%02d-%02d." = "There's no %d-%02d-%02d.";
+
+/* DateTime/DTZones.m:165 */
+"Coordinated Universal Time" = "Coordinated Universal Time";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "Done.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "Only the user at the computer's screen can change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "You aren't allowed to change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "Click the lock to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "The name or password wasn't right.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "That account isn't an administrator's.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "This setting has no rule in SettingsRights.plist.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "That value isn't allowed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "This computer doesn't support that setting.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "The change couldn't be made.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "There's already an account with that name.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "That's the only administrator. Make another account an administrator first.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "That account is logged in at the computer's screen.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "An update is already being checked for, downloaded or installed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "The settings helper (org.nextbsd.SettingsHelper) isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "Allow changes?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%@ wants to %@. Your account (%@) has no password, so none is asked for.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "Allow";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "Cancel";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ wants to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "Enter your password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "Enter an administrator's name and password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "Name:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "Password:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "Unlock";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "The settings helper isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "Only the user at the screen can unlock.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "Click the lock to prevent further changes.";

@@ -250,19 +250,19 @@ ULShortNameProblem (NSString *name)
   unichar first;
 
   if ([name length] == 0)
-    return @"Type a short name for the account.";
+    return NSLocalizedString(@"Type a short name for the account.", nil);
   if ([name length] > ULNameMax)
     return [NSString stringWithFormat:
-                       @"A short name can't be longer than %d characters.",
+                       NSLocalizedString(@"A short name can't be longer than %d characters.", nil),
                      ULNameMax];
   if ([name rangeOfCharacterFromSet:[allowed invertedSet]].location
       != NSNotFound)
-    return @"A short name can only have the letters A to Z, digits, and "
-           @"\".\", \"_\" and \"-\".";
+    return NSLocalizedString(@"A short name can only have the letters A to Z, digits, and "
+           @"\".\", \"_\" and \"-\".", nil);
   first = [name characterAtIndex:0];
   if ((first >= '0' && first <= '9') || first == '-' || first == '.')
-    return @"A short name has to start with a letter.";
+    return NSLocalizedString(@"A short name has to start with a letter.", nil);
   if (first == '_')
-    return @"Names starting with \"_\" are for the system's own accounts.";
+    return NSLocalizedString(@"Names starting with \"_\" are for the system's own accounts.", nil);
   return nil;
 }

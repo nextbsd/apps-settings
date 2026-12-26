@@ -36,7 +36,7 @@
                      - 2 * PRButtonGap)
 
 static NSString *const PRRight = @"org.nextbsd.settings.printers";
-static NSString *const PRReason = @"add and remove printers";
+#define PRReason NSLocalizedString(@"add and remove printers", nil)
 
 /* A helper operation, for -run:. */
 static NSString *const PROpKey = @"op";
@@ -118,13 +118,13 @@ PRJobStateText (int state)
   switch (state)
     {
     case IPP_JSTATE_PROCESSING:
-      return @"Printing";
+      return NSLocalizedString(@"Printing", nil);
     case IPP_JSTATE_HELD:
-      return @"On hold";
+      return NSLocalizedString(@"On hold", nil);
     case IPP_JSTATE_STOPPED:
-      return @"Stopped";
+      return NSLocalizedString(@"Stopped", nil);
     default:
-      return @"Waiting";
+      return NSLocalizedString(@"Waiting", nil);
     }
 }
 
@@ -226,7 +226,7 @@ PRJobStateText (int state)
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Printers"];
+  [window setTitle:NSLocalizedString(@"Printers", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"Printers"];
 
@@ -248,7 +248,7 @@ PRJobStateText (int state)
   /* The default printer, under both. */
   y = PRTopMargin + PRTopHeight + PRGroupGap;
   [content addSubview:PRLabel (NSMakeRect (PRMargin, y + 1, 110, 20),
-                               @"Default printer:", nil)];
+                               NSLocalizedString(@"Default printer:", nil), nil)];
   defaultPopup = AUTORELEASE ([[NSPopUpButton alloc]
                                 initWithFrame:NSMakeRect (PRMargin + 118, y,
                                                           280, PRPopupHeight)
@@ -380,34 +380,34 @@ PRJobStateText (int state)
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Printers"]);
-  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Edit"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Printers", nil)]);
+  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Edit", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Printers"
+  [menu addItemWithTitle:NSLocalizedString(@"About Printers", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
   /* The Add Printer sheet takes typing, so cut, copy and paste. */
-  item = [menu addItemWithTitle:@"Edit" action:NULL keyEquivalent:@""];
-  [edit addItemWithTitle:@"Cut" action:@selector (cut:) keyEquivalent:@"x"];
-  [edit addItemWithTitle:@"Copy" action:@selector (copy:) keyEquivalent:@"c"];
-  [edit addItemWithTitle:@"Paste" action:@selector (paste:)
+  item = [menu addItemWithTitle:NSLocalizedString(@"Edit", nil) action:NULL keyEquivalent:@""];
+  [edit addItemWithTitle:NSLocalizedString(@"Cut", nil) action:@selector (cut:) keyEquivalent:@"x"];
+  [edit addItemWithTitle:NSLocalizedString(@"Copy", nil) action:@selector (copy:) keyEquivalent:@"c"];
+  [edit addItemWithTitle:NSLocalizedString(@"Paste", nil) action:@selector (paste:)
            keyEquivalent:@"v"];
-  [edit addItemWithTitle:@"Select All" action:@selector (selectAll:)
+  [edit addItemWithTitle:NSLocalizedString(@"Select All", nil) action:@selector (selectAll:)
            keyEquivalent:@"a"];
   [menu setSubmenu:edit forItem:item];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -445,7 +445,7 @@ PRJobStateText (int state)
   [column setEditable:NO];
   [printerTable addTableColumn:column];
   column = AUTORELEASE ([[NSTableColumn alloc] initWithIdentifier:@"name"]);
-  [[column headerCell] setStringValue:@"Printers"];
+  [[column headerCell] setStringValue:NSLocalizedString(@"Printers", nil)];
   [column setWidth:inner.width - 20 - 8];
   [column setEditable:NO];
   [printerTable addTableColumn:column];
@@ -485,7 +485,7 @@ PRJobStateText (int state)
   NSScrollView *scroll;
   NSTableColumn *column;
   NSString *const ids[] = { @"title", @"user", @"state" };
-  NSString *const titles[] = { @"Document", @"Owner", @"Status" };
+  NSString *const titles[] = { NSLocalizedString(@"Document", nil), NSLocalizedString(@"Owner", nil), NSLocalizedString(@"Status", nil) };
   const CGFloat share[] = { 0.5, 0.25, 0.25 };
   NSSize inner;
   int i;
@@ -495,24 +495,24 @@ PRJobStateText (int state)
   [view addSubview:nameLabel];
   y += 22 + PRRowGap;
 
-  [view addSubview:PRRowLabel (y, @"Status:")];
+  [view addSubview:PRRowLabel (y, NSLocalizedString(@"Status:", nil))];
   statusField = PRValue (y, width);
   [view addSubview:statusField];
   y += 22;
-  [view addSubview:PRRowLabel (y, @"Location:")];
+  [view addSubview:PRRowLabel (y, NSLocalizedString(@"Location:", nil))];
   locationField = PRValue (y, width);
   [view addSubview:locationField];
   y += 22;
-  [view addSubview:PRRowLabel (y, @"Kind:")];
+  [view addSubview:PRRowLabel (y, NSLocalizedString(@"Kind:", nil))];
   kindField = PRValue (y, width);
   [view addSubview:kindField];
   y += 22;
-  [view addSubview:PRRowLabel (y, @"Address:")];
+  [view addSubview:PRRowLabel (y, NSLocalizedString(@"Address:", nil))];
   addressField = PRValue (y, width);
   [addressField setFont:PRSmallFont ()];
   [view addSubview:addressField];
   y += 22;
-  [view addSubview:PRRowLabel (y, @"Queue:")];
+  [view addSubview:PRRowLabel (y, NSLocalizedString(@"Queue:", nil))];
   queueField = PRValue (y, width);
   [view addSubview:queueField];
   y += 22 + 4;
@@ -544,7 +544,7 @@ PRJobStateText (int state)
   [view addSubview:scroll];
   y += 82 + PRGroupGap;
 
-  [view addSubview:PRRowLabel (y, @"Paper size:")];
+  [view addSubview:PRRowLabel (y, NSLocalizedString(@"Paper size:", nil))];
   mediaPopup = AUTORELEASE ([[NSPopUpButton alloc]
                               initWithFrame:NSMakeRect (PRFieldX, y,
                                                         width - PRFieldX,
@@ -554,7 +554,7 @@ PRJobStateText (int state)
   [mediaPopup setAction:@selector (chooseOption:)];
   [view addSubview:mediaPopup];
   y += PRPopupHeight + PRRowGap;
-  [view addSubview:PRRowLabel (y, @"Two-sided:")];
+  [view addSubview:PRRowLabel (y, NSLocalizedString(@"Two-sided:", nil))];
   sidesPopup = AUTORELEASE ([[NSPopUpButton alloc]
                               initWithFrame:NSMakeRect (PRFieldX, y, 200,
                                                         PRPopupHeight)
@@ -564,7 +564,7 @@ PRJobStateText (int state)
   [view addSubview:sidesPopup];
   y += PRPopupHeight + 8;	/* METRICS_SPACE_8: its note */
   [view addSubview:PRLabel (NSMakeRect (PRFieldX, y, width - PRFieldX, 16),
-                            @"Yours alone: no password needed.", PRSmallFont ())];
+                            NSLocalizedString(@"Yours alone: no password needed.", nil), PRSmallFont ())];
   return AUTORELEASE (view);
 }
 
@@ -585,7 +585,7 @@ PRJobStateText (int state)
                                                     PRButtonInset,
                                                     PRButtonWidth,
                                                     PRButtonHeight)]);
-  [revert setTitle:@"Revert"];
+  [revert setTitle:NSLocalizedString(@"Revert", nil)];
   [revert setTarget:self];
   [revert setAction:@selector (revert:)];
   [row addSubview:revert];
@@ -596,7 +596,7 @@ PRJobStateText (int state)
                                                       PRButtonInset,
                                                       PRButtonWidth,
                                                       PRButtonHeight)]);
-  [defaults setTitle:@"Defaults"];
+  [defaults setTitle:NSLocalizedString(@"Defaults", nil)];
   [defaults setTarget:self];
   [defaults setAction:@selector (useDefaults:)];
   [row addSubview:defaults];
@@ -648,7 +648,7 @@ PRJobStateText (int state)
   if ([printers count] == 0
       || ![[printers valueForKey:PRDefault]
             containsObject:[NSNumber numberWithBool:YES]])
-    [defaultPopup addItemWithTitle:@"None"];	/* rather than the first */
+    [defaultPopup addItemWithTitle:NSLocalizedString(@"None", nil)];	/* rather than the first */
   e = [printers objectEnumerator];
   while ((p = [e nextObject]) != nil)
     {
@@ -660,12 +660,12 @@ PRJobStateText (int state)
   [defaultPopup setEnabled:[printers count] > 0];
 
   if (printers == nil)
-    [emptyNote setStringValue:@"The printing system (cupsd) isn't "
+    [emptyNote setStringValue:NSLocalizedString(@"The printing system (cupsd) isn't "
                               @"answering. Is nextbsd-printing-support "
-                              @"installed?"];
+                              @"installed?", nil)];
   else if ([printers count] == 0)
-    [emptyNote setStringValue:@"No printers are set up.\n"
-                              @"Click + to add one."];
+    [emptyNote setStringValue:NSLocalizedString(@"No printers are set up.\n"
+                              @"Click + to add one.", nil)];
   else
     [emptyNote setStringValue:@""];
   [detailView setHidden:selected == nil];
@@ -688,9 +688,9 @@ PRJobStateText (int state)
   [addressField setStringValue:[p objectForKey:PRDeviceURI] != nil
                    ? [p objectForKey:PRDeviceURI] : @""];
   jobs = [[p objectForKey:PRJobs] count];
-  [queueField setStringValue:jobs == 0 ? @"No documents waiting"
-              : jobs == 1 ? @"1 document"
-              : [NSString stringWithFormat:@"%lu documents",
+  [queueField setStringValue:jobs == 0 ? NSLocalizedString(@"No documents waiting", nil)
+              : jobs == 1 ? NSLocalizedString(@"1 document", nil)
+              : [NSString stringWithFormat:NSLocalizedString(@"%lu documents", nil),
                           (unsigned long) jobs]];
   [jobTable reloadData];
 
@@ -720,7 +720,7 @@ PRJobStateText (int state)
         [popup selectItem:[popup lastItem]];
     }
   if ([values count] == 0)
-    [popup addItemWithTitle:@"Not offered"];
+    [popup addItemWithTitle:NSLocalizedString(@"Not offered", nil)];
   [popup setEnabled:[values count] > 1];
 }
 
@@ -789,7 +789,7 @@ PRJobStateText (int state)
   busy = YES;
   [progressNote setStringValue:
       [NSString stringWithFormat:[[op objectForKey:PROpKey] isEqual:PROpAdd]
-                                   ? @"Adding %@…" : @"Removing %@…",
+                                   ? NSLocalizedString(@"Adding %@…", nil) : NSLocalizedString(@"Removing %@…", nil),
                 info]];
   DESTROY (shownState);
   [self reload];
@@ -849,20 +849,20 @@ PRJobStateText (int state)
       return;
     }
   if (status == NBAuthorizationChangeFailed && adding)
-    NSRunAlertPanel (@"Printers", @"%@ couldn't be added. Check that the "
+    NSRunAlertPanel (NSLocalizedString(@"Printers", nil), NSLocalizedString(@"%@ couldn't be added. Check that the "
                      @"printer is on and that it's a driverless (IPP "
                      @"Everywhere or AirPrint) printer; others need "
-                     @"drivers that aren't installed yet.", @"OK", nil, nil,
+                     @"drivers that aren't installed yet.", nil), @"OK", nil, nil,
                      info);
   else if (status == NBAuthorizationChangeFailed)
-    NSRunAlertPanel (@"Printers", @"%@ couldn't be removed.", @"OK", nil, nil,
+    NSRunAlertPanel (NSLocalizedString(@"Printers", nil), NSLocalizedString(@"%@ couldn't be removed.", nil), @"OK", nil, nil,
                      info);
   else if (status == NBAuthorizationUnsupported)
-    NSRunAlertPanel (@"Printers", @"Printing isn't installed on this "
-                     @"computer (nextbsd-printing-support).", @"OK", nil,
+    NSRunAlertPanel (NSLocalizedString(@"Printers", nil), NSLocalizedString(@"Printing isn't installed on this "
+                     @"computer (nextbsd-printing-support).", nil), @"OK", nil,
                      nil);
   else if (status != NBAuthorizationOK)
-    NSRunAlertPanel (@"Printers", @"%@", @"OK", nil, nil,
+    NSRunAlertPanel (NSLocalizedString(@"Printers", nil), @"%@", @"OK", nil, nil,
                      [NBAuthorization messageForStatus:status]);
 
   if (status == NBAuthorizationOK && adding)
@@ -895,8 +895,8 @@ PRJobStateText (int state)
 
   if (p == nil || busy)
     return;
-  if (NSRunAlertPanel (@"Printers", @"Remove %@? Documents waiting for it "
-                       @"are cancelled.", @"Remove", @"Cancel", nil,
+  if (NSRunAlertPanel (NSLocalizedString(@"Printers", nil), NSLocalizedString(@"Remove %@? Documents waiting for it "
+                       @"are cancelled.", nil), NSLocalizedString(@"Remove", nil), NSLocalizedString(@"Cancel", nil), nil,
                        [p objectForKey:PRInfo]) != NSAlertDefaultReturn)
     return;
   [self run:[NSDictionary dictionaryWithObjectsAndKeys:
@@ -912,8 +912,8 @@ PRJobStateText (int state)
   NSString *name = [[defaultPopup selectedItem] representedObject];
 
   if (name != nil && !PRCupsSetDefault (name))
-    NSRunAlertPanel (@"Printers", @"The default printer couldn't be "
-                     @"saved (~/.cups/lpoptions).", @"OK", nil, nil);
+    NSRunAlertPanel (NSLocalizedString(@"Printers", nil), NSLocalizedString(@"The default printer couldn't be "
+                     @"saved (~/.cups/lpoptions).", nil), @"OK", nil, nil);
   DESTROY (shownState);
   [self reload];
 }
@@ -930,8 +930,8 @@ PRJobStateText (int state)
     return;
   if (!PRCupsSetOption (selectedName, option,
                         [value isEqual:byDefault] ? nil : value))
-    NSRunAlertPanel (@"Printers", @"The setting couldn't be saved "
-                     @"(~/.cups/lpoptions).", @"OK", nil, nil);
+    NSRunAlertPanel (NSLocalizedString(@"Printers", nil), NSLocalizedString(@"The setting couldn't be saved "
+                     @"(~/.cups/lpoptions).", nil), @"OK", nil, nil);
   DESTROY (shownState);
   [self reload];
 }

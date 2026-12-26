@@ -1,0 +1,164 @@
+/* Trackpad/TPController.m:237, Trackpad/TPController.m:267, Trackpad/TPController.m:415, Trackpad/TPController.m:606 */
+"Trackpad" = "トラックパッド";
+
+/* Trackpad/TPController.m:268, Trackpad/TPController.m:274 */
+"Window" = "ウインドウ";
+
+/* Trackpad/TPController.m:271 */
+"About Trackpad" = "トラックパッドについて";
+
+/* Trackpad/TPController.m:275 */
+"Minimize" = "最小化";
+
+/* Trackpad/TPController.m:278 */
+"Close" = "閉じる";
+
+/* Trackpad/TPController.m:283 */
+"Hide" = "隠す";
+
+/* Trackpad/TPController.m:284 */
+"Quit" = "終了";
+
+/* Trackpad/TPController.m:334 */
+"WindowServer isn't running. Trackpad will connect when it starts." = "WindowServer が動いていません。起動するとトラックパッドに接続します。";
+
+/* Trackpad/TPController.m:336 */
+"This WindowServer can't change trackpad settings." = "この WindowServer ではトラックパッドの設定を変更できません。";
+
+/* Trackpad/TPController.m:343 */
+"Point & Click" = "ポイントとクリック";
+
+/* Trackpad/TPController.m:345 */
+"Scroll & Zoom" = "スクロールとズーム";
+
+/* Trackpad/TPController.m:347 */
+"More Gestures" = "その他のジェスチャ";
+
+/* Trackpad/TPController.m:410 */
+"No trackpad found" = "トラックパッドが見つかりません";
+
+/* Trackpad/TPController.m:411 */
+"Its settings appear here when a trackpad is connected." = "トラックパッドを接続すると、ここに設定が表示されます。";
+
+/* Trackpad/TPController.m:437 */
+"Tap to click" = "タップでクリック";
+
+/* Trackpad/TPController.m:441 */
+"Tap with one finger to click, two to secondary click." = "1 本指でタップするとクリック、2 本指で副ボタンのクリックになります。";
+
+/* Trackpad/TPController.m:444 */
+"Tap and drag" = "タップでドラッグ";
+
+/* Trackpad/TPController.m:451 */
+"Tap, then keep the finger down to drag." = "タップしたあと、指を下ろしたままにするとドラッグします。";
+
+/* Trackpad/TPController.m:454 */
+"Three-finger drag" = "3 本指でドラッグ";
+
+/* Trackpad/TPController.m:459 */
+"Drag windows and select text with three fingers, without clicking. The three-finger swipes then take four fingers." = "クリックせずに 3 本指でウインドウをドラッグしたり、テキストを選択したりします。3 本指のスワイプは 4 本指になります。";
+
+/* Trackpad/TPController.m:464 */
+"Secondary click:" = "副ボタンのクリック:";
+
+/* Trackpad/TPController.m:469 */
+"Click with two fingers" = "2 本指でクリック";
+
+/* Trackpad/TPController.m:471 */
+"Click in bottom-right corner" = "右下隅をクリック";
+
+/* Trackpad/TPController.m:473 */
+"Off" = "オフ";
+
+/* Trackpad/TPController.m:487 */
+"Tracking speed:" = "軌跡の速さ:";
+
+/* Trackpad/TPController.m:490, Trackpad/TPController.m:522 */
+"Slow" = "遅く";
+
+/* Trackpad/TPController.m:490, Trackpad/TPController.m:522 */
+"Fast" = "速く";
+
+/* Trackpad/TPController.m:503 */
+"Natural scrolling" = "ナチュラルスクロール";
+
+/* Trackpad/TPController.m:508 */
+"Content follows your fingers. This is also the mouse's scroll direction." = "内容が指の動きに合わせて動きます。マウスのスクロール方向にもなります。";
+
+/* Trackpad/TPController.m:512 */
+"Momentum scrolling" = "慣性スクロール";
+
+/* Trackpad/TPController.m:517 */
+"Scrolling carries on for a moment after your fingers lift." = "指を離したあとも、しばらくスクロールが続きます。";
+
+/* Trackpad/TPController.m:521 */
+"Scroll speed:" = "スクロールの速度:";
+
+/* Trackpad/TPController.m:526 */
+"The scroll speed is the mouse's too. Pinch to zoom and smart zoom aren't available yet." = "スクロールの速度はマウスにも適用されます。ピンチでズームとスマートズームはまだ使えません。";
+
+/* Trackpad/TPController.m:539 */
+"four" = "4";
+
+/* Trackpad/TPController.m:539 */
+"three" = "3";
+
+/* Trackpad/TPController.m:542 */
+"All windows:" = "すべてのウインドウ:";
+
+/* Trackpad/TPController.m:545 */
+"Swipe up with %@ fingers" = "%@ 本指で上にスワイプ";
+
+/* Trackpad/TPController.m:548 */
+"App windows:" = "アプリのウインドウ:";
+
+/* Trackpad/TPController.m:551 */
+"Swipe down with %@ fingers" = "%@ 本指で下にスワイプ";
+
+/* Trackpad/TPController.m:555 */
+"These are always on. Swiping between workspaces, and gestures for the desktop and Applications, aren't available yet." = "これらは常にオンです。ワークスペース間のスワイプや、デスクトップとアプリケーションのジェスチャはまだ使えません。";
+
+/* Trackpad/TPController.m:575 */
+"Defaults" = "デフォルト";
+
+/* Trackpad/TPController.m:583 */
+"Revert" = "元に戻す";
+
+/* Trackpad/TPController.m:599 */
+"Only the user logged in at the display can change it." = "変更できるのは、このディスプレイでログインしているユーザだけです。";
+
+/* Trackpad/TPController.m:601 */
+"WindowServer doesn't accept that, so Trackpad couldn't %@." = "WindowServer が受け付けないため、次の操作ができませんでした: %@。";
+
+/* Trackpad/TPController.m:604 */
+"WindowServer couldn't %@ (%s)." = "WindowServer で次の操作ができませんでした: %1$@ (%2$s)。";
+
+/* Trackpad/TPController.m:624 */
+"change tap to click" = "タップでクリックの変更";
+
+/* Trackpad/TPController.m:632 */
+"change tap and drag" = "タップでドラッグの変更";
+
+/* Trackpad/TPController.m:640 */
+"change three-finger drag" = "3 本指ドラッグの変更";
+
+/* Trackpad/TPController.m:648 */
+"change the secondary click" = "副ボタンのクリックの変更";
+
+/* Trackpad/TPController.m:658 */
+"change the tracking speed" = "軌跡の速さの変更";
+
+/* Trackpad/TPController.m:666 */
+"change the scroll direction" = "スクロールの方向の変更";
+
+/* Trackpad/TPController.m:674 */
+"change momentum scrolling" = "慣性スクロールの変更";
+
+/* Trackpad/TPController.m:686 */
+"change the scroll speed" = "スクロールの速度の変更";
+
+/* Trackpad/TPController.m:693 */
+"go back to the defaults" = "デフォルトへの復帰";
+
+/* Trackpad/TPController.m:701 */
+"go back to the earlier settings" = "前の設定への復帰";

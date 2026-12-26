@@ -18,10 +18,12 @@ static NSString *const LRUTF8 = @".UTF-8";
 /* ICU's first-day keyword values, Sunday first, as NSCalendar counts. */
 static NSString *const LRWeekdayKeys[] = { @"sun", @"mon", @"tue", @"wed",
                                            @"thu", @"fri", @"sat" };
-static NSString *const LRWeekdayNames[] = { @"Sunday", @"Monday",
-                                            @"Tuesday", @"Wednesday",
-                                            @"Thursday", @"Friday",
-                                            @"Saturday" };
+/* Marks text that is localized where it is used (extract-strings.py). */
+#define NBMark(s) s
+static NSString *const LRWeekdayNames[] = { NBMark(@"Sunday"), NBMark(@"Monday"),
+                                            NBMark(@"Tuesday"), NBMark(@"Wednesday"),
+                                            NBMark(@"Thursday"), NBMark(@"Friday"),
+                                            NBMark(@"Saturday") };
 
 /* Regional variants offered beside ICU's plain languages, as macOS
    offers them. */
@@ -545,12 +547,12 @@ LRRegionName (id region)
 + (NSString *)nameOfCalendar:(NSString *)calendar
 {
   NSDictionary *names = [NSDictionary dictionaryWithObjectsAndKeys:
-      @"Gregorian", @"gregorian", @"Buddhist", @"buddhist",
-      @"Chinese", @"chinese", @"Coptic", @"coptic",
-      @"Ethiopic", @"ethiopic", @"Hebrew", @"hebrew",
-      @"Indian National", @"indian", @"Islamic", @"islamic",
-      @"Islamic (Civil)", @"islamic-civil", @"Japanese", @"japanese",
-      @"Persian", @"persian", @"Republic of China", @"roc", nil];
+      NSLocalizedString(@"Gregorian", nil), @"gregorian", NSLocalizedString(@"Buddhist", nil), @"buddhist",
+      NSLocalizedString(@"Chinese", nil), @"chinese", NSLocalizedString(@"Coptic", nil), @"coptic",
+      NSLocalizedString(@"Ethiopic", nil), @"ethiopic", NSLocalizedString(@"Hebrew", nil), @"hebrew",
+      NSLocalizedString(@"Indian National", nil), @"indian", NSLocalizedString(@"Islamic", nil), @"islamic",
+      NSLocalizedString(@"Islamic (Civil)", nil), @"islamic-civil", NSLocalizedString(@"Japanese", nil), @"japanese",
+      NSLocalizedString(@"Persian", nil), @"persian", NSLocalizedString(@"Republic of China", nil), @"roc", nil];
   NSString *name = [names objectForKey:calendar];
 
   return name != nil ? name : calendar;
@@ -558,7 +560,7 @@ LRRegionName (id region)
 
 + (NSString *)nameOfWeekday:(NSUInteger)day
 {
-  return day >= 1 && day <= 7 ? LRWeekdayNames[day - 1] : @"";
+  return day >= 1 && day <= 7 ? NSLocalizedString (LRWeekdayNames[day - 1], nil) : @"";
 }
 
 + (NSString *)likelyRegionForLanguage:(NSString *)language
@@ -663,7 +665,7 @@ LRRegionName (id region)
   NSString *base = [locale stringByDeletingPathExtension];
 
   if ([base isEqual:@"C"] || [base isEqual:@"POSIX"])
-    return @"POSIX default";
+    return NSLocalizedString(@"POSIX default", nil);
   return [self nameOfLanguage:base];
 }
 

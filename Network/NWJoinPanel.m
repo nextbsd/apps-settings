@@ -212,7 +212,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
                 styleMask:NSTitledWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [panel setTitle:@"Join a WLAN Network"];
+  [panel setTitle:NSLocalizedString(@"Join a WLAN Network", nil)];
   [panel setLevel:NSModalPanelWindowLevel];
   [panel setReleasedWhenClosed:NO];
   [panel setHidesOnDeactivate:NO];
@@ -232,13 +232,13 @@ SetPasswordShown (NSTextField *field, BOOL shown)
                                  NWPanelTop, NWPanelWidth - NWPanelMargin
                                  - NWIconSize - NWIconGap - NWPanelMargin, 48),
                      fixedNetwork
-                       ? [NSString stringWithFormat:@"The WLAN network "
-                                   @"\"%@\" needs a %@.", ssid,
+                       ? [NSString stringWithFormat:NSLocalizedString(@"The WLAN network "
+                                   @"\"%@\" needs a %@.", nil), ssid,
                                    security == NWJoinEnterprise
-                                     ? @"user name and password"
-                                     : @"password"]
-                       : @"Type the name of the network to join, and its "
-                         @"security.",
+                                     ? NSLocalizedString(@"user name and password", nil)
+                                     : NSLocalizedString(@"password", nil)]
+                       : NSLocalizedString(@"Type the name of the network to join, and its "
+                         @"security.", nil),
                      [NSFont boldSystemFontOfSize:13]);
   [[message cell] setWraps:YES];
   [content addSubview:message];
@@ -250,23 +250,23 @@ SetPasswordShown (NSTextField *field, BOOL shown)
       [ssidField setEditable:NO];
       [ssidField setSelectable:YES];
     }
-  [self addRow:@"Network Name:" views:[NSArray arrayWithObject:ssidField]];
+  [self addRow:NSLocalizedString(@"Network Name:", nil) views:[NSArray arrayWithObject:ssidField]];
 
   securityPopup = AUTORELEASE ([[NSPopUpButton alloc]
                                  initWithFrame:NSMakeRect (0, 0, 240, NWRowHeight)
                                      pullsDown:NO]);
-  [securityPopup addItemWithTitle:@"None"];
-  [securityPopup addItemWithTitle:@"WPA/WPA2/WPA3 Personal"];
-  [securityPopup addItemWithTitle:@"WPA/WPA2 Enterprise"];
+  [securityPopup addItemWithTitle:NSLocalizedString(@"None", nil)];
+  [securityPopup addItemWithTitle:NSLocalizedString(@"WPA/WPA2/WPA3 Personal", nil)];
+  [securityPopup addItemWithTitle:NSLocalizedString(@"WPA/WPA2 Enterprise", nil)];
   [securityPopup selectItemAtIndex:security];
   [securityPopup setEnabled:!fixedNetwork];
   [securityPopup setTarget:self];
   [securityPopup setAction:@selector (changed:)];
-  [self addRow:@"Security:" views:[NSArray arrayWithObject:securityPopup]];
+  [self addRow:NSLocalizedString(@"Security:", nil) views:[NSArray arrayWithObject:securityPopup]];
 
   passphraseField = (NSSecureTextField *)
     [self field:[NSSecureTextField class] width:NWFieldWidth];
-  [self addRow:@"Password:" views:[NSArray arrayWithObject:passphraseField]];
+  [self addRow:NSLocalizedString(@"Password:", nil) views:[NSArray arrayWithObject:passphraseField]];
   [self addRow:@"" views:[NSArray arrayWithObject:
                                [self showButtonFor:passphraseField]]];
 
@@ -277,11 +277,11 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   [[methodPopup lastItem] setTag:NWEAPPEAP];
   [methodPopup addItemWithTitle:@"TTLS"];
   [[methodPopup lastItem] setTag:NWEAPTTLS];
-  [methodPopup addItemWithTitle:@"TLS (certificate)"];
+  [methodPopup addItemWithTitle:NSLocalizedString(@"TLS (certificate)", nil)];
   [[methodPopup lastItem] setTag:NWEAPTLS];
   [methodPopup setTarget:self];
   [methodPopup setAction:@selector (changed:)];
-  [self addRow:@"Authentication:" views:[NSArray arrayWithObject:methodPopup]];
+  [self addRow:NSLocalizedString(@"Authentication:", nil) views:[NSArray arrayWithObject:methodPopup]];
 
   innerPopup = AUTORELEASE ([[NSPopUpButton alloc]
                               initWithFrame:NSMakeRect (0, 0, 200, NWRowHeight)
@@ -289,30 +289,30 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   [innerPopup addItemWithTitle:@"MSCHAPv2"];
   [innerPopup addItemWithTitle:@"PAP"];
   [innerPopup addItemWithTitle:@"CHAP"];
-  [self addRow:@"Inner Authentication:"
+  [self addRow:NSLocalizedString(@"Inner Authentication:", nil)
          views:[NSArray arrayWithObject:innerPopup]];
 
   userField = [self field:[NSTextField class] width:NWFieldWidth];
-  [self addRow:@"User Name:" views:[NSArray arrayWithObject:userField]];
+  [self addRow:NSLocalizedString(@"User Name:", nil) views:[NSArray arrayWithObject:userField]];
   passwordField = (NSSecureTextField *)
     [self field:[NSSecureTextField class] width:NWFieldWidth];
-  [self addRow:@"Password:" views:[NSArray arrayWithObject:passwordField]];
+  [self addRow:NSLocalizedString(@"Password:", nil) views:[NSArray arrayWithObject:passwordField]];
   [self addRow:@"" views:[NSArray arrayWithObject:
                                [self showButtonFor:passwordField]]];
   anonymousField = [self field:[NSTextField class] width:NWFieldWidth];
-  [anonymousField setToolTip:@"Sent before the encrypted tunnel starts, "
+  [anonymousField setToolTip:NSLocalizedString(@"Sent before the encrypted tunnel starts, "
                              @"instead of the user name. Leave it empty "
-                             @"unless the network asks for one."];
-  [self addRow:@"Outer Identity:" views:[NSArray arrayWithObject:anonymousField]];
+                             @"unless the network asks for one.", nil)];
+  [self addRow:NSLocalizedString(@"Outer Identity:", nil) views:[NSArray arrayWithObject:anonymousField]];
   serverField = [self field:[NSTextField class] width:NWFieldWidth];
-  [serverField setToolTip:@"The server's certificate must carry this name, "
-                          @"or a name ending in it."];
-  [self addRow:@"Server Name:" views:[NSArray arrayWithObject:serverField]];
+  [serverField setToolTip:NSLocalizedString(@"The server's certificate must carry this name, "
+                          @"or a name ending in it.", nil)];
+  [self addRow:NSLocalizedString(@"Server Name:", nil) views:[NSArray arrayWithObject:serverField]];
   caField = [self field:[NSTextField class]
                   width:NWFieldWidth - NWChooseWidth - NWSideGap];
-  [caField setToolTip:@"A PEM file, or hash://server/sha256/<hex> to pin "
-                      @"the server's certificate."];
-  [self addRow:@"CA Certificate:"
+  [caField setToolTip:NSLocalizedString(@"A PEM file, or hash://server/sha256/<hex> to pin "
+                      @"the server's certificate.", nil)];
+  [self addRow:NSLocalizedString(@"CA Certificate:", nil)
          views:[NSArray arrayWithObjects:caField,
                         [self chooseButtonFor:caField], nil]];
   noVerifyButton = AUTORELEASE ([[NSButton alloc]
@@ -320,25 +320,25 @@ SetPasswordShown (NSTextField *field, BOOL shown)
                                                             NWFieldWidth,
                                                             NWSwitchHeight)]);
   [noVerifyButton setButtonType:NSSwitchButton];
-  [noVerifyButton setTitle:@"Don't check the server"];
+  [noVerifyButton setTitle:NSLocalizedString(@"Don't check the server", nil)];
   [noVerifyButton setTarget:self];
   [noVerifyButton setAction:@selector (changed:)];
   [self addRow:@"" views:[NSArray arrayWithObject:noVerifyButton]];
   certField = [self field:[NSTextField class]
                     width:NWFieldWidth - NWChooseWidth - NWSideGap];
-  [self addRow:@"Client Certificate:"
+  [self addRow:NSLocalizedString(@"Client Certificate:", nil)
          views:[NSArray arrayWithObjects:certField,
                         [self chooseButtonFor:certField], nil]];
   keyField = [self field:[NSTextField class]
                    width:NWFieldWidth - NWChooseWidth - NWSideGap];
-  [keyField setToolTip:@"PEM or PKCS#12. It must be readable only by "
-                       @"you."];
-  [self addRow:@"Private Key:"
+  [keyField setToolTip:NSLocalizedString(@"PEM or PKCS#12. It must be readable only by "
+                       @"you.", nil)];
+  [self addRow:NSLocalizedString(@"Private Key:", nil)
          views:[NSArray arrayWithObjects:keyField,
                         [self chooseButtonFor:keyField], nil]];
   keyPassphraseField = (NSSecureTextField *)
     [self field:[NSSecureTextField class] width:NWFieldWidth];
-  [self addRow:@"Key Password:"
+  [self addRow:NSLocalizedString(@"Key Password:", nil)
          views:[NSArray arrayWithObject:keyPassphraseField]];
   [self addRow:@"" views:[NSArray arrayWithObject:
                                [self showButtonFor:keyPassphraseField]]];
@@ -346,7 +346,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   joinButton = AUTORELEASE ([[NSButton alloc]
                               initWithFrame:NSMakeRect (0, 0, NWButtonWidth,
                                                         NWButtonHeight)]);
-  [joinButton setTitle:@"Join"];
+  [joinButton setTitle:NSLocalizedString(@"Join", nil)];
   [joinButton setKeyEquivalent:@"\r"];
   [joinButton setTarget:self];
   [joinButton setAction:@selector (join:)];
@@ -356,7 +356,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
                                       initWithFrame:NSMakeRect (0, 0,
                                                                 NWButtonWidth,
                                                                 NWButtonHeight)]);
-    [cancel setTitle:@"Cancel"];
+    [cancel setTitle:NSLocalizedString(@"Cancel", nil)];
     [cancel setKeyEquivalent:@"\e"];
     [cancel setTarget:self];
     [cancel setAction:@selector (cancel:)];
@@ -407,7 +407,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   NSButton *b = AUTORELEASE ([[NSButton alloc]
                                initWithFrame:NSMakeRect (0, 0, NWChooseWidth,
                                                          NWButtonHeight)]);
-  [b setTitle:@"Choose…"];
+  [b setTitle:NSLocalizedString(@"Choose…", nil)];
   [b setTarget:self];
   [b setAction:@selector (choose:)];
   [[b cell] setRepresentedObject:field];
@@ -421,7 +421,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
                                initWithFrame:NSMakeRect (0, 0, NWFieldWidth,
                                                          NWSwitchHeight)]);
   [b setButtonType:NSSwitchButton];
-  [b setTitle:@"Show password"];
+  [b setTitle:NSLocalizedString(@"Show password", nil)];
   [b setState:NSOffState];
   [b setTarget:self];
   [b setAction:@selector (showPassword:)];
@@ -577,28 +577,28 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   NSString *problem = nil;
 
   if ([[ssidField stringValue] length] == 0)
-    problem = @"Type the network's name.";
+    problem = NSLocalizedString(@"Type the network's name.", nil);
   else if ([[ssidField stringValue] lengthOfBytesUsingEncoding:
                                       NSUTF8StringEncoding] > 32)
-    problem = @"A network's name is at most 32 bytes long.";
+    problem = NSLocalizedString(@"A network's name is at most 32 bytes long.", nil);
   else if (security == NWJoinPersonal && (length < 8 || length > 64))
-    problem = @"A WLAN password is 8 to 63 characters long (or 64 "
-              @"hexadecimal digits).";
+    problem = NSLocalizedString(@"A WLAN password is 8 to 63 characters long (or 64 "
+              @"hexadecimal digits).", nil);
   else if (security == NWJoinEnterprise
            && [[userField stringValue] length] == 0)
-    problem = @"Type your user name.";
+    problem = NSLocalizedString(@"Type your user name.", nil);
   else if (security == NWJoinEnterprise && method != NWEAPTLS
            && [[passwordField stringValue] length] == 0)
-    problem = @"Type your password.";
+    problem = NSLocalizedString(@"Type your password.", nil);
   else if (security == NWJoinEnterprise && method == NWEAPTLS
            && [[keyField stringValue] length] == 0)
-    problem = @"Choose your private key.";
+    problem = NSLocalizedString(@"Choose your private key.", nil);
   else if (security == NWJoinEnterprise && [noVerifyButton state] != NSOnState
            && [[serverField stringValue] length] == 0
            && [[caField stringValue] length] == 0)
-    problem = @"Say how to check the network's server: its name or a CA "
+    problem = NSLocalizedString(@"Say how to check the network's server: its name or a CA "
               @"certificate. (Or choose not to check it, which lets anyone "
-              @"who uses the network's name collect your password.)";
+              @"who uses the network's name collect your password.)", nil);
   if (problem != nil)
     {
       [message setStringValue:problem];

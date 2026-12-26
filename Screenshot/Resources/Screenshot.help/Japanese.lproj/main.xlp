@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screenshot Help, in Japanese: same ids and links as ../main.xlp.
+     The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>スクリーンショット ヘルプ</title>
+</header>
+
+<chapter id="screenshot" name="スクリーンショットを撮る" keywords="screenshot picture screen capture print screen keys selection window clipboard スクリーンショット 画面 撮影 キャプチャ キー 選択範囲 ウインドウ クリップボード">
+<p>スクリーンショットでは、画面全体、ウインドウ、画面の一部の画像を撮ったり、画面をムービーとして収録したりできます。キーはどのアプリでも使えます。</p>
+
+<aside>
+  <h2>キーボードで</h2>
+  <table>
+    <tr><td><kbd>⇧⌘3</kbd> または <kbd>Print Screen</kbd></td><td>画面全体をすぐに撮る</td></tr>
+    <tr><td><kbd>⇧⌘4</kbd></td><td>ドラッグして画面の一部を選ぶ</td></tr>
+    <tr><td><kbd>⇧⌘4</kbd> のあと <kbd>Space</kbd></td><td>代わりにウインドウを選ぶ</td></tr>
+    <tr><td><kbd>⇧⌘5</kbd></td><td>スクリーンショットのツールバー</td></tr>
+    <tr><td>どれかと一緒に <kbd>Control</kbd></td><td>保存する代わりに画像をコピー</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>キャンセル</td></tr>
+  </table>
+  <tip>メニューのショートカットには Command キーを使います。PC のキーボードではスタート (Windows) キーです。</tip>
+</aside>
+
+<p><kbd>⇧⌘5</kbd> を押すか、スクリーンショットを開くと、スクリーンショットのツールバーが表示されます。</p>
+
+<img src="screenshot-window.png" width="503"/>
+
+<p><kbd>⇧⌘4</kbd> を押すと画面が暗くなるので、撮りたい部分をドラッグします。代わりにウインドウを選ぶには、<kbd>Space</kbd> を押してからウインドウをクリックします。</p>
+
+<p>画像は、「スクリーンショット 2026-11-27 21.04.07.png」のように日時を名前にした PNG ファイルでデスクトップに保存されます。画面の右下には、数秒間そのサムネールが表示されます。</p>
+<ul>
+  <li>クリックすると画像が開きます。</li>
+  <li>書類やフォルダにドラッグすると、そこに画像が入ります。</li>
+  <li>何もしなくてもかまいません。画像はもう保存されています。</li>
+</ul>
+
+<related>
+  <ref id="toolbar">スクリーンショットのツールバー</ref>
+  <ref id="recording">画面を収録する</ref>
+</related>
+</chapter>
+
+<chapter id="toolbar" name="スクリーンショットのツールバー" keywords="toolbar options timer save to desktop documents clipboard pointer thumbnail ツールバー オプション タイマー 保存先 デスクトップ 書類 クリップボード ポインタ サムネール">
+<p><kbd>⇧⌘5</kbd> を押すか、スクリーンショットを開くと、暗くなった画面の上にツールバーが表示されます。</p>
+
+<p>左から順に、<b>×</b> でツールバーを閉じます。続いて、撮るもの (<b>画面</b>、<b>ウインドウ</b>、<b>選択範囲</b>) か、画面全体や選択範囲の<b>収録</b>を選びます。<b>撮影</b> (または<b>録画</b>) をクリックするか、<kbd>Return</kbd> を押します。</p>
+<p>選択範囲は、中央に大きさが表示された破線の四角形です。ハンドルをドラッグすると大きさが変わり、内側をドラッグすると移動し、それ以外の場所をドラッグすると新しく描き直します。</p>
+
+<h2>オプション</h2>
+<ul>
+  <li><b>保存先</b>: デスクトップ、書類、クリップボード、または選んだ別のフォルダ。</li>
+  <li><b>タイマー</b>: なし、または撮るまでの 5 秒か 10 秒。</li>
+  <li><b>マイク</b>: 収録に使う音声。なしも選べます。</li>
+  <li>画像に<b>ポインタを表示</b>、撮ったあとに<b>サムネールを表示</b>、次回のために<b>最後の選択範囲を記憶</b>。</li>
+  <li><b>スクリーンショット ヘルプ</b>は、ツールバーを閉じてこの本を開きます。</li>
+</ul>
+<p>選んだ設定は次回のために記憶されます。</p>
+<related>
+  <ref id="recording">画面を収録する</ref>
+</related>
+</chapter>
+
+<chapter id="recording" name="画面を収録する" keywords="record recording movie video microphone stop 収録 録画 ムービー ビデオ マイク 停止">
+<ul>
+  <li><kbd>⇧⌘5</kbd> を押し、画面全体か選択範囲の収録を選んで、<b>録画</b>をクリックします。</li>
+  <li>収録中は、Dock (Mac スタイルではメニューバー、Windows スタイルではタスクバー) に、赤い点、時間、停止ボタンが表示されます。停止ボタンをクリックすると終わります。収録中に <kbd>⇧⌘5</kbd> を押しても<b>停止</b>が表示されます。</li>
+  <li>収録したものは、「画面収録 2026-11-27 21.04.07.mov」のような QuickTime ムービーとして、画像と同じ保存先に保存されます。画像の保存先がクリップボードのときは、デスクトップに保存されます。停止すると開きます。</li>
+  <li>音声も収録するには、<b>オプション</b>でマイクを選びます。</li>
+</ul>
+<related>
+  <ref id="toolbar">スクリーンショットのツールバー</ref>
+</related>
+</chapter>
+
+<chapter id="screenshot-problems" name="うまくいかないとき" keywords="problem not allowed couldn't be saved recording 問題 許可 保存できない 収録">
+<ul>
+  <li><b>スクリーンショットには画面収録が許可されていません</b>: 画面を取り込む許可が拒否されました。/System/Applications にインストールされているスクリーンショットは、許可を求める必要がありません。</li>
+  <li><b>スクリーンショットを保存できませんでした</b>: <b>保存先</b>のフォルダに書き込めません。オプションで別のフォルダを選んでください。</li>
+  <li><b>録画を開始できませんでした</b>または<b>録画を保存できませんでした</b>: 理由はメッセージに表示されます。収録プログラムのメッセージは、ホームフォルダの Library/Logs/Screenshot.log にあります。</li>
+</ul>
+<related>
+  <ref id="toolbar">スクリーンショットのツールバー</ref>
+</related>
+</chapter>
+</document>
