@@ -47,7 +47,8 @@ enum {
 enum {
   DSModeCurrent = 0x0001,	/* in use */
   DSModeDefault = 0x0002,	/* the display's default size or
-				   preferred mode */
+				   mode (the boot mode, else the
+				   preferred one) */
   DSModeInterlaced = 0x0004
 };
 

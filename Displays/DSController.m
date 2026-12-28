@@ -1190,6 +1190,20 @@ DSParseTime (NSString *text)
       refresh = [display refreshMHz];
   if ([mode isInterlaced])
     refresh = [mode refreshMHz];
+  /* The default row asks for the display's default (0 x 0), the mode
+     the firmware left it in, else its preferred one, so the choice
+     follows the display instead of pinning a mode. */
+  if ([mode isDefault])
+    {
+      if ([self report:[connection setModeWidth:0
+                                         height:0
+                                     refreshMHz:0
+                                     forDisplay:display]
+                  what:@"change the resolution"])
+        [self startConfirming];
+      [self reload];
+      return;
+    }
   if ([self report:[connection setModeWidth:[mode width]
                                      height:[mode height]
                                  refreshMHz:refresh
