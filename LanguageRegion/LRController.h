@@ -86,6 +86,8 @@
   /* For Revert: as the window opened. */
   id originalLanguages;		/* NSLanguages, or nil */
   id originalLocale;		/* Locale, or nil */
+  id originalBundles;		/* GSAppKitUserBundles, or nil */
+  BOOL changedInput;		/* Japanese input, turned on or off here */
   LRLoginLocale originalLogin;
   NSString *originalSystemLang;
 }

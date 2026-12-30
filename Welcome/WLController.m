@@ -3,6 +3,7 @@
 
 #import "WLController.h"
 #import "WLViews.h"
+#import "NBJapaneseInput.h"
 #import "DTZones.h"
 #import "NBAuthorization.h"
 #import "NBAuthorizationPanel.h"
@@ -24,8 +25,6 @@ static NSString *const WLWindowServerDomain = @"org.nextbsd.WindowServer";
 static NSString *const WLMacKeysOption = @"altwin:swap_alt_win";
 static NSString *const WLWsctl = @"/usr/libexec/WindowServer/wsctl";
 static NSString *const WLWlan = @"/usr/sbin/wlan";
-static NSString *const WLUserBundlesKey = @"GSAppKitUserBundles";
-static NSString *const WLJapaneseInput = @"/System/Library/Bundles/NBInputMethod.bundle";
 
 /* The window: 640 x 448 inside its 22-point title bar, the step list
    176 wide down the left, 24-point margins, buttons 20 high and at
@@ -692,51 +691,21 @@ SetPasswordShown (NSTextField *field, BOOL shown)
     NSLog (@"Welcome: can't write %@: %s", path, strerror (errno));
 }
 
-/* Japanese is typed through an input method, a bundle libs-gui loads into
-   the user's apps when it's in their GSAppKitUserBundles. Choosing 日本語
-   adds it to the user's NSGlobalDomain; another language chosen after
-   going back takes it out again, but only if Welcome put it there. The
-   user's list replaces the system's (GlobalDefaults), so it starts from
-   that one. Nothing changes on a system without the bundle. */
+/* 日本語 turns on the Japanese input method for this user. Another
+   language chosen after going back turns it off again, but only if
+   Welcome turned it on. */
 - (void)setInputMethodFor:(NSString *)language in:(NSMutableDictionary *)global
 {
-  id list = [global objectForKey:WLUserBundlesKey];
-  id system = [[[NSUserDefaults standardUserDefaults]
-                 volatileDomainForName:@"GSConfigDomain"] objectForKey:WLUserBundlesKey];
-  NSMutableArray *bundles;
-  BOOL listed = NO;
-  NSEnumerator *e;
-  id path;
-
-  if (![system isKindOfClass:[NSArray class]])
-    system = [NSArray array];
-  if (![list isKindOfClass:[NSArray class]])
-    list = system;
-  bundles = [NSMutableArray arrayWithArray:list];
-  e = [list objectEnumerator];
-  while ((path = [e nextObject]) != nil)
-    if ([path isKindOfClass:[NSString class]]
-        && [[path lastPathComponent] isEqual:[WLJapaneseInput lastPathComponent]])
-      listed = YES;
-
   if ([language isEqual:@"ja"])
     {
-      if (listed || ![[NSFileManager defaultManager] fileExistsAtPath:WLJapaneseInput])
-        return;
-      [bundles addObject:WLJapaneseInput];
-      addedInputMethod = YES;
+      if (NBSetJapaneseInput (global, YES))
+        addedInputMethod = YES;
     }
-  else
+  else if (addedInputMethod)
     {
-      if (!addedInputMethod)
-        return;
-      [bundles removeObject:WLJapaneseInput];
+      NBSetJapaneseInput (global, NO);
       addedInputMethod = NO;
     }
-  if ([bundles isEqual:system])
-    [global removeObjectForKey:WLUserBundlesKey];
-  else
-    [global setObject:bundles forKey:WLUserBundlesKey];
 }
 
 /* A language brings its own keyboard: 日本語 selects Japanese, so a

@@ -32,6 +32,8 @@ they're translated into; the first is marked <b>Primary</b>.</p>
   always stays.</li>
   <li>To <b>change the order</b>, drag a language up or down.</li>
 </ul>
+<p>Adding Japanese also turns on Japanese input, where it's installed, in
+apps you open from then on. Removing Japanese turns it off.</p>
 <p>Your languages are your own, so no password is needed.</p>
 </chapter>
 

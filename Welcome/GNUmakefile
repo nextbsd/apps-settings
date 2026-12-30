@@ -17,14 +17,16 @@ include $(GNUSTEP_MAKEFILES)/common.make
 APP_NAME = Welcome
 Welcome_LANGUAGES = English Japanese
 Welcome_LOCALIZED_RESOURCE_FILES = Localizable.strings
-Welcome_OBJC_FILES = main.m WLController.m WLViews.m ../DateTime/DTZones.m
+Welcome_OBJC_FILES = main.m WLController.m WLViews.m ../DateTime/DTZones.m \
+	../Shared/NBJapaneseInput.m
 Welcome_C_FILES = ../LanguageRegion/LRLoginConf.c
 Welcome_HEADER_FILES = WLController.h WLViews.h
 Welcome_RESOURCE_FILES = Resources/Welcome.png Resources/Preferences.png
 Welcome_APPLICATION_ICON = Welcome.png
 Welcome_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Welcome_SUBPROJECTS = ../Frameworks/NBSettings
-Welcome_INCLUDE_DIRS = -I../Frameworks/NBSettings -I../DateTime -I../LanguageRegion
+Welcome_INCLUDE_DIRS = -I../Frameworks/NBSettings -I../DateTime -I../LanguageRegion \
+	-I../Shared
 
 SYSTEM_LIBDIR = /usr/lib/system
 ADDITIONAL_LDFLAGS += -L$(SYSTEM_LIBDIR) -Wl,-rpath,$(SYSTEM_LIBDIR)
