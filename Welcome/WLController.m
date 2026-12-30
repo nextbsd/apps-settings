@@ -3,6 +3,7 @@
 
 #import "WLController.h"
 #import "WLViews.h"
+#import "NBJapaneseInput.h"
 #import "DTZones.h"
 #import "NBAuthorization.h"
 #import "NBAuthorizationPanel.h"
@@ -690,6 +691,23 @@ SetPasswordShown (NSTextField *field, BOOL shown)
     NSLog (@"Welcome: can't write %@: %s", path, strerror (errno));
 }
 
+/* 日本語 turns on the Japanese input method for this user. Another
+   language chosen after going back turns it off again, but only if
+   Welcome turned it on. */
+- (void)setInputMethodFor:(NSString *)language in:(NSMutableDictionary *)global
+{
+  if ([language isEqual:@"ja"])
+    {
+      if (NBSetJapaneseInput (global, YES))
+        addedInputMethod = YES;
+    }
+  else if (addedInputMethod)
+    {
+      NBSetJapaneseInput (global, NO);
+      addedInputMethod = NO;
+    }
+}
+
 /* A language brings its own keyboard: 日本語 selects Japanese, so a
    language is the one choice to make. English keeps the keyboard in
    use, US or UK. */
@@ -1166,7 +1184,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
       /* As Language & Region writes them: NSLanguages the language's
          code (Locale.aliases maps "ja" to Japanese.lproj), Locale the
          language in its country, and ~/.login_conf that locale for the
-         terminal. */
+         terminal. Japanese also turns on its input method. */
       NSArray *codes = [NSArray arrayWithObjects:@"en", @"de", @"fr",
           @"es", @"it", @"pt", @"nl", @"sv", @"ja", nil];
       NSArray *regions = [NSArray arrayWithObjects:@"US", @"DE", @"FR",
@@ -1186,6 +1204,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
           [global setObject:[NSArray arrayWithObject:[codes objectAtIndex:i]]
                      forKey:@"NSLanguages"];
           [global setObject:locale forKey:@"Locale"];
+          [self setInputMethodFor:[codes objectAtIndex:i] in:global];
           [defaults setPersistentDomain:global forName:NSGlobalDomain];
           [self writeLoginLocale:locale];
         }

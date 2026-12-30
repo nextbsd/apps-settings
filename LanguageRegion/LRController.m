@@ -5,6 +5,7 @@
 
 #import "LRController.h"
 #import "NBSettingsHelper.h"
+#import "NBJapaneseInput.h"
 #import <GNUstepBase/GNUstep.h>
 
 #include <errno.h>
@@ -158,6 +159,7 @@ LRSetField (char *field, NSString *value)
 - (NSDictionary *)globalDomain;
 - (void)setGlobalValues:(NSDictionary *)values;
 - (void)settingsChanged:(NSNotification *)note;
+- (void)inputFrom:(NSArray *)before to:(NSArray *)after;
 - (LRLoginLocale)loginLocaleFor:(LRLocaleChoice *)aChoice;
 - (void)writeLogin:(LRLoginLocale)value;
 - (void)setLanguages:(NSArray *)list;
@@ -189,6 +191,7 @@ LRSetField (char *field, NSString *value)
   RELEASE (shownState);
   RELEASE (originalLanguages);
   RELEASE (originalLocale);
+  RELEASE (originalBundles);
   RELEASE (originalSystemLang);
   [super dealloc];
 }
@@ -220,6 +223,7 @@ LRSetField (char *field, NSString *value)
   domain = [self globalDomain];
   ASSIGN (originalLanguages, [domain objectForKey:LRLanguagesKey]);
   ASSIGN (originalLocale, [domain objectForKey:LRLocaleKey]);
+  ASSIGN (originalBundles, [domain objectForKey:NBUserBundlesKey]);
   originalLogin = login;
   ASSIGN (originalSystemLang, systemLang);
 
@@ -1087,12 +1091,35 @@ LRSetField (char *field, NSString *value)
   [self reload];
 }
 
+/* Japanese added to the languages turns on its input method, wherever it
+   is in the list, and removed turns it off. Any other change leaves the
+   input method as the user has it. */
+- (void)inputFrom:(NSArray *)before to:(NSArray *)after
+{
+  BOOL on = NBLanguagesHaveJapanese (after);
+  NSMutableDictionary *domain;
+  id bundles;
+
+  if (on == NBLanguagesHaveJapanese (before))
+    return;
+  domain = [NSMutableDictionary dictionaryWithDictionary:[self globalDomain]];
+  if (!NBSetJapaneseInput (domain, on))
+    return;
+  changedInput = YES;
+  bundles = [domain objectForKey:NBUserBundlesKey];
+  [self setGlobalValues:[NSDictionary dictionaryWithObject:
+                             bundles != nil ? bundles : (id) [NSNull null]
+                                                    forKey:NBUserBundlesKey]];
+  NBAnnounceJapaneseInput (on);
+}
+
 /* A new list: written as it is, and the formats follow a new first
    language. */
 - (void)setLanguages:(NSArray *)list
 {
   LRLocaleChoice *newChoice = AUTORELEASE ([choice copy]);
   NSMutableDictionary *values = [NSMutableDictionary dictionary];
+  NSArray *before = AUTORELEASE (RETAIN (languages));
 
   if ([list count] == 0)
     return;
@@ -1101,6 +1128,7 @@ LRSetField (char *field, NSString *value)
   if (!localeSet || ![[newChoice identifier] isEqual:[choice identifier]])
     [values setObject:[newChoice identifier] forKey:LRLocaleKey];
   [self setGlobalValues:values];
+  [self inputFrom:before to:list];
   [self writeLogin:[self loginLocaleFor:choice]];
 }
 
@@ -1193,10 +1221,12 @@ LRSetField (char *field, NSString *value)
 - (void)useDefaults:(id)sender
 {
   LRLoginLocale none;
+  NSArray *before = AUTORELEASE (RETAIN (languages));
 
   [self setGlobalValues:[NSDictionary dictionaryWithObjectsAndKeys:
                                         [NSNull null], LRLanguagesKey,
                                         [NSNull null], LRLocaleKey, nil]];
+  [self inputFrom:before to:languages];
   memset (&none, 0, sizeof (none));
   [self writeLogin:none];
 }
@@ -1212,6 +1242,19 @@ LRSetField (char *field, NSString *value)
                           originalLocale != nil ? originalLocale
                                                 : (id) [NSNull null],
                           LRLocaleKey, nil]];
+  if (changedInput)
+    {
+      NSMutableDictionary *domain;
+
+      [self setGlobalValues:
+              [NSDictionary dictionaryWithObject:
+                  originalBundles != nil ? originalBundles : (id) [NSNull null]
+                                          forKey:NBUserBundlesKey]];
+      /* On if turning it on would change nothing. */
+      domain = [NSMutableDictionary dictionaryWithDictionary:[self globalDomain]];
+      NBAnnounceJapaneseInput (!NBSetJapaneseInput (domain, YES));
+      changedInput = NO;
+    }
   [self writeLogin:originalLogin];
   if (originalSystemLang != nil && ![originalSystemLang isEqual:systemLang]
       && [lockView unlock])

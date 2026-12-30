@@ -21,7 +21,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 
 APP_NAME = LanguageRegion
 LanguageRegion_OBJC_FILES = main.m LRController.m LRLocales.m \
-	LRLanguagePicker.m
+	LRLanguagePicker.m ../Shared/NBJapaneseInput.m
 LanguageRegion_C_FILES = LRLoginConf.c
 LanguageRegion_HEADER_FILES = LRController.h LRLocales.h LRLanguagePicker.h \
 	LRLoginConf.h
@@ -30,7 +30,7 @@ LanguageRegion_APPLICATION_ICON = LanguageRegion.png
 LanguageRegion_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 LanguageRegion_CFLAGS = -Wall -Wextra
 LanguageRegion_SUBPROJECTS = ../Frameworks/NBSettings
-LanguageRegion_INCLUDE_DIRS = -I../Frameworks/NBSettings
+LanguageRegion_INCLUDE_DIRS = -I../Frameworks/NBSettings -I../Shared
 
 # NextBSD's system libraries live in /usr/lib/system: liblaunch and the
 # Mach calls for the helper's client. libutil reads login.conf.
