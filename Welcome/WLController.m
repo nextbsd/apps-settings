@@ -24,6 +24,8 @@ static NSString *const WLWindowServerDomain = @"org.nextbsd.WindowServer";
 static NSString *const WLMacKeysOption = @"altwin:swap_alt_win";
 static NSString *const WLWsctl = @"/usr/libexec/WindowServer/wsctl";
 static NSString *const WLWlan = @"/usr/sbin/wlan";
+static NSString *const WLUserBundlesKey = @"GSAppKitUserBundles";
+static NSString *const WLJapaneseInput = @"/System/Library/Bundles/NBInputMethod.bundle";
 
 /* The window: 640 x 448 inside its 22-point title bar, the step list
    176 wide down the left, 24-point margins, buttons 20 high and at
@@ -690,6 +692,53 @@ SetPasswordShown (NSTextField *field, BOOL shown)
     NSLog (@"Welcome: can't write %@: %s", path, strerror (errno));
 }
 
+/* Japanese is typed through an input method, a bundle libs-gui loads into
+   the user's apps when it's in their GSAppKitUserBundles. Choosing 日本語
+   adds it to the user's NSGlobalDomain; another language chosen after
+   going back takes it out again, but only if Welcome put it there. The
+   user's list replaces the system's (GlobalDefaults), so it starts from
+   that one. Nothing changes on a system without the bundle. */
+- (void)setInputMethodFor:(NSString *)language in:(NSMutableDictionary *)global
+{
+  id list = [global objectForKey:WLUserBundlesKey];
+  id system = [[[NSUserDefaults standardUserDefaults]
+                 volatileDomainForName:@"GSConfigDomain"] objectForKey:WLUserBundlesKey];
+  NSMutableArray *bundles;
+  BOOL listed = NO;
+  NSEnumerator *e;
+  id path;
+
+  if (![system isKindOfClass:[NSArray class]])
+    system = [NSArray array];
+  if (![list isKindOfClass:[NSArray class]])
+    list = system;
+  bundles = [NSMutableArray arrayWithArray:list];
+  e = [list objectEnumerator];
+  while ((path = [e nextObject]) != nil)
+    if ([path isKindOfClass:[NSString class]]
+        && [[path lastPathComponent] isEqual:[WLJapaneseInput lastPathComponent]])
+      listed = YES;
+
+  if ([language isEqual:@"ja"])
+    {
+      if (listed || ![[NSFileManager defaultManager] fileExistsAtPath:WLJapaneseInput])
+        return;
+      [bundles addObject:WLJapaneseInput];
+      addedInputMethod = YES;
+    }
+  else
+    {
+      if (!addedInputMethod)
+        return;
+      [bundles removeObject:WLJapaneseInput];
+      addedInputMethod = NO;
+    }
+  if ([bundles isEqual:system])
+    [global removeObjectForKey:WLUserBundlesKey];
+  else
+    [global setObject:bundles forKey:WLUserBundlesKey];
+}
+
 /* A language brings its own keyboard: 日本語 selects Japanese, so a
    language is the one choice to make. English keeps the keyboard in
    use, US or UK. */
@@ -1166,7 +1215,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
       /* As Language & Region writes them: NSLanguages the language's
          code (Locale.aliases maps "ja" to Japanese.lproj), Locale the
          language in its country, and ~/.login_conf that locale for the
-         terminal. */
+         terminal. Japanese also turns on its input method. */
       NSArray *codes = [NSArray arrayWithObjects:@"en", @"de", @"fr",
           @"es", @"it", @"pt", @"nl", @"sv", @"ja", nil];
       NSArray *regions = [NSArray arrayWithObjects:@"US", @"DE", @"FR",
@@ -1186,6 +1235,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
           [global setObject:[NSArray arrayWithObject:[codes objectAtIndex:i]]
                      forKey:@"NSLanguages"];
           [global setObject:locale forKey:@"Locale"];
+          [self setInputMethodFor:[codes objectAtIndex:i] in:global];
           [defaults setPersistentDomain:global forName:NSGlobalDomain];
           [self writeLoginLocale:locale];
         }

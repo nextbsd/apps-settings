@@ -36,6 +36,7 @@
 
   /* Language */
   NSPopUpButton *languagePopUp, *layoutPopUp;
+  BOOL addedInputMethod;	/* by this run of Welcome */
 
   /* Time zone */
   NSArray *zones, *shownZones;
