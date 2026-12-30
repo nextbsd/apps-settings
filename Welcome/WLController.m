@@ -7,6 +7,7 @@
 #import "NBAuthorization.h"
 #import "NBAuthorizationPanel.h"
 #import "NBSettingsHelper.h"
+#import "LRLoginConf.h"
 
 #include <sys/param.h>
 #include <sys/mount.h>
@@ -14,6 +15,7 @@
 #include <ifaddrs.h>
 #include <net/if.h>
 #include <netinet/in.h>
+#include <errno.h>
 #include <string.h>
 
 static NSString *const WLDomain = @"org.nextbsd.Welcome";
@@ -643,6 +645,8 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   languagePopUp = AUTORELEASE ([[NSPopUpButton alloc]
                                  initWithFrame:NSMakeRect (WLMargin + 92, 80, 220, 22) pullsDown:NO]);
   [languagePopUp addItemsWithTitles:langs];
+  [languagePopUp setTarget:self];
+  [languagePopUp setAction:@selector (languageChosen:)];
   [page addSubview:languagePopUp];
   [page addSubview:WLLabel (NSMakeRect (WLMargin, 80 + 22 + WLRowGap + 3, 84, 18),
                             NSLocalizedString(@"Keyboard:", nil), 13, NO, YES)];
@@ -660,6 +664,47 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   [self note:NSLocalizedString(@"A new language is used from the next login. More layouts, and a second "
              @"one to switch to, are in Keyboard.", nil)
           at:160 height:48];
+}
+
+/* ~/.login_conf says this locale (ja_JP -> ja_JP.UTF-8), as Language &
+   Region writes it, so the terminal and command-line programs use the
+   language too from the next login. Only lang and charset are set; the
+   file's other settings are kept. A locale the system lacks is left
+   out rather than written. */
+- (void)writeLoginLocale:(NSString *)locale
+{
+  NSString *path = [NSHomeDirectory () stringByAppendingPathComponent:@".login_conf"];
+  NSString *name = [locale stringByAppendingString:@".UTF-8"];
+  LRLoginLocale value;
+
+  if (![[NSFileManager defaultManager] fileExistsAtPath:
+         [@"/usr/share/locale" stringByAppendingPathComponent:name]])
+    {
+      NSLog (@"Welcome: no %@ locale on this system; ~/.login_conf left as it is", name);
+      return;
+    }
+  memset (&value, 0, sizeof (value));
+  strlcpy (value.lang, [name UTF8String], sizeof (value.lang));
+  strlcpy (value.charset, "UTF-8", sizeof (value.charset));
+  if (LRLoginConfWrite ([path fileSystemRepresentation], &value) != 0)
+    NSLog (@"Welcome: can't write %@: %s", path, strerror (errno));
+}
+
+/* A language brings its own keyboard: 日本語 selects Japanese, so a
+   language is the one choice to make. English keeps the keyboard in
+   use, US or UK. */
+- (void)languageChosen:(id)sender
+{
+  NSArray *codes = [NSArray arrayWithObjects:@"", @"de", @"fr", @"es", @"it",
+      @"pt", @"nl", @"se", @"jp", nil];
+  NSInteger i = [languagePopUp indexOfSelectedItem];
+  NSInteger item;
+
+  if (i <= 0 || i >= (NSInteger)[codes count])
+    return;
+  item = [layoutPopUp indexOfItemWithRepresentedObject:[codes objectAtIndex:i]];
+  if (item >= 0)
+    [layoutPopUp selectItemAtIndex:item];
 }
 
 /* -- Time zone: a search over the system's city list -- */
@@ -1118,8 +1163,14 @@ SetPasswordShown (NSTextField *field, BOOL shown)
 {
   if ([name isEqual:@"language"])
     {
-      NSArray *codes = [NSArray arrayWithObjects:@"English", @"German", @"French",
-          @"Spanish", @"Italian", @"Portuguese", @"Dutch", @"Swedish", @"Japanese", nil];
+      /* As Language & Region writes them: NSLanguages the language's
+         code (Locale.aliases maps "ja" to Japanese.lproj), Locale the
+         language in its country, and ~/.login_conf that locale for the
+         terminal. */
+      NSArray *codes = [NSArray arrayWithObjects:@"en", @"de", @"fr",
+          @"es", @"it", @"pt", @"nl", @"sv", @"ja", nil];
+      NSArray *regions = [NSArray arrayWithObjects:@"US", @"DE", @"FR",
+          @"ES", @"IT", @"PT", @"NL", @"SE", @"JP", nil];
       NSInteger i = [languagePopUp indexOfSelectedItem];
       NSString *layout = [[layoutPopUp selectedItem] representedObject];
       NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
@@ -1128,9 +1179,15 @@ SetPasswordShown (NSTextField *field, BOOL shown)
 
       if (i > 0 && i < (NSInteger)[codes count])
         {
+          NSString *locale = [NSString stringWithFormat:@"%@_%@",
+                                       [codes objectAtIndex:i],
+                                       [regions objectAtIndex:i]];
+
           [global setObject:[NSArray arrayWithObject:[codes objectAtIndex:i]]
                      forKey:@"NSLanguages"];
+          [global setObject:locale forKey:@"Locale"];
           [defaults setPersistentDomain:global forName:NSGlobalDomain];
+          [self writeLoginLocale:locale];
         }
       if (layout != nil)
         {
