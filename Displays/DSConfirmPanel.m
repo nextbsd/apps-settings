@@ -115,7 +115,7 @@
                 styleMask:NSTitledWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [_panel setTitle:@"Displays"];
+  [_panel setTitle:NSLocalizedString(@"Displays", nil)];
   [_panel setLevel:NSModalPanelWindowLevel];
   [_panel setReleasedWhenClosed:NO];
   [_panel setHidesOnDeactivate:NO];
@@ -137,7 +137,7 @@
                                                    - 20,
                                                    DSPanelWidth - DSTextLeft
                                                    - DSSideMargin, 20)]);
-  [title setStringValue:@"Keep these display settings?"];
+  [title setStringValue:NSLocalizedString(@"Keep these display settings?", nil)];
   [title setFont:[NSFont boldSystemFontOfSize:13]];
   [title setEditable:NO];
   [title setSelectable:NO];
@@ -166,7 +166,7 @@
                                                   - DSKeepWidth,
                                                   DSBottomMargin, DSKeepWidth,
                                                   DSButtonHeight)]);
-  [keep setTitle:@"Keep Changes"];
+  [keep setTitle:NSLocalizedString(@"Keep Changes", nil)];
   [keep setKeyEquivalent:@"\r"];
   [keep setTarget:self];
   [keep setAction:@selector (keep:)];
@@ -179,7 +179,7 @@
                                                     DSBottomMargin,
                                                     DSButtonWidth,
                                                     DSButtonHeight)]);
-  [revert setTitle:@"Revert"];
+  [revert setTitle:NSLocalizedString(@"Revert", nil)];
   [revert setKeyEquivalent:@"\e"];
   [revert setTarget:self];
   [revert setAction:@selector (revert:)];
@@ -194,8 +194,8 @@
   int seconds = (int) ceil (MAX (0, left));
 
   [_countdown setStringValue:[NSString stringWithFormat:
-      @"If you don't answer, the previous settings come back in %d %@.",
-      seconds, seconds == 1 ? @"second" : @"seconds"]];
+      NSLocalizedString(@"If you don't answer, the previous settings come back in %d %@.", nil),
+      seconds, seconds == 1 ? NSLocalizedString(@"second", nil) : NSLocalizedString(@"seconds", nil)]];
 }
 
 - (void)tick:(NSTimer *)timer

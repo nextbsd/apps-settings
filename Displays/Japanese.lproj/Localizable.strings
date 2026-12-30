@@ -1,0 +1,233 @@
+/* Displays/DSConfirmPanel.m:118, Displays/DSController.m:222, Displays/DSController.m:354, Displays/DSController.m:1098 */
+"Displays" = "ディスプレイ";
+
+/* Displays/DSConfirmPanel.m:140 */
+"Keep these display settings?" = "このディスプレイ設定を保持しますか?";
+
+/* Displays/DSConfirmPanel.m:169 */
+"Keep Changes" = "変更を保持";
+
+/* Displays/DSConfirmPanel.m:182 */
+"Revert" = "元に戻す";
+
+/* Displays/DSConfirmPanel.m:197 */
+"If you don't answer, the previous settings come back in %d %@." = "応答がなければ、%1$d %2$@後に前の設定に戻ります。";
+
+/* Displays/DSConfirmPanel.m:198 */
+"second" = "秒";
+
+/* Displays/DSConfirmPanel.m:198 */
+"seconds" = "秒";
+
+/* Displays/DSController.m:281 */
+"move the display" = "ディスプレイの移動";
+
+/* Displays/DSController.m:292, Displays/DSController.m:1234 */
+"make it the main display" = "メインディスプレイへの変更";
+
+/* Displays/DSController.m:305 */
+"keep the settings" = "設定の保持";
+
+/* Displays/DSController.m:336 */
+" (interlaced)" = " (インターレース)";
+
+/* Displays/DSController.m:338 */
+" (default)" = " (デフォルト)";
+
+/* Displays/DSController.m:355, Displays/DSController.m:361 */
+"Window" = "ウインドウ";
+
+/* Displays/DSController.m:358 */
+"About Displays" = "ディスプレイについて";
+
+/* Displays/DSController.m:362 */
+"Minimize" = "最小化";
+
+/* Displays/DSController.m:365 */
+"Close" = "閉じる";
+
+/* Displays/DSController.m:370 */
+"Hide" = "隠す";
+
+/* Displays/DSController.m:371 */
+"Quit" = "終了";
+
+/* Displays/DSController.m:480 */
+"WindowServer isn't running. Displays will connect when it starts." = "WindowServer が動いていません。起動するとディスプレイに接続します。";
+
+/* Displays/DSController.m:482 */
+"This WindowServer has no display settings." = "この WindowServer にはディスプレイの設定がありません。";
+
+/* Displays/DSController.m:485 */
+"Arrangement" = "配置";
+
+/* Displays/DSController.m:489 */
+"Display" = "ディスプレイ";
+
+/* Displays/DSController.m:493 */
+"Night Shift" = "Night Shift";
+
+/* Displays/DSController.m:542 */
+"Drag the displays to arrange them. Drag the white menu bar to another display to make it the main display." = "ディスプレイをドラッグして配置します。白いメニューバーを別のディスプレイにドラッグすると、そのディスプレイがメインになります。";
+
+/* Displays/DSController.m:561 */
+"Mirror Displays" = "ディスプレイをミラーリング";
+
+/* Displays/DSController.m:583 */
+"Optimize for:" = "最適化:";
+
+/* Displays/DSController.m:628 */
+"Settings for:" = "設定の対象:";
+
+/* Displays/DSController.m:633 */
+" (main)" = " (メイン)";
+
+/* Displays/DSController.m:653 */
+"%u x %u pixels" = "%1$u x %2$u ピクセル";
+
+/* Displays/DSController.m:658 */
+", built-in" = "、内蔵";
+
+/* Displays/DSController.m:665 */
+"Mirroring %@" = "%@ をミラーリング中";
+
+/* Displays/DSController.m:666 */
+"another display" = "別のディスプレイ";
+
+/* Displays/DSController.m:668 */
+"Main display" = "メインディスプレイ";
+
+/* Displays/DSController.m:668 */
+"Extended display" = "拡張ディスプレイ";
+
+/* Displays/DSController.m:670 */
+"Looks like %.0f x %.0f" = "%.0f x %.0f 相当";
+
+/* Displays/DSController.m:673 */
+" (HiDPI, %ux)" = " (HiDPI、%ux)";
+
+/* Displays/DSController.m:693 */
+"Use as:" = "使い方:";
+
+/* Displays/DSController.m:695 */
+"Main Display" = "メインディスプレイ";
+
+/* Displays/DSController.m:697 */
+"Extended Display" = "拡張ディスプレイ";
+
+/* Displays/DSController.m:704 */
+"Mirror for %@" = "%@ のミラー";
+
+/* Displays/DSController.m:734 */
+"Looks like:" = "表示サイズ:";
+
+/* Displays/DSController.m:740 */
+"Default for display (%@)" = "ディスプレイのデフォルト (%@)";
+
+/* Displays/DSController.m:742 */
+"Default for display" = "ディスプレイのデフォルト";
+
+/* Displays/DSController.m:818 */
+"The modes the display has, in pixels. Choosing one runs the display at it." = "ディスプレイのモード (ピクセル数) です。選ぶとそのモードで表示します。";
+
+/* Displays/DSController.m:856, Displays/DSDisplayConnection.m:307 */
+"Default" = "デフォルト";
+
+/* Displays/DSController.m:863 */
+"Larger Text" = "文字を大きく";
+
+/* Displays/DSController.m:865 */
+"More Space" = "領域を広く";
+
+/* Displays/DSController.m:874 */
+"This display offers no other sizes." = "このディスプレイにはほかのサイズがありません。";
+
+/* Displays/DSController.m:888 */
+"Show all resolutions" = "すべての解像度を表示";
+
+/* Displays/DSController.m:911 */
+"Refresh rate:" = "リフレッシュレート:";
+
+/* Displays/DSController.m:931 */
+"Unknown" = "不明";
+
+/* Displays/DSController.m:966 */
+"Night Shift warms the colours of every display, which may be easier on the eyes at night." = "Night Shift はすべてのディスプレイの色を暖色寄りにします。夜間に目が疲れにくくなることがあります。";
+
+/* Displays/DSController.m:971 */
+"Night Shift:" = "Night Shift:";
+
+/* Displays/DSController.m:974, Displays/DSFakeDisplays.m:179 */
+"Off" = "オフ";
+
+/* Displays/DSController.m:976 */
+"On" = "オン";
+
+/* Displays/DSController.m:978 */
+"Scheduled" = "スケジュール";
+
+/* Displays/DSController.m:999 */
+"From:" = "時間:";
+
+/* Night Shift: From 22:00 to 07:00 — Displays/DSController.m:1008 */
+"to" = "〜";
+
+/* Displays/DSController.m:1017 */
+"24-hour time" = "24 時間表示";
+
+/* Displays/DSController.m:1022 */
+"Colour temperature:" = "色温度:";
+
+/* Displays/DSController.m:1033 */
+"Less Warm" = "弱く";
+
+/* Displays/DSController.m:1034 */
+"More Warm" = "強く";
+
+/* Displays/DSController.m:1089 */
+"Only the user logged in at the display can change it." = "変更できるのは、このディスプレイでログインしているユーザだけです。";
+
+/* Displays/DSController.m:1091 */
+"The display can't do that, so Displays couldn't %@." = "ディスプレイが対応していないため、次の操作ができませんでした: %@。";
+
+/* Displays/DSController.m:1094 */
+"The display was disconnected." = "ディスプレイが取り外されました。";
+
+/* Displays/DSController.m:1096 */
+"WindowServer couldn't %@ (%s)." = "WindowServer で次の操作ができませんでした: %1$@ (%2$s)。";
+
+/* Displays/DSController.m:1122, Displays/DSController.m:1150 */
+"change the size" = "サイズの変更";
+
+/* Displays/DSController.m:1198 */
+"change the resolution" = "解像度の変更";
+
+/* Displays/DSController.m:1218 */
+"change the refresh rate" = "リフレッシュレートの変更";
+
+/* Displays/DSController.m:1244, Displays/DSController.m:1274 */
+"stop mirroring" = "ミラーリングの停止";
+
+/* Displays/DSController.m:1244 */
+"mirror the display" = "ディスプレイのミラーリング";
+
+/* Displays/DSController.m:1274 */
+"mirror the displays" = "ディスプレイのミラーリング";
+
+/* Displays/DSController.m:1291 */
+"change which display the picture is made for" = "画面を最適化するディスプレイの変更";
+
+/* Displays/DSController.m:1302 */
+"change Night Shift" = "Night Shift の変更";
+
+/* Displays/DSController.m:1335 */
+"change Night Shift's schedule" = "Night Shift のスケジュールの変更";
+
+/* Displays/DSController.m:1357 */
+"change the colour temperature" = "色温度の変更";
+
+/* Displays/DSDisplay.m:15 */
+"%u Hz" = "%u Hz";
+
+/* Displays/DSDisplay.m:16 */
+"%.2f Hz" = "%.2f Hz";

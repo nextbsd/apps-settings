@@ -101,7 +101,7 @@ PRAddLabel (NSRect frame, NSString *text)
   [locationField setStringValue:@""];
   filling = NO;
   nameTyped = NO;
-  [searchNote setStringValue:@"Looking for printers nearby…"];
+  [searchNote setStringValue:NSLocalizedString(@"Looking for printers nearby…", nil)];
   [self updateAddButton];
   [panel makeFirstResponder:addressField];
   [NSApp beginSheet:panel
@@ -191,13 +191,13 @@ PRAddLabel (NSRect frame, NSString *text)
                 styleMask:NSTitledWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [panel setTitle:@"Add Printer"];
+  [panel setTitle:NSLocalizedString(@"Add Printer", nil)];
   [panel setReleasedWhenClosed:NO];
   content = [panel contentView];
 
   y = PRAddHeight - PRAddTop - 20;
   [content addSubview:PRAddLabel (NSMakeRect (PRAddMargin, y, width, 20),
-                                  @"Printers nearby:")];
+                                  NSLocalizedString(@"Printers nearby:", nil))];
 
   /* From the bottom up: buttons, the three fields, the note. */
   tableBottom = PRAddBottom + PRAddButtonHeight + PRAddGroupGap
@@ -217,12 +217,12 @@ PRAddLabel (NSRect frame, NSString *text)
                                initWithFrame:NSMakeRect (0, 0, inner.width,
                                                          inner.height)]);
   column = AUTORELEASE ([[NSTableColumn alloc] initWithIdentifier:@"name"]);
-  [[column headerCell] setStringValue:@"Name"];
+  [[column headerCell] setStringValue:NSLocalizedString(@"Name", nil)];
   [column setWidth:inner.width * 0.55];
   [column setEditable:NO];
   [nearbyTable addTableColumn:column];
   column = AUTORELEASE ([[NSTableColumn alloc] initWithIdentifier:@"kind"]);
-  [[column headerCell] setStringValue:@"Kind"];
+  [[column headerCell] setStringValue:NSLocalizedString(@"Kind", nil)];
   [column setWidth:inner.width * 0.45 - 8];
   [column setEditable:NO];
   [nearbyTable addTableColumn:column];
@@ -241,14 +241,14 @@ PRAddLabel (NSRect frame, NSString *text)
   [content addSubview:searchNote];
 
   y -= PRAddGroupGap + PRAddFieldHeight;
-  addressField = [self fieldWithLabel:@"Address:" y:y
-                          placeholder:@"printer.local, 192.168.1.20 or "
-                                      @"ipp://…"];
+  addressField = [self fieldWithLabel:NSLocalizedString(@"Address:", nil) y:y
+                          placeholder:NSLocalizedString(@"printer.local, 192.168.1.20 or "
+                                      @"ipp://…", nil)];
   y -= PRAddFieldHeight + PRAddRowGap;
-  nameField = [self fieldWithLabel:@"Name:" y:y placeholder:@""];
+  nameField = [self fieldWithLabel:NSLocalizedString(@"Name:", nil) y:y placeholder:@""];
   y -= PRAddFieldHeight + PRAddRowGap;
-  locationField = [self fieldWithLabel:@"Location:" y:y
-                           placeholder:@"Optional"];
+  locationField = [self fieldWithLabel:NSLocalizedString(@"Location:", nil) y:y
+                           placeholder:NSLocalizedString(@"Optional", nil)];
 
   cancel = AUTORELEASE ([[NSButton alloc]
                           initWithFrame:NSMakeRect (PRAddWidth - PRAddMargin
@@ -257,7 +257,7 @@ PRAddLabel (NSRect frame, NSString *text)
                                                     PRAddBottom,
                                                     PRAddButtonWidth,
                                                     PRAddButtonHeight)]);
-  [cancel setTitle:@"Cancel"];
+  [cancel setTitle:NSLocalizedString(@"Cancel", nil)];
   [cancel setTarget:self];
   [cancel setAction:@selector (cancel:)];
   [cancel setKeyEquivalent:@"\033"];
@@ -269,7 +269,7 @@ PRAddLabel (NSRect frame, NSString *text)
                                                        PRAddBottom,
                                                        PRAddButtonWidth,
                                                        PRAddButtonHeight)]);
-  [addButton setTitle:@"Add"];
+  [addButton setTitle:NSLocalizedString(@"Add", nil)];
   [addButton setTarget:self];
   [addButton setAction:@selector (add:)];
   [addButton setKeyEquivalent:@"\r"];
@@ -344,9 +344,9 @@ PRAddLabel (NSRect frame, NSString *text)
   filling = NO;
   [searchNote setStringValue:
       [nearby count] > 0
-        ? @"Choose a printer, or type its address."
-        : @"No driverless (IPP Everywhere) printers found nearby. "
-          @"Type a printer's address instead."];
+        ? NSLocalizedString(@"Choose a printer, or type its address.", nil)
+        : NSLocalizedString(@"No driverless (IPP Everywhere) printers found nearby. "
+          @"Type a printer's address instead.", nil)];
 }
 
 /* The chosen printer's address, name and location. */
@@ -394,7 +394,7 @@ PRAddLabel (NSRect frame, NSString *text)
   if ([info length] == 0)
     info = [[NSURL URLWithString:uri] host];
   if ([info length] == 0)
-    info = @"Printer";
+    info = NSLocalizedString(@"Printer", nil);
   RETAIN (self);
   [self stop];
   [NSApp endSheet:panel returnCode:NSOKButton];

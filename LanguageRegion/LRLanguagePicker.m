@@ -153,7 +153,7 @@ LRNativeNameForDisplay (NSString *language, NSFont *font)
                 styleMask:NSTitledWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [panel setTitle:@"Add Language"];
+  [panel setTitle:NSLocalizedString(@"Add Language", nil)];
   [panel setReleasedWhenClosed:NO];
   content = [panel contentView];
 
@@ -161,7 +161,7 @@ LRNativeNameForDisplay (NSString *language, NSFont *font)
   label = AUTORELEASE ([[NSTextField alloc]
                          initWithFrame:NSMakeRect (LRPickerMargin, y, width,
                                                    20)]);
-  [label setStringValue:@"Choose a language to add:"];
+  [label setStringValue:NSLocalizedString(@"Choose a language to add:", nil)];
   [label setEditable:NO];
   [label setSelectable:NO];
   [label setBordered:NO];
@@ -175,7 +175,7 @@ LRNativeNameForDisplay (NSString *language, NSFont *font)
                                                          width,
                                                          LRPickerFieldHeight)]);
   [searchField setDelegate:(id)self];
-  [[searchField cell] setPlaceholderString:@"Search"];
+  [[searchField cell] setPlaceholderString:NSLocalizedString(@"Search", nil)];
   [content addSubview:searchField];
 
   bottom = LRPickerBottom + LRPickerButtonHeight + LRPickerGroupGap;
@@ -221,7 +221,7 @@ LRNativeNameForDisplay (NSString *language, NSFont *font)
                                                     LRPickerBottom,
                                                     LRPickerButtonWidth,
                                                     LRPickerButtonHeight)]);
-  [cancel setTitle:@"Cancel"];
+  [cancel setTitle:NSLocalizedString(@"Cancel", nil)];
   [cancel setTarget:self];
   [cancel setAction:@selector (cancel:)];
   [cancel setKeyEquivalent:@"\033"];
@@ -234,7 +234,7 @@ LRNativeNameForDisplay (NSString *language, NSFont *font)
                                                        LRPickerBottom,
                                                        LRPickerButtonWidth,
                                                        LRPickerButtonHeight)]);
-  [addButton setTitle:@"Add"];
+  [addButton setTitle:NSLocalizedString(@"Add", nil)];
   [addButton setTarget:self];
   [addButton setAction:@selector (add:)];
   [addButton setKeyEquivalent:@"\r"];

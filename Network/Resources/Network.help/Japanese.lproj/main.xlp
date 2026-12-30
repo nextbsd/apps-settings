@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Network Help, in Japanese: same ids and links as ../main.xlp. The
+     format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>ネットワーク ヘルプ</title>
+</header>
+
+<chapter id="network" name="ネットワークの設定" keywords="ethernet wifi status computer name hostname local apply revert lock 状態 コンピュータ名 ホスト名 ローカル 適用 元に戻す ロック カギ">
+<p>ネットワークでは、このコンピュータの接続状態を確認し、アドレスと名前を設定します。Ethernet や WLAN など接続の方法それぞれが<b>サービス</b>で、左に状態を示すランプと一緒に並びます。クリックすると、右に詳しく表示されます。</p>
+
+<img src="network-window.png" width="720"/>
+
+<p><b>状態</b>には、サービスがいま何をしているかが、ひと言と一文で表示されます。たとえば IP アドレス付きの<b>接続済み</b>、<b>ケーブル未接続</b>、<b>未接続</b>などです。</p>
+
+<h2>コンピュータの名前</h2>
+<p><b>コンピュータ名</b>は、ほかの人から見える名前です。<b>ローカルホスト名</b>は、ローカルネットワーク上のコンピュータがこのコンピュータにアクセスするときの名前 (<i>名前</i>.local) です。英字、数字、ハイフンを使えますが、ハイフンは先頭と末尾には使えません。</p>
+
+<h2>適用と元に戻す</h2>
+<p>アドレスや名前の変更は、<b>適用</b>をクリックするまで反映されません。適用には管理者が必要です。左下のカギをクリックするか、適用するときに尋ねられます。<b>元に戻す</b>は、まだ適用していない変更を取り消します。適用していない変更があるままウインドウを閉じると、適用するかどうかを尋ねます。</p>
+
+<related>
+  <ref id="wifi">WLAN ネットワークに接続する</ref>
+  <ref id="tcpip">アドレスと DNS</ref>
+</related>
+</chapter>
+
+<chapter id="wifi" name="WLAN ネットワークに接続する" keywords="wlan wifi wi-fi wireless join password wpa enterprise disconnect dock 無線 接続 パスワード エンタープライズ 接続解除">
+<p>WLAN のサービスを選択します。<b>ネットワーク名</b>には接続中のネットワークが、その下には近くのネットワークが、電波の強さと (パスワードが必要なら) カギのマークと一緒に表示されます。選ぶと接続し、パスワードがあれば尋ねます。WLAN への接続に管理者は不要です。</p>
+<ul>
+  <li><b>ほかのネットワークに接続...</b> で、一覧にないネットワークに接続します。名前を入力し、セキュリティ (なし、WPA/WPA2/WPA3 パーソナル、WPA/WPA2 エンタープライズ) を選びます。パーソナルのネットワークのパスワードは 8 〜 63 文字です。</li>
+  <li>職場や大学のような<b>エンタープライズ</b>のネットワークでは、ネットワークが使う認証 (PEAP、TTLS、証明書を使う TLS) を選び、ユーザ名とパスワードを入力します。本物のネットワークにつないでいることを確かめられるように、<b>サーバ名</b>か <b>CA 証明書</b>を指定してください。</li>
+  <li><b>接続解除</b>で、ネットワークから切断します。もう一度選ぶまで、WLAN が自分からそのネットワークに接続し直すことはありません。</li>
+  <li><b>Dock に WLAN の状態を表示</b>で、Dock に WLAN の状態を表示します。そのメニューの<b>ネットワークの設定を開く...</b> でここに戻れます。</li>
+</ul>
+<caution><b>サーバを確認しない</b>を選ぶと、そのネットワークの名前を使っただれにでもパスワードを集められてしまいます。どうしても必要なときだけ使ってください。</caution>
+<related>
+  <ref id="network-problems">うまくいかないとき</ref>
+</related>
+</chapter>
+
+<chapter id="tcpip" name="アドレスと DNS" keywords="ip address dhcp manual ipv4 ipv6 router subnet dns search domains hardware mac address IP アドレス 手動 ルータ サブネット 検索ドメイン ハードウェア MAC">
+<p>たいていのネットワークは、自動的にコンピュータにアドレスを割り当てるので、何も変える必要はありません。<b>TCP/IP</b> タブは、どうしても必要なときに使います。</p>
+<ul>
+  <li><b>IPv4 の設定</b>: <b>DHCP サーバを使用</b> (ネットワークがアドレスを割り当てる)、<b>DHCP (アドレスは手入力)</b>、または IPv4 アドレス、サブネットマスク、ルータを入力する<b>手動</b>。</li>
+  <li><b>IPv6 の設定</b>: <b>自動</b>、アドレス、プレフィックス長、ルータを入力する<b>手動</b>、または<b>リンクローカルのみ</b>。</li>
+  <li><b>DNS サーバ</b>と<b>検索ドメイン</b>: 空欄にすると、DHCP で与えられたものを使います。複数ならコンマか空白で区切り、それぞれ 8 つまで指定できます。その下の行には、いま使っているものが表示されます。</li>
+</ul>
+<p><b>適用</b>をクリックすると、新しい設定が使われます。</p>
+<p><b>ハードウェア</b>タブには、サービスのインターフェイス、その種類、ハードウェア (MAC) アドレスが表示され、WLAN ではネットワーク、チャンネル、電波の強さ、セキュリティも表示されます。</p>
+<related>
+  <ref id="network">適用と元に戻す</ref>
+</related>
+</chapter>
+
+<chapter id="network-problems" name="うまくいかないとき" keywords="problem self-assigned no ip address cable unplugged wland 問題 自己割り当て IP アドレスなし ケーブル未接続">
+<ul>
+  <li><b>ケーブル未接続</b>: Ethernet ケーブルの両端を確かめてください。</li>
+  <li><b>自己割り当て IP</b> または <b>IP アドレスなし</b>: コンピュータは接続していますが、ネットワークからアドレスが割り当てられていません。ルータを確かめるか、アドレスを手動で設定してください。</li>
+  <li><b>未設定</b>: そのサービスでは IPv4 と IPv6 の両方がオフになっています。TCP/IP タブで設定を選んで適用してください。</li>
+  <li><b>ネットワークサービスはありません</b>: まだネットワークインターフェイスが現れていません。現れるとサービスが作られます。</li>
+  <li>WLAN ネットワークに<b>接続できませんでした</b>: 理由はメッセージに表示されます。<b>WLAN isn't available: wland isn't running</b> は、システムの WLAN サービスが止まっているという意味です。</li>
+  <li>入力した設定が正しくないとき (アドレスの形が違うなど) は、何かを適用する前に、どれが正しくないかを表示します。</li>
+</ul>
+<related>
+  <ref id="wifi">WLAN ネットワークに接続する</ref>
+  <ref id="tcpip">アドレスと DNS</ref>
+</related>
+</chapter>
+</document>

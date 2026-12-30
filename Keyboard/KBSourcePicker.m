@@ -149,7 +149,7 @@ KBMatches (NSString *text, NSString *query)
                 styleMask:NSTitledWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [panel setTitle:@"Add Input Source"];
+  [panel setTitle:NSLocalizedString(@"Add Input Source", nil)];
   [panel setReleasedWhenClosed:NO];
   content = [panel contentView];
 
@@ -158,7 +158,7 @@ KBMatches (NSString *text, NSString *query)
                          initWithFrame:NSMakeRect (KBPickerMargin, y,
                                                    KBPickerWidth
                                                    - 2 * KBPickerMargin, 20)]);
-  [label setStringValue:@"Choose a keyboard layout to add:"];
+  [label setStringValue:NSLocalizedString(@"Choose a keyboard layout to add:", nil)];
   [label setEditable:NO];
   [label setSelectable:NO];
   [label setBordered:NO];
@@ -173,7 +173,7 @@ KBMatches (NSString *text, NSString *query)
                                                          - 2 * KBPickerMargin,
                                                          KBPickerFieldHeight)]);
   [searchField setDelegate:(id)self];
-  [[searchField cell] setPlaceholderString:@"Search"];
+  [[searchField cell] setPlaceholderString:NSLocalizedString(@"Search", nil)];
   [content addSubview:searchField];
 
   tablesBottom = KBPickerBottomMargin + KBPickerButtonHeight
@@ -194,7 +194,7 @@ KBMatches (NSString *text, NSString *query)
                                                     KBPickerBottomMargin,
                                                     KBPickerButtonWidth,
                                                     KBPickerButtonHeight)]);
-  [cancel setTitle:@"Cancel"];
+  [cancel setTitle:NSLocalizedString(@"Cancel", nil)];
   [cancel setTarget:self];
   [cancel setAction:@selector (cancel:)];
   [cancel setKeyEquivalent:@"\033"];
@@ -207,7 +207,7 @@ KBMatches (NSString *text, NSString *query)
                                                        KBPickerBottomMargin,
                                                        KBPickerButtonWidth,
                                                        KBPickerButtonHeight)]);
-  [addButton setTitle:@"Add"];
+  [addButton setTitle:NSLocalizedString(@"Add", nil)];
   [addButton setTarget:self];
   [addButton setAction:@selector (add:)];
   [addButton setKeyEquivalent:@"\r"];

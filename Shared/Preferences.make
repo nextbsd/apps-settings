@@ -14,3 +14,8 @@
 
 PREFERENCES_FOLDER = Preferences
 $(APP_NAME)_INSTALL_DIR = $(GNUSTEP_APPS)/$(PREFERENCES_FOLDER)
+
+# Each app's text (its own .m files, Shared and NBSettings) in English.lproj
+# and Japanese.lproj.
+$(APP_NAME)_LANGUAGES = English Japanese
+$(APP_NAME)_LOCALIZED_RESOURCE_FILES = Localizable.strings

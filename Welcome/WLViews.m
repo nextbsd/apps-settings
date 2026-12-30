@@ -289,7 +289,7 @@ WLPresetImage (NSInteger preset)
   [circle setLineWidth:chosen ? 3 : 1];
   [(chosen ? WLAccent () : [NSColor gridColor]) set];
   [circle stroke];
-  [(light ? @"Light" : @"Dark") drawAtPoint:NSMakePoint (29, 3)
+  [(light ? NSLocalizedString(@"Light", nil) : NSLocalizedString(@"Dark", nil)) drawAtPoint:NSMakePoint (29, 3)
                             withAttributes:WLText (13, NO, [NSColor controlTextColor])];
 }
 

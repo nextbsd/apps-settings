@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sound Help, in Japanese: same ids and links as ../main.xlp. The
+     format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>サウンド ヘルプ</title>
+</header>
+
+<chapter id="sound" name="サウンドの設定" keywords="volume mute dock speakers 音量 消音 スピーカ">
+<p>サウンドでは、音を再生する装置と録音する装置、その音量を選びます。<b>サウンドエフェクト</b>、<b>出力</b>、<b>入力</b>の 3 つのタブがあり、開くと出力タブが表示されます。</p>
+
+<img src="sound-window.png" width="600"/>
+
+<p>タブの下には、どのタブを表示していても次のものがあります。</p>
+<ul>
+  <li><b>出力音量</b>: 出力装置で再生する音の大きさ。動かすと<b>消音</b>はオフになります。</li>
+  <li><b>消音</b>: 出力の音を消します。</li>
+  <li><b>Dock に音量を表示</b>: Dock に音量のコントロールを置きます。</li>
+</ul>
+<p>どれもすぐに有効になります。保存の操作はいりません。</p>
+
+<related>
+  <ref id="output-input">スピーカやマイクを選ぶ</ref>
+  <ref id="alert-sound">警告音</ref>
+</related>
+</chapter>
+
+<chapter id="output-input" name="スピーカやマイクを選ぶ" keywords="output input device headphones headset bluetooth microphone level 出力 入力 装置 ヘッドフォン ヘッドセット マイク レベル">
+<p><b>出力</b>には、音を再生できる装置が種類 (内蔵、Bluetooth、仮想) と一緒に並びます。クリックすると、その装置で再生します。再生中の音もすぐにその装置に移ります。装置が外されると、戻るまで内蔵の出力で再生します。一覧の下の行には、どの装置で再生しているかと、Bluetooth ヘッドセットならそのバッテリー残量が表示されます。</p>
+
+<p><b>入力</b>には、録音できる装置が並びます。クリックすると、その装置から録音します。<b>入力音量</b>で録音の大きさを設定します。<b>入力レベル</b>は聞こえた音に合わせて動くので、マイクが使えるかを確かめられます。</p>
+
+<h2>Bluetooth ヘッドセット</h2>
+<ul>
+  <li>接続したヘッドセットは出力に表示されます。音量はヘッドセット自体のもので、ヘッドセットのボタンで変えるのと同じです。</li>
+  <li>ヘッドセットのマイクは、通話用 (ハンズフリー) に接続している間、入力に表示されます。選ぶとマイクが開き、ヘッドセットの再生はステレオではなく通話用の音質になります。ステレオに戻すには、別の入力を選びます。</li>
+  <li>ヘッドセットのマイクのレベルはヘッドセット側で決まるので、入力音量は淡色表示になります。</li>
+</ul>
+<related>
+  <ref id="sound-problems">うまくいかないとき</ref>
+</related>
+</chapter>
+
+<chapter id="alert-sound" name="警告音" keywords="alert beep sound effects 警告音 ビープ サウンドエフェクト">
+<p><b>サウンドエフェクト</b>には、注意が必要なときに鳴らせる音が並びます。クリックすると選ばれ、確かめられるように鳴ります。<b>警告音の音量</b>で大きさを設定し、もう一度鳴らします。</p>
+<p>一覧には、自分の Library とシステムの Library の <b>Sounds</b> フォルダにある音が並びます。自分の音を加えるには、ホームフォルダの Library の Sounds フォルダに WAV、AIFF、AU のファイルを入れます。</p>
+<note>出力装置がなくても警告音は選べます。選んだ音は保存され、装置を接続すると鳴ります。</note>
+</chapter>
+
+<chapter id="sound-problems" name="うまくいかないとき" keywords="problem no sound device not answering audiod 問題 音が出ない 装置 応答しない">
+<ul>
+  <li><b>サウンド出力装置がありません</b>: 再生できる装置が接続されていません。ヘッドフォンやヘッドセットは、接続すると一覧に表示されます。</li>
+  <li><b>装置が応答しない</b>: 電波の届かないところへ行ったヘッドセットなど、装置が戻るまで音量を変えられません。</li>
+  <li><b>ほかの出力を選ぶには audiod が必要</b>: システムのミキサが動いていないため、装置は表示できても切り替えられません。</li>
+  <li><b>切り替えられませんでした</b>: 理由はメッセージに表示されます (変更できるのはコンピュータの画面の前にいる人だけ、など)。</li>
+  <li>ヘッドセットの<b>マイクを開けませんでした</b>: 通話用に接続されていません。Bluetooth で接続し直してから、もう一度試してください。</li>
+  <li><b>Dock に音量を表示</b>は、Dock の音量コントロールがインストールされていないときは淡色表示になります。</li>
+</ul>
+<related>
+  <ref id="output-input">スピーカやマイクを選ぶ</ref>
+</related>
+</chapter>
+</document>

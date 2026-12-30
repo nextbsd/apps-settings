@@ -35,7 +35,7 @@
 #define ENSourceBattery 1
 
 static NSString *const ENRight = @"org.nextbsd.settings.energy";
-static NSString *const ENReason = @"change the Energy settings";
+#define ENReason NSLocalizedString(@"change the Energy settings", nil)
 
 /* The Dock's battery extra and its settings (apps-dock). */
 static NSString *const ENDockDomain = @"Dock";
@@ -124,12 +124,12 @@ static NSString *
 ENMinutesTitle (int minutes)
 {
   if (minutes == 0)
-    return @"Never";
+    return NSLocalizedString(@"Never", nil);
   if (minutes % 60 == 0)
-    return minutes == 60 ? @"1 hour"
-      : [NSString stringWithFormat:@"%d hours", minutes / 60];
-  return minutes == 1 ? @"1 minute"
-    : [NSString stringWithFormat:@"%d minutes", minutes];
+    return minutes == 60 ? NSLocalizedString(@"1 hour", nil)
+      : [NSString stringWithFormat:NSLocalizedString(@"%d hours", nil), minutes / 60];
+  return minutes == 1 ? NSLocalizedString(@"1 minute", nil)
+    : [NSString stringWithFormat:NSLocalizedString(@"%d minutes", nil), minutes];
 }
 
 static NSString *
@@ -191,7 +191,7 @@ ENDuration (int minutes)
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Energy"];
+  [window setTitle:NSLocalizedString(@"Energy", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"Energy"];
 
@@ -253,24 +253,24 @@ ENDuration (int minutes)
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Energy"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Energy", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Energy"
+  [menu addItemWithTitle:NSLocalizedString(@"About Energy", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -348,15 +348,15 @@ ENDuration (int minutes)
   NSUInteger i;
 
   if (battery.present)
-    [sections addObject:ENGroup (@"Battery", [self batterySection:inner],
+    [sections addObject:ENGroup (NSLocalizedString(@"Battery", nil), [self batterySection:inner],
                                  width)];
   if (settings.battery.present)
-    [sections addObject:ENGroup (@"On Battery",
+    [sections addObject:ENGroup (NSLocalizedString(@"On Battery", nil),
                                  [self sourceSection:ENSourceBattery
                                                width:inner], width)];
   if (settings.ac.present)
     [sections addObject:ENGroup (settings.battery.present
-                                   ? @"On Power Adapter" : @"Sleep",
+                                   ? NSLocalizedString(@"On Power Adapter", nil) : NSLocalizedString(@"Sleep", nil),
                                  [self sourceSection:ENSourceAC width:inner],
                                  width)];
   bottom = [self bottomRow];
@@ -411,20 +411,20 @@ ENDuration (int minutes)
   charge = [NSMutableString stringWithFormat:@"%d%%", battery.percent];
   if (battery.charging)
     {
-      [charge appendString:@", charging"];
+      [charge appendString:NSLocalizedString(@", charging", nil)];
       if (battery.minutesToFull > 0)
-        [charge appendFormat:@", %@ until full",
+        [charge appendFormat:NSLocalizedString(@", %@ until full", nil),
                 ENDuration (battery.minutesToFull)];
     }
   else if (battery.charged && battery.onAC)
-    [charge appendString:@", charged"];
+    [charge appendString:NSLocalizedString(@", charged", nil)];
   else if (!battery.onAC && battery.minutesToEmpty > 0)
-    [charge appendFormat:@", %@ left", ENDuration (battery.minutesToEmpty)];
+    [charge appendFormat:NSLocalizedString(@", %@ left", nil), ENDuration (battery.minutesToEmpty)];
   [view addSubview:ENLabel (NSMakeRect (textX, y, textW, 20), charge,
                             [NSFont boldSystemFontOfSize:13])];
   [view addSubview:ENLabel (NSMakeRect (textX, y + 20, textW, 16),
-                            battery.onAC ? @"Running on the power adapter."
-                                         : @"Running on the battery.",
+                            battery.onAC ? NSLocalizedString(@"Running on the power adapter.", nil)
+                                         : NSLocalizedString(@"Running on the battery.", nil),
                             ENSmallFont ())];
 
   /* Condition: powerd's word for it if it has one, else from the
@@ -433,19 +433,19 @@ ENDuration (int minutes)
     health = (int) ((battery.maxCapacity * 100.0) / battery.designCapacity
                     + 0.5);
   if (battery.health[0] != '\0')
-    condition = [NSMutableString stringWithFormat:@"Condition: %s.",
+    condition = [NSMutableString stringWithFormat:NSLocalizedString(@"Condition: %s.", nil),
                                  battery.health];
   else if (health > 0)
     condition = [NSMutableString stringWithString:
-                   health >= 80 ? @"Condition: Normal."
-                                : @"Condition: Service recommended."];
+                   health >= 80 ? NSLocalizedString(@"Condition: Normal.", nil)
+                                : NSLocalizedString(@"Condition: Service recommended.", nil)];
   else
-    condition = [NSMutableString stringWithString:@"Condition: unknown."];
+    condition = [NSMutableString stringWithString:NSLocalizedString(@"Condition: unknown.", nil)];
   if (health > 0)
-    [condition appendFormat:@" Maximum capacity %d%% of new (%d of %d mAh).",
+    [condition appendFormat:NSLocalizedString(@" Maximum capacity %d%% of new (%d of %d mAh).", nil),
                health, battery.maxCapacity, battery.designCapacity];
   if (battery.cycleCount >= 0)
-    [condition appendFormat:@" Cycle count %d.", battery.cycleCount];
+    [condition appendFormat:NSLocalizedString(@" Cycle count %d.", nil), battery.cycleCount];
   /* Two lines: the capacity and the cycle count don't fit on one. */
   [view addSubview:ENLabel (NSMakeRect (textX, y + 36, textW, 30), condition,
                             ENSmallFont ())];
@@ -457,7 +457,7 @@ ENDuration (int minutes)
                                       initWithFrame:NSMakeRect (textX, y, 260,
                                                                 ENSwitchHeight)]);
       [dock setButtonType:NSSwitchButton];
-      [dock setTitle:@"Show battery in Dock"];
+      [dock setTitle:NSLocalizedString(@"Show battery in Dock", nil)];
       [dock setState:dockHidden ? NSOffState : NSOnState];
       [dock setTarget:self];
       [dock setAction:@selector (toggleDock:)];
@@ -513,12 +513,12 @@ ENDuration (int minutes)
   NSPopUpButton *popup;
   CGFloat y = 0;
 
-  [view addSubview:ENRowLabel (y, @"Turn the display off after:")];
+  [view addSubview:ENRowLabel (y, NSLocalizedString(@"Turn the display off after:", nil))];
   [view addSubview:[self timerPopup:s->displaySleep y:y source:source
                              action:@selector (chooseDisplaySleep:)]];
   y += ENPopupHeight + ENRowGap;
 
-  [view addSubview:ENRowLabel (y, @"Put the computer to sleep after:")];
+  [view addSubview:ENRowLabel (y, NSLocalizedString(@"Put the computer to sleep after:", nil))];
   popup = [self timerPopup:s->systemSleep y:y source:source
                     action:@selector (chooseSystemSleep:)];
   /* Shown with what's saved, but not offered: it would do nothing. */
@@ -530,7 +530,7 @@ ENDuration (int minutes)
     {
       [view addSubview:ENLabel (NSMakeRect (ENLabelWidth + 8, y + 4,
                                             width - ENLabelWidth - 8, 16),
-                                @"This computer can't sleep yet.",
+                                NSLocalizedString(@"This computer can't sleep yet.", nil),
                                 ENSmallFont ())];
       y += 18;
     }
@@ -543,7 +543,7 @@ ENDuration (int minutes)
                                     width - ENLabelWidth - 8,
                                     ENSwitchHeight)]);
       [wake setButtonType:NSSwitchButton];
-      [wake setTitle:@"Wake for network access"];
+      [wake setTitle:NSLocalizedString(@"Wake for network access", nil)];
       [wake setState:s->wakeOnLAN ? NSOnState : NSOffState];
       [wake setTag:source];
       [wake setTarget:self];
@@ -575,7 +575,7 @@ ENDuration (int minutes)
                                                     ENButtonInset,
                                                     ENButtonWidth,
                                                     ENButtonHeight)]);
-  [revert setTitle:@"Revert"];
+  [revert setTitle:NSLocalizedString(@"Revert", nil)];
   [revert setTarget:self];
   [revert setAction:@selector (revert:)];
   [row addSubview:revert];
@@ -586,7 +586,7 @@ ENDuration (int minutes)
                                                       ENButtonInset,
                                                       ENButtonWidth,
                                                       ENButtonHeight)]);
-  [defaults setTitle:@"Defaults"];
+  [defaults setTitle:NSLocalizedString(@"Defaults", nil)];
   [defaults setTarget:self];
   [defaults setAction:@selector (useDefaults:)];
   [row addSubview:defaults];
@@ -673,7 +673,7 @@ ENDuration (int minutes)
         status = NBAuthorizationOK;	/* cancelled: nothing to say */
     }
   if (status != NBAuthorizationOK)
-    NSRunAlertPanel (@"Energy", @"%@", @"OK", nil, nil,
+    NSRunAlertPanel (NSLocalizedString(@"Energy", nil), @"%@", @"OK", nil, nil,
                      [NBAuthorization messageForStatus:status]);
   return status == NBAuthorizationOK;
 }

@@ -1,0 +1,305 @@
+/* LanguageRegion/LRController.m:41 */
+"change the system language" = "change the system language";
+
+/* LanguageRegion/LRController.m:56 */
+"Metric" = "Metric";
+
+/* LanguageRegion/LRController.m:56 */
+"US" = "US";
+
+/* LanguageRegion/LRController.m:56 */
+"UK" = "UK";
+
+/* LanguageRegion/LRController.m:58 */
+"Celsius (°C)" = "Celsius (°C)";
+
+/* LanguageRegion/LRController.m:59 */
+"Fahrenheit (°F)" = "Fahrenheit (°F)";
+
+/* LanguageRegion/LRController.m:234, LanguageRegion/LRController.m:437, LanguageRegion/LRController.m:1084, LanguageRegion/LRController.m:1176 */
+"Language & Region" = "Language & Region";
+
+/* LanguageRegion/LRController.m:251 */
+"Languages" = "Languages";
+
+/* LanguageRegion/LRController.m:255 */
+"Region" = "Region";
+
+/* LanguageRegion/LRController.m:259 */
+"System" = "System";
+
+/* LanguageRegion/LRController.m:347 */
+"%@ — Primary" = "%@ — Primary";
+
+/* LanguageRegion/LRController.m:438, LanguageRegion/LRController.m:446 */
+"Edit" = "Edit";
+
+/* LanguageRegion/LRController.m:439, LanguageRegion/LRController.m:454 */
+"Window" = "Window";
+
+/* LanguageRegion/LRController.m:442 */
+"About Language & Region" = "About Language & Region";
+
+/* LanguageRegion/LRController.m:447 */
+"Cut" = "Cut";
+
+/* LanguageRegion/LRController.m:448 */
+"Copy" = "Copy";
+
+/* LanguageRegion/LRController.m:449 */
+"Paste" = "Paste";
+
+/* LanguageRegion/LRController.m:451 */
+"Select All" = "Select All";
+
+/* LanguageRegion/LRController.m:455 */
+"Minimize" = "Minimize";
+
+/* LanguageRegion/LRController.m:458 */
+"Close" = "Close";
+
+/* LanguageRegion/LRController.m:463 */
+"Hide" = "Hide";
+
+/* LanguageRegion/LRController.m:464 */
+"Quit" = "Quit";
+
+/* LanguageRegion/LRController.m:481 */
+"Preferred languages:" = "Preferred languages:";
+
+/* LanguageRegion/LRController.m:485 */
+"Apps use the first language in the list that they're translated into. Drag a language to change the order." = "Apps use the first language in the list that they're translated into. Drag a language to change the order.";
+
+/* LanguageRegion/LRController.m:545 */
+"Apps you open from now on use the new order; apps that are open keep theirs until you quit and reopen them. No password is needed." = "Apps you open from now on use the new order; apps that are open keep theirs until you quit and reopen them. No password is needed.";
+
+/* LanguageRegion/LRController.m:564 */
+"Region:" = "Region:";
+
+/* LanguageRegion/LRController.m:577 */
+"First day of week:" = "First day of week:";
+
+/* LanguageRegion/LRController.m:585 */
+"Calendar:" = "Calendar:";
+
+/* LanguageRegion/LRController.m:597 */
+"Time format:" = "Time format:";
+
+/* LanguageRegion/LRController.m:603 */
+"24-hour time" = "24-hour time";
+
+/* LanguageRegion/LRController.m:609 */
+"Measurement units:" = "Measurement units:";
+
+/* LanguageRegion/LRController.m:618 */
+"Temperature:" = "Temperature:";
+
+/* LanguageRegion/LRController.m:648 */
+"Preview" = "Preview";
+
+/* LanguageRegion/LRController.m:659 */
+"Apps you open from now on use these formats; apps that are open may keep the old ones until you reopen them." = "Apps you open from now on use these formats; apps that are open may keep the old ones until you reopen them.";
+
+/* LanguageRegion/LRController.m:674 */
+"Terminal and command-line programs" = "Terminal and command-line programs";
+
+/* LanguageRegion/LRController.m:677, LanguageRegion/LRController.m:695 */
+"Language:" = "Language:";
+
+/* LanguageRegion/LRController.m:682 */
+"Formats:" = "Formats:";
+
+/* LanguageRegion/LRController.m:692 */
+"System language" = "System language";
+
+/* LanguageRegion/LRController.m:710 */
+"The language of every account that hasn't chosen its own, new accounts included, from their next login. Changing it needs an administrator: click the lock." = "The language of every account that hasn't chosen its own, new accounts included, from their next login. Changing it needs an administrator: click the lock.";
+
+/* LanguageRegion/LRController.m:734 */
+"Revert" = "Revert";
+
+/* LanguageRegion/LRController.m:745 */
+"Defaults" = "Defaults";
+
+/* LanguageRegion/LRController.m:885 */
+"The system's: %@ (%@)" = "The system's: %@ (%@)";
+
+/* LanguageRegion/LRController.m:894 */
+"The language's" = "The language's";
+
+/* LanguageRegion/LRController.m:897 */
+"LANG, and LC_TIME, LC_NUMERIC and LC_MONETARY for the formats, from the nearest locales the system has, in ~/.login_conf. They take effect at your next login; this session has LANG=%@." = "LANG, and LC_TIME, LC_NUMERIC and LC_MONETARY for the formats, from the nearest locales the system has, in ~/.login_conf. They take effect at your next login; this session has LANG=%@.";
+
+/* LanguageRegion/LRController.m:901 */
+"(none)" = "(none)";
+
+/* LanguageRegion/LRController.m:963 */
+"%@ km, %@ kg" = "%@ km, %@ kg";
+
+/* LanguageRegion/LRController.m:970 */
+"%@ mi, %@" = "%@ mi, %@";
+
+/* LanguageRegion/LRController.m:974 */
+"11 st" = "11 st";
+
+/* LanguageRegion/LRController.m:977 */
+" lb" = " lb";
+
+/* LanguageRegion/LRController.m:1085 */
+"The terminal's language couldn't be saved in %@: %s." = "The terminal's language couldn't be saved in %@: %s.";
+
+/* LanguageRegion/LRLanguagePicker.m:156 */
+"Add Language" = "Add Language";
+
+/* LanguageRegion/LRLanguagePicker.m:164 */
+"Choose a language to add:" = "Choose a language to add:";
+
+/* LanguageRegion/LRLanguagePicker.m:178 */
+"Search" = "Search";
+
+/* LanguageRegion/LRLanguagePicker.m:224, Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "Cancel";
+
+/* LanguageRegion/LRLanguagePicker.m:237 */
+"Add" = "Add";
+
+/* LanguageRegion/LRLocales.m:23 */
+"Sunday" = "Sunday";
+
+/* LanguageRegion/LRLocales.m:23 */
+"Monday" = "Monday";
+
+/* LanguageRegion/LRLocales.m:24 */
+"Tuesday" = "Tuesday";
+
+/* LanguageRegion/LRLocales.m:24 */
+"Wednesday" = "Wednesday";
+
+/* LanguageRegion/LRLocales.m:25 */
+"Thursday" = "Thursday";
+
+/* LanguageRegion/LRLocales.m:25 */
+"Friday" = "Friday";
+
+/* LanguageRegion/LRLocales.m:26 */
+"Saturday" = "Saturday";
+
+/* LanguageRegion/LRLocales.m:550 */
+"Gregorian" = "Gregorian";
+
+/* LanguageRegion/LRLocales.m:550 */
+"Buddhist" = "Buddhist";
+
+/* LanguageRegion/LRLocales.m:551 */
+"Chinese" = "Chinese";
+
+/* LanguageRegion/LRLocales.m:551 */
+"Coptic" = "Coptic";
+
+/* LanguageRegion/LRLocales.m:552 */
+"Ethiopic" = "Ethiopic";
+
+/* LanguageRegion/LRLocales.m:552 */
+"Hebrew" = "Hebrew";
+
+/* LanguageRegion/LRLocales.m:553 */
+"Indian National" = "Indian National";
+
+/* LanguageRegion/LRLocales.m:553 */
+"Islamic" = "Islamic";
+
+/* LanguageRegion/LRLocales.m:554 */
+"Islamic (Civil)" = "Islamic (Civil)";
+
+/* LanguageRegion/LRLocales.m:554 */
+"Japanese" = "Japanese";
+
+/* LanguageRegion/LRLocales.m:555 */
+"Persian" = "Persian";
+
+/* LanguageRegion/LRLocales.m:555 */
+"Republic of China" = "Republic of China";
+
+/* LanguageRegion/LRLocales.m:668 */
+"POSIX default" = "POSIX default";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "Done.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "Only the user at the computer's screen can change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "You aren't allowed to change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "Click the lock to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "The name or password wasn't right.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "That account isn't an administrator's.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "This setting has no rule in SettingsRights.plist.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "That value isn't allowed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "This computer doesn't support that setting.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "The change couldn't be made.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "There's already an account with that name.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "That's the only administrator. Make another account an administrator first.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "That account is logged in at the computer's screen.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "An update is already being checked for, downloaded or installed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "The settings helper (org.nextbsd.SettingsHelper) isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "Allow changes?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%@ wants to %@. Your account (%@) has no password, so none is asked for.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "Allow";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ wants to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "Enter your password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "Enter an administrator's name and password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "Name:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "Password:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "Unlock";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "The settings helper isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "Only the user at the screen can unlock.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "Click the lock to prevent further changes.";

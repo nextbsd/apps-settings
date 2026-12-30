@@ -56,7 +56,7 @@
 #define NWMaxNetworks 64
 
 static NSString *const NWRight = @"org.nextbsd.settings.network";
-static NSString *const NWReason = @"change the network settings";
+#define NWReason NSLocalizedString(@"change the network settings", nil)
 
 /* A view laid out from the top down. */
 @interface NWFlippedView : NSView
@@ -349,8 +349,8 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
 
   if (!s->enabled)
     {
-      *word = @"Inactive";
-      *sentence = [NSString stringWithFormat:@"%@ is turned off.", name];
+      *word = NSLocalizedString(@"Inactive", nil);
+      *sentence = [NSString stringWithFormat:NSLocalizedString(@"%@ is turned off.", nil), name];
       return NWGrey;
     }
   if (s->wifi)
@@ -359,66 +359,66 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
 
       if (joining != nil && !(s->authenticated && [ssid isEqual:joining]))
         {
-          *word = @"Joining";
-          *sentence = [NSString stringWithFormat:@"%@ is joining \"%@\".",
+          *word = NSLocalizedString(@"Joining", nil);
+          *sentence = [NSString stringWithFormat:NSLocalizedString(@"%@ is joining \"%@\".", nil),
                                 name, joining];
           return NWYellow;
         }
       if (!s->airport || [ssid length] == 0)
         {
-          *word = @"Not Connected";
+          *word = NSLocalizedString(@"Not Connected", nil);
           *sentence = [NSString stringWithFormat:
-                         @"%@ is on but isn't connected to a network.", name];
+                         NSLocalizedString(@"%@ is on but isn't connected to a network.", nil), name];
           return NWRed;
         }
       if (!s->authenticated)
         {
-          *word = @"Joining";
-          *sentence = [NSString stringWithFormat:@"%@ is joining \"%@\".",
+          *word = NSLocalizedString(@"Joining", nil);
+          *sentence = [NSString stringWithFormat:NSLocalizedString(@"%@ is joining \"%@\".", nil),
                                 name, ssid];
           return NWYellow;
         }
       if ([address length] == 0 || selfAssigned)
         {
-          *word = selfAssigned ? @"Self-Assigned IP" : @"No IP Address";
+          *word = selfAssigned ? NSLocalizedString(@"Self-Assigned IP", nil) : NSLocalizedString(@"No IP Address", nil);
           *sentence = [NSString stringWithFormat:
-                         @"%@ is connected to \"%@\" but has no address "
-                         @"from it yet%@.", name, ssid,
-                         selfAssigned ? @" (it gave itself one)" : @""];
+                         NSLocalizedString(@"%@ is connected to \"%@\" but has no address "
+                         @"from it yet%@.", nil), name, ssid,
+                         selfAssigned ? NSLocalizedString(@" (it gave itself one)", nil) : @""];
           return NWYellow;
         }
-      *word = @"Connected";
+      *word = NSLocalizedString(@"Connected", nil);
       *sentence = [NSString stringWithFormat:
-                     @"%@ is connected to \"%@\" and has the IP address "
-                     @"%@.", name, ssid, address];
+                     NSLocalizedString(@"%@ is connected to \"%@\" and has the IP address "
+                     @"%@.", nil), name, ssid, address];
       return NWGreen;
     }
   if (s->linkActive == 0)
     {
-      *word = @"Cable Unplugged";
+      *word = NSLocalizedString(@"Cable Unplugged", nil);
       *sentence = [NSString stringWithFormat:
-                     @"The cable for %@ isn't plugged in.", name];
+                     NSLocalizedString(@"The cable for %@ isn't plugged in.", nil), name];
       return NWRed;
     }
   if (s->ipv4Method == NWIPv4Off && s->ipv6Method == NWIPv6Off)
     {
-      *word = @"Not Configured";
+      *word = NSLocalizedString(@"Not Configured", nil);
       *sentence = [NSString stringWithFormat:
-                     @"%@ has IPv4 and IPv6 turned off.", name];
+                     NSLocalizedString(@"%@ has IPv4 and IPv6 turned off.", nil), name];
       return NWRed;
     }
   if ([address length] == 0 || selfAssigned)
     {
-      *word = selfAssigned ? @"Self-Assigned IP" : @"No IP Address";
+      *word = selfAssigned ? NSLocalizedString(@"Self-Assigned IP", nil) : NSLocalizedString(@"No IP Address", nil);
       *sentence = [NSString stringWithFormat:
-                     @"%@ is connected but has no address%@.", name,
-                     selfAssigned ? @" from DHCP (it gave itself one)"
-                                  : @" yet"];
+                     NSLocalizedString(@"%@ is connected but has no address%@.", nil), name,
+                     selfAssigned ? NSLocalizedString(@" from DHCP (it gave itself one)", nil)
+                                  : NSLocalizedString(@" yet", nil)];
       return NWYellow;
     }
-  *word = @"Connected";
+  *word = NSLocalizedString(@"Connected", nil);
   *sentence = [NSString stringWithFormat:
-                 @"%@ is connected and has the IP address %@.", name,
+                 NSLocalizedString(@"%@ is connected and has the IP address %@.", nil), name,
                  address];
   return NWGreen;
 }
@@ -529,7 +529,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Network"];
+  [window setTitle:NSLocalizedString(@"Network", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"Network"];
   [window setDelegate:self];
@@ -628,9 +628,9 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
 
   if (![self hasChanges])
     return YES;
-  answer = NSRunAlertPanel (@"Network", @"You have changed the network "
-                            @"settings. Apply the changes?", @"Apply",
-                            @"Cancel", @"Don't Apply");
+  answer = NSRunAlertPanel (NSLocalizedString(@"Network", nil), NSLocalizedString(@"You have changed the network "
+                            @"settings. Apply the changes?", nil), NSLocalizedString(@"Apply", nil),
+                            NSLocalizedString(@"Cancel", nil), NSLocalizedString(@"Don't Apply", nil));
   if (answer == NSAlertDefaultReturn)
     {
       [self applyChanges:nil];
@@ -738,34 +738,34 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Network"]);
-  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Edit"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Network", nil)]);
+  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Edit", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Network"
+  [menu addItemWithTitle:NSLocalizedString(@"About Network", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
   /* The fields take typing, so cut, copy and paste. */
-  item = [menu addItemWithTitle:@"Edit" action:NULL keyEquivalent:@""];
-  [edit addItemWithTitle:@"Cut" action:@selector (cut:) keyEquivalent:@"x"];
-  [edit addItemWithTitle:@"Copy" action:@selector (copy:) keyEquivalent:@"c"];
-  [edit addItemWithTitle:@"Paste" action:@selector (paste:)
+  item = [menu addItemWithTitle:NSLocalizedString(@"Edit", nil) action:NULL keyEquivalent:@""];
+  [edit addItemWithTitle:NSLocalizedString(@"Cut", nil) action:@selector (cut:) keyEquivalent:@"x"];
+  [edit addItemWithTitle:NSLocalizedString(@"Copy", nil) action:@selector (copy:) keyEquivalent:@"c"];
+  [edit addItemWithTitle:NSLocalizedString(@"Paste", nil) action:@selector (paste:)
            keyEquivalent:@"v"];
-  [edit addItemWithTitle:@"Select All" action:@selector (selectAll:)
+  [edit addItemWithTitle:NSLocalizedString(@"Select All", nil) action:@selector (selectAll:)
            keyEquivalent:@"a"];
   [menu setSubmenu:edit forItem:item];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -785,11 +785,11 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                        initWithFrame:NSMakeRect (0, 0, width,
                                                                  NWNamesHeight)]);
 
-  [view addSubview:NWRowLabel (y, @"Computer Name:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"Computer Name:", nil))];
   nameField = [self field:NSMakeRect (NWFieldX, y, 300, NWFieldHeight)];
   [view addSubview:nameField];
   y += NWRowStep;
-  [view addSubview:NWRowLabel (y, @"Local Hostname:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"Local Hostname:", nil))];
   localField = [self field:NSMakeRect (NWFieldX, y, 220, NWFieldHeight)];
   [view addSubview:localField];
   [view addSubview:NWLabel (NSMakeRect (NWFieldX + 224, y + 1, 60, 20),
@@ -813,7 +813,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   NSTabViewItem *item;
   NSRect inner;
 
-  [view addSubview:NWRowLabel (y, @"Status:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"Status:", nil))];
   statusLight = AUTORELEASE ([[NSImageView alloc]
                                initWithFrame:NSMakeRect (NWFieldX, y + 4, 14,
                                                          14)]);
@@ -833,7 +833,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   wifiBox = AUTORELEASE ([[NWFlippedView alloc]
                            initWithFrame:NSMakeRect (0, y, width,
                                                      NWWiFiHeight)]);
-  [wifiBox addSubview:NWRowLabel (0, @"Network Name:")];
+  [wifiBox addSubview:NWRowLabel (0, NSLocalizedString(@"Network Name:", nil))];
   networkPopup = AUTORELEASE ([[NSPopUpButton alloc]
                                 initWithFrame:NSMakeRect (NWFieldX, 0, 260,
                                                           NWFieldHeight)
@@ -845,7 +845,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                    initWithFrame:NSMakeRect (NWFieldX,
                                                              NWRowStep, 170,
                                                              NWButtonHeight)]);
-  [joinOtherButton setTitle:@"Join Other Network…"];
+  [joinOtherButton setTitle:NSLocalizedString(@"Join Other Network…", nil)];
   [joinOtherButton setTarget:self];
   [joinOtherButton setAction:@selector (joinOther:)];
   [wifiBox addSubview:joinOtherButton];
@@ -854,9 +854,9 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                                               + NWButtonGap,
                                                               NWRowStep, 110,
                                                               NWButtonHeight)]);
-  [disconnectButton setTitle:@"Disconnect"];
-  [disconnectButton setToolTip:@"Leave the network. WLAN doesn't join it "
-                               @"again by itself until you choose it."];
+  [disconnectButton setTitle:NSLocalizedString(@"Disconnect", nil)];
+  [disconnectButton setToolTip:NSLocalizedString(@"Leave the network. WLAN doesn't join it "
+                               @"again by itself until you choose it.", nil)];
   [disconnectButton setTarget:self];
   [disconnectButton setAction:@selector (disconnect:)];
   [wifiBox addSubview:disconnectButton];
@@ -866,7 +866,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                                               300,
                                                               NWSwitchHeight)]);
   [showInDockButton setButtonType:NSSwitchButton];
-  [showInDockButton setTitle:@"Show WLAN status in Dock"];
+  [showInDockButton setTitle:NSLocalizedString(@"Show WLAN status in Dock", nil)];
   [showInDockButton setTarget:self];
   [showInDockButton setAction:@selector (toggleShowInDock:)];
   [wifiBox addSubview:showInDockButton];
@@ -882,7 +882,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   inner = [tabView contentRect];
   inner.origin = NSZeroPoint;
   item = AUTORELEASE ([[NSTabViewItem alloc] initWithIdentifier:@"tcpip"]);
-  [item setLabel:@"TCP/IP"];
+  [item setLabel:NSLocalizedString(@"TCP/IP", nil)];
   [item setView:[self tcpipTab:inner]];
   [tabView addTabViewItem:item];
   item = AUTORELEASE ([[NSTabViewItem alloc] initWithIdentifier:@"dns"]);
@@ -890,7 +890,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   [item setView:[self dnsTab:inner]];
   [tabView addTabViewItem:item];
   item = AUTORELEASE ([[NSTabViewItem alloc] initWithIdentifier:@"hardware"]);
-  [item setLabel:@"Hardware"];
+  [item setLabel:NSLocalizedString(@"Hardware", nil)];
   [item setView:[self hardwareTab:inner]];
   [tabView addTabViewItem:item];
   return view;
@@ -902,54 +902,54 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                        initWithFrame:frame]);
   CGFloat y = 12;
 
-  [view addSubview:NWRowLabel (y, @"Configure IPv4:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"Configure IPv4:", nil))];
   ipv4Popup = AUTORELEASE ([[NSPopUpButton alloc]
                              initWithFrame:NSMakeRect (NWFieldX, y, 250,
                                                        NWFieldHeight)
                                  pullsDown:NO]);
-  [ipv4Popup addItemWithTitle:@"Using DHCP"];
-  [ipv4Popup addItemWithTitle:@"Using DHCP with manual address"];
-  [ipv4Popup addItemWithTitle:@"Manually"];
-  [ipv4Popup addItemWithTitle:@"Off"];
+  [ipv4Popup addItemWithTitle:NSLocalizedString(@"Using DHCP", nil)];
+  [ipv4Popup addItemWithTitle:NSLocalizedString(@"Using DHCP with manual address", nil)];
+  [ipv4Popup addItemWithTitle:NSLocalizedString(@"Manually", nil)];
+  [ipv4Popup addItemWithTitle:NSLocalizedString(@"Off", nil)];
   [ipv4Popup setTarget:self];
   [ipv4Popup setAction:@selector (chooseIPv4:)];
   [view addSubview:ipv4Popup];
   y += NWRowStep;
-  [view addSubview:NWRowLabel (y, @"IPv4 Address:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"IPv4 Address:", nil))];
   ipv4Address = [self field:NSMakeRect (NWFieldX, y, 160, NWFieldHeight)];
   [view addSubview:ipv4Address];
   y += NWRowStep;
-  [view addSubview:NWRowLabel (y, @"Subnet Mask:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"Subnet Mask:", nil))];
   ipv4Mask = [self field:NSMakeRect (NWFieldX, y, 160, NWFieldHeight)];
   [view addSubview:ipv4Mask];
   y += NWRowStep;
-  [view addSubview:NWRowLabel (y, @"Router:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"Router:", nil))];
   ipv4Router = [self field:NSMakeRect (NWFieldX, y, 160, NWFieldHeight)];
   [view addSubview:ipv4Router];
   y += NWRowStep + NWGroupGap - NWRowGap;
 
-  [view addSubview:NWRowLabel (y, @"Configure IPv6:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"Configure IPv6:", nil))];
   ipv6Popup = AUTORELEASE ([[NSPopUpButton alloc]
                              initWithFrame:NSMakeRect (NWFieldX, y, 250,
                                                        NWFieldHeight)
                                  pullsDown:NO]);
-  [ipv6Popup addItemWithTitle:@"Automatically"];
-  [ipv6Popup addItemWithTitle:@"Manually"];
-  [ipv6Popup addItemWithTitle:@"Link-local only"];
-  [ipv6Popup addItemWithTitle:@"Off"];
+  [ipv6Popup addItemWithTitle:NSLocalizedString(@"Automatically", nil)];
+  [ipv6Popup addItemWithTitle:NSLocalizedString(@"Manually", nil)];
+  [ipv6Popup addItemWithTitle:NSLocalizedString(@"Link-local only", nil)];
+  [ipv6Popup addItemWithTitle:NSLocalizedString(@"Off", nil)];
   [ipv6Popup setTarget:self];
   [ipv6Popup setAction:@selector (chooseIPv6:)];
   [view addSubview:ipv6Popup];
   y += NWRowStep;
-  [view addSubview:NWRowLabel (y, @"IPv6 Address:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"IPv6 Address:", nil))];
   ipv6Address = [self field:NSMakeRect (NWFieldX, y, 290, NWFieldHeight)];
   [view addSubview:ipv6Address];
   y += NWRowStep;
-  [view addSubview:NWRowLabel (y, @"Prefix Length:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"Prefix Length:", nil))];
   ipv6Prefix = [self field:NSMakeRect (NWFieldX, y, 60, NWFieldHeight)];
   [view addSubview:ipv6Prefix];
   y += NWRowStep;
-  [view addSubview:NWRowLabel (y, @"Router:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"Router:", nil))];
   ipv6Router = [self field:NSMakeRect (NWFieldX, y, 290, NWFieldHeight)];
   [view addSubview:ipv6Router];
   return view;
@@ -961,11 +961,11 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                        initWithFrame:frame]);
   CGFloat width = NSWidth (frame) - NWFieldX - NWMargin, y = 12;
 
-  [view addSubview:NWRowLabel (y, @"DNS Servers:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"DNS Servers:", nil))];
   dnsField = [self field:NSMakeRect (NWFieldX, y, width, NWFieldHeight)];
   [view addSubview:dnsField];
   y += NWRowStep;
-  [view addSubview:NWRowLabel (y, @"Search Domains:")];
+  [view addSubview:NWRowLabel (y, NSLocalizedString(@"Search Domains:", nil))];
   searchField = [self field:NSMakeRect (NWFieldX, y, width, NWFieldHeight)];
   [view addSubview:searchField];
   y += NWRowStep + 4;
@@ -1006,7 +1006,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                                          NWButtonInset,
                                                          NWButtonWidth,
                                                          NWButtonHeight)]);
-  [applyButton setTitle:@"Apply"];
+  [applyButton setTitle:NSLocalizedString(@"Apply", nil)];
   [applyButton setTarget:self];
   [applyButton setAction:@selector (applyChanges:)];
   [row addSubview:applyButton];
@@ -1018,7 +1018,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                                           NWButtonInset,
                                                           NWButtonWidth,
                                                           NWButtonHeight)]);
-  [revertButton setTitle:@"Revert"];
+  [revertButton setTitle:NSLocalizedString(@"Revert", nil)];
   [revertButton setTarget:self];
   [revertButton setAction:@selector (revert:)];
   [row addSubview:revertButton];
@@ -1150,9 +1150,9 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                                   : NWString (names.localHostName);
   [localNote setStringValue:
       [local length] > 0
-        ? [NSString stringWithFormat:@"Computers on your local network can "
-                    @"reach this computer at %@.local.", local]
-        : @"This computer has no local host name yet."];
+        ? [NSString stringWithFormat:NSLocalizedString(@"Computers on your local network can "
+                    @"reach this computer at %@.local.", nil), local]
+        : NSLocalizedString(@"This computer has no local host name yet.", nil)];
 }
 
 - (void)updateService
@@ -1171,8 +1171,8 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
       [statusLight setImage:nil];
       [statusLabel setStringValue:@""];
       [statusNote setStringValue:[self serviceCount] == 0
-                    ? @"There are no network services. They're made when a "
-                      @"network interface appears."
+                    ? NSLocalizedString(@"There are no network services. They're made when a "
+                      @"network interface appears.", nil)
                     : @""];
       [wifiBox setHidden:YES];
       [tabView setHidden:YES];
@@ -1205,7 +1205,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   while ([ipv4Popup numberOfItems] > 4)
     [ipv4Popup removeItemAtIndex:4];
   if (m4 == NWIPv4Other)
-    [ipv4Popup addItemWithTitle:@"Other (set with scutil)"];
+    [ipv4Popup addItemWithTitle:NSLocalizedString(@"Other (set with scutil)", nil)];
   [ipv4Popup selectItemAtIndex:m4];
   [ipv4Popup setEnabled:unlocked];
   [self setField:ipv4Address
@@ -1226,7 +1226,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   while ([ipv6Popup numberOfItems] > 4)
     [ipv6Popup removeItemAtIndex:4];
   if (m6 == NWIPv6Other)
-    [ipv6Popup addItemWithTitle:@"Other (set with scutil)"];
+    [ipv6Popup addItemWithTitle:NSLocalizedString(@"Other (set with scutil)", nil)];
   [ipv6Popup selectItemAtIndex:m6];
   [ipv6Popup setEnabled:unlocked];
   {
@@ -1256,16 +1256,16 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   [self setField:searchField to:[search componentsJoinedByString:@", "]
         editable:unlocked];
   note = [NSMutableString string];
-  [note appendFormat:@"In use: %@",
+  [note appendFormat:NSLocalizedString(@"In use: %@", nil),
         s->dnsServersNow[0] != '\0'
           ? [NWLines (s->dnsServersNow) componentsJoinedByString:@", "]
-          : @"no DNS servers"];
+          : NSLocalizedString(@"no DNS servers", nil)];
   if (s->searchDomainsNow[0] != '\0')
-    [note appendFormat:@"; searching %@",
+    [note appendFormat:NSLocalizedString(@"; searching %@", nil),
           [NWLines (s->searchDomainsNow) componentsJoinedByString:@", "]];
   [note appendString:@".\n\n"];
-  [note appendString:@"Leave a field empty to use what DHCP gives. "
-                     @"Separate several with commas or spaces."];
+  [note appendString:NSLocalizedString(@"Leave a field empty to use what DHCP gives. "
+                     @"Separate several with commas or spaces.", nil)];
   [dnsNote setStringValue:note];
 
   [self updateHardware:s];
@@ -1286,7 +1286,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   if (joiningSSID != nil)
     current = joiningSSID;
   [networkPopup addItemWithTitle:current != nil ? current
-                                   : @"No network selected"];
+                                   : NSLocalizedString(@"No network selected", nil)];
   [[networkPopup lastItem] setEnabled:NO];
   e = [networks objectEnumerator];
   while ((net = [e nextObject]) != nil)
@@ -1316,8 +1316,8 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   /* No separators: a popup shows one as an empty row. */
   if (!listed)
     {
-      [networkPopup addItemWithTitle:scanning ? @"Looking for networks…"
-                                              : @"No other networks found"];
+      [networkPopup addItemWithTitle:scanning ? NSLocalizedString(@"Looking for networks…", nil)
+                                              : NSLocalizedString(@"No other networks found", nil)];
       [[networkPopup lastItem] setEnabled:NO];
     }
   [networkPopup selectItemAtIndex:0];
@@ -1330,14 +1330,14 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
 {
   NSMutableString *text = [NSMutableString string];
 
-  [text appendFormat:@"Interface: %@\n", s->device[0] != '\0'
+  [text appendFormat:NSLocalizedString(@"Interface: %@\n", nil), s->device[0] != '\0'
                        ? NWString (s->device) : @"none"];
-  [text appendFormat:@"Type: %@\n", s->wifi ? @"WLAN (IEEE 802.11)"
-                                            : @"Ethernet"];
-  [text appendFormat:@"Hardware address: %@\n",
+  [text appendFormat:NSLocalizedString(@"Type: %@\n", nil), s->wifi ? NSLocalizedString(@"WLAN (IEEE 802.11)", nil)
+                                            : NSLocalizedString(@"Ethernet", nil)];
+  [text appendFormat:NSLocalizedString(@"Hardware address: %@\n", nil),
         s->hardwareAddress[0] != '\0' ? NWString (s->hardwareAddress)
                                       : @"unknown"];
-  [text appendFormat:@"Service ID: %@\n", NWString (s->serviceID)];
+  [text appendFormat:NSLocalizedString(@"Service ID: %@\n", nil), NWString (s->serviceID)];
   if (s->wifi && s->airport && s->ssid[0] != '\0')
     {
       NSEnumerator *e = [networks objectEnumerator];
@@ -1355,12 +1355,12 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
           channel = [[seen objectForKey:@"channel"] intValue];
         }
       [text appendString:@"\n"];
-      [text appendFormat:@"Network: %@\n", NWString (s->ssid)];
-      [text appendFormat:@"Access point (BSSID): %@\n", NWString (s->bssid)];
+      [text appendFormat:NSLocalizedString(@"Network: %@\n", nil), NWString (s->ssid)];
+      [text appendFormat:NSLocalizedString(@"Access point (BSSID): %@\n", nil), NWString (s->bssid)];
       if (channel > 0)
-        [text appendFormat:@"Channel: %d\n", channel];
-      [text appendFormat:@"Signal: %d dBm\n", rssi];
-      [text appendFormat:@"Security: %@\n", NWString (s->security)];
+        [text appendFormat:NSLocalizedString(@"Channel: %d\n", nil), channel];
+      [text appendFormat:NSLocalizedString(@"Signal: %d dBm\n", nil), rssi];
+      [text appendFormat:NSLocalizedString(@"Security: %@\n", nil), NWString (s->security)];
     }
   [hardwareLabel setStringValue:text];
 }
@@ -1601,7 +1601,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
     }
   if (status != 0)
     {
-      NSRunAlertPanel (@"Network", @"Couldn't join \"%@\": %s", @"OK", nil,
+      NSRunAlertPanel (NSLocalizedString(@"Network", nil), NSLocalizedString(@"Couldn't join \"%@\": %s", nil), @"OK", nil,
                        nil, ssid, NWWiFiMessage (status));
       return;
     }
@@ -1620,7 +1620,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   DESTROY (joiningSSID);
   status = NWWiFiDisconnect ([wifiInterface UTF8String]);
   if (status != 0)
-    NSRunAlertPanel (@"Network", @"%s", @"OK", nil, nil,
+    NSRunAlertPanel (NSLocalizedString(@"Network", nil), @"%s", @"OK", nil, nil,
                      NWWiFiMessage (status));
   DESTROY (shownState);
   [self reload];
@@ -1640,7 +1640,7 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
                     ? NSOnState : NSOffState];
   [showInDockButton setEnabled:installed];
   [showInDockButton setToolTip:installed ? nil
-                    : @"The Dock's WLAN extra isn't installed."];
+                    : NSLocalizedString(@"The Dock's WLAN extra isn't installed.", nil)];
 }
 
 /* ---- Apply and Revert ---- */
@@ -1656,41 +1656,41 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
   int prefix;
 
   if (m4 == NWIPv4Other || m6 == NWIPv6Other)
-    return @"Choose how to configure IPv4 and IPv6.";
+    return NSLocalizedString(@"Choose how to configure IPv4 and IPv6.", nil);
   if ((m4 == NWIPv4Manual || m4 == NWIPv4DHCPManualAddress)
       && !NWIsIPv4 ([d objectForKey:NBNetIPv4Address]))
-    return @"Type an IPv4 address, such as 192.168.1.20.";
+    return NSLocalizedString(@"Type an IPv4 address, such as 192.168.1.20.", nil);
   if (m4 == NWIPv4Manual && !NWIsMask ([d objectForKey:NBNetIPv4SubnetMask]))
-    return @"Type a subnet mask, such as 255.255.255.0.";
+    return NSLocalizedString(@"Type a subnet mask, such as 255.255.255.0.", nil);
   router = [d objectForKey:NBNetIPv4Router];
   if (m4 == NWIPv4Manual && [router length] > 0 && !NWIsIPv4 (router))
-    return @"The router must be an IPv4 address.";
+    return NSLocalizedString(@"The router must be an IPv4 address.", nil);
   if (m6 == NWIPv6Manual)
     {
       NSString *address = [d objectForKey:NBNetIPv6Address];
 
       prefix = [[d objectForKey:NBNetIPv6PrefixLength] intValue];
       if (!NWIsIPv6 (address) || [address hasPrefix:@"fe80:"])
-        return @"Type an IPv6 address that isn't link-local "
-               @"(not fe80::...).";
+        return NSLocalizedString(@"Type an IPv6 address that isn't link-local "
+               @"(not fe80::...).", nil);
       if (prefix < 1 || prefix > 128)
-        return @"The prefix length is a number from 1 to 128.";
+        return NSLocalizedString(@"The prefix length is a number from 1 to 128.", nil);
       router = [d objectForKey:NBNetIPv6Router];
       if ([router length] > 0 && !NWIsIPv6 (router))
-        return @"The IPv6 router must be an IPv6 address.";
+        return NSLocalizedString(@"The IPv6 router must be an IPv6 address.", nil);
     }
   if ([[d objectForKey:NBNetDNSServers] count] > 8
       || [[d objectForKey:NBNetSearchDomains] count] > 8)
-    return @"Give at most eight DNS servers and eight search domains.";
+    return NSLocalizedString(@"Give at most eight DNS servers and eight search domains.", nil);
   e = [[d objectForKey:NBNetDNSServers] objectEnumerator];
   while ((entry = [e nextObject]) != nil)
     if (!NWIsIPv4 (entry) && !NWIsIPv6 (entry))
-      return [NSString stringWithFormat:@"\"%@\" isn't a DNS server's "
-                       @"address.", entry];
+      return [NSString stringWithFormat:NSLocalizedString(@"\"%@\" isn't a DNS server's "
+                       @"address.", nil), entry];
   e = [[d objectForKey:NBNetSearchDomains] objectEnumerator];
   while ((entry = [e nextObject]) != nil)
     if (!NWIsDomain (entry))
-      return [NSString stringWithFormat:@"\"%@\" isn't a domain name.",
+      return [NSString stringWithFormat:NSLocalizedString(@"\"%@\" isn't a domain name.", nil),
                        entry];
   return nil;
 }
@@ -1733,9 +1733,9 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
         return NO;		/* cancelled: nothing to say */
     }
   if (status != NBAuthorizationOK)
-    NSRunAlertPanel (@"Network", @"%@", @"OK", nil, nil,
+    NSRunAlertPanel (NSLocalizedString(@"Network", nil), @"%@", @"OK", nil, nil,
                      status == NBAuthorizationInvalid
-                       ? @"The settings weren't accepted."
+                       ? NSLocalizedString(@"The settings weren't accepted.", nil)
                        : [NBAuthorization messageForStatus:status]);
   return status == NBAuthorizationOK;
 }
@@ -1754,14 +1754,14 @@ NWStatus (const NWService *s, NSString *joining, NSString **word,
       if (pendingName != nil && [[pendingName stringByTrimmingCharactersInSet:
                                    [NSCharacterSet whitespaceCharacterSet]]
                                   length] == 0)
-        problem = @"Type a name for the computer.";
+        problem = NSLocalizedString(@"Type a name for the computer.", nil);
       else if (pendingLocalName != nil && !NWIsLocalName (pendingLocalName))
-        problem = @"The local host name can have letters, digits and "
-                  @"hyphens (not at either end), at most 63.";
+        problem = NSLocalizedString(@"The local host name can have letters, digits and "
+                  @"hyphens (not at either end), at most 63.", nil);
     }
   if (problem != nil)
     {
-      NSRunAlertPanel (@"Network", @"%@", @"OK", nil, nil, problem);
+      NSRunAlertPanel (NSLocalizedString(@"Network", nil), @"%@", @"OK", nil, nil, problem);
       return;
     }
   if (![lockView isUnlocked] && ![lockView unlock])

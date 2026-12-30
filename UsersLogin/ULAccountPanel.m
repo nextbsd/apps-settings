@@ -80,27 +80,27 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
   CGFloat y = height - ULFieldsTop;
 
   ASSIGN (p->taken, names);
-  [p newPanelWithHeight:height title:@"Add a user"
-                   text:@"The account's home will be in /Local/Users. Leave "
-                        @"the password empty for an account without one."];
-  p->fullName = [p field:[NSTextField class] label:@"Full name:" y:y];
+  [p newPanelWithHeight:height title:NSLocalizedString(@"Add a user", nil)
+                   text:NSLocalizedString(@"The account's home will be in /Local/Users. Leave "
+                        @"the password empty for an account without one.", nil)];
+  p->fullName = [p field:[NSTextField class] label:NSLocalizedString(@"Full name:", nil) y:y];
   [p->fullName setDelegate:p];
   y -= ULFieldStep;
-  p->shortName = [p field:[NSTextField class] label:@"Short name:" y:y];
+  p->shortName = [p field:[NSTextField class] label:NSLocalizedString(@"Short name:", nil) y:y];
   [p->shortName setDelegate:p];
   y -= ULFieldStep;
-  p->password = [p field:[NSSecureTextField class] label:@"Password:" y:y];
+  p->password = [p field:[NSSecureTextField class] label:NSLocalizedString(@"Password:", nil) y:y];
   y -= ULFieldStep;
-  p->verify = [p field:[NSSecureTextField class] label:@"Verify:" y:y];
+  p->verify = [p field:[NSSecureTextField class] label:NSLocalizedString(@"Verify:", nil) y:y];
   y -= ULRowGap + ULSwitchHeight;
   p->adminBox = AUTORELEASE ([[NSButton alloc]
                                initWithFrame:NSMakeRect (ULFieldX - 2, y,
                                                          ULFieldWidth + 2,
                                                          ULSwitchHeight)]);
   [p->adminBox setButtonType:NSSwitchButton];
-  [p->adminBox setTitle:@"Administrator"];
+  [p->adminBox setTitle:NSLocalizedString(@"Administrator", nil)];
   [[p->panel contentView] addSubview:p->adminBox];
-  [p buttons:@"Create User" y:y];
+  [p buttons:NSLocalizedString(@"Create User", nil) y:y];
 
   if ([p runOver:window first:p->fullName] != NSOKButton)
     return nil;
@@ -125,20 +125,20 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
 
   [p newPanelWithHeight:height
                   title:[NSString stringWithFormat:
-                                    @"Change the password of \"%@\"",
+                                    NSLocalizedString(@"Change the password of \"%@\"", nil),
                                   [account fullName]]
-                   text:@"Leave the new password empty for no password."];
+                   text:NSLocalizedString(@"Leave the new password empty for no password.", nil)];
   if (askOld)
     {
       p->oldPassword = [p field:[NSSecureTextField class]
-                          label:@"Old password:" y:y];
+                          label:NSLocalizedString(@"Old password:", nil) y:y];
       y -= ULFieldStep;
     }
-  p->password = [p field:[NSSecureTextField class] label:@"New password:"
+  p->password = [p field:[NSSecureTextField class] label:NSLocalizedString(@"New password:", nil)
                        y:y];
   y -= ULFieldStep;
-  p->verify = [p field:[NSSecureTextField class] label:@"Verify:" y:y];
-  [p buttons:@"Change Password" y:y];
+  p->verify = [p field:[NSSecureTextField class] label:NSLocalizedString(@"Verify:", nil) y:y];
+  [p buttons:NSLocalizedString(@"Change Password", nil) y:y];
 
   if ([p runOver:window first:askOld ? p->oldPassword : p->password]
       != NSOKButton)
@@ -187,7 +187,7 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
                 styleMask:NSTitledWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [panel setTitle:@"Users & Login"];
+  [panel setTitle:NSLocalizedString(@"Users & Login", nil)];
   [panel setLevel:NSModalPanelWindowLevel];
   [panel setReleasedWhenClosed:NO];
   [panel setHidesOnDeactivate:NO];
@@ -254,7 +254,7 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
                                                - ULButtonWidth, ULPanelBottom,
                                                ULButtonWidth,
                                                ULButtonHeight)]);
-  [b setTitle:@"Cancel"];
+  [b setTitle:NSLocalizedString(@"Cancel", nil)];
   [b setKeyEquivalent:@"\e"];
   [b setTarget:self];
   [b setAction:@selector (cancel:)];
@@ -282,7 +282,7 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
 {
   if ([[password stringValue] isEqual:[verify stringValue]])
     return YES;
-  [error setStringValue:@"The two passwords aren't the same."];
+  [error setStringValue:NSLocalizedString(@"The two passwords aren't the same.", nil)];
   [verify setStringValue:@""];
   [panel makeFirstResponder:verify];
   return NO;
@@ -298,12 +298,12 @@ ULLabel (NSRect frame, NSString *text, NSFont *font)
       if ([[[fullName stringValue]
              stringByTrimmingCharactersInSet:
                [NSCharacterSet whitespaceCharacterSet]] length] == 0)
-        problem = @"Type the full name of the person the account is for.";
+        problem = NSLocalizedString(@"Type the full name of the person the account is for.", nil);
       else if ([[fullName stringValue] rangeOfString:@":"].location
                != NSNotFound)
-        problem = @"A full name can't have a \":\".";
+        problem = NSLocalizedString(@"A full name can't have a \":\".", nil);
       else if (problem == nil && [taken containsObject:name])
-        problem = @"There's already an account with that short name.";
+        problem = NSLocalizedString(@"There's already an account with that short name.", nil);
       if (problem != nil)
         {
           [error setStringValue:problem];

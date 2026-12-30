@@ -17,6 +17,8 @@ endif
 include $(GNUSTEP_MAKEFILES)/common.make
 
 APP_NAME = Screenshot
+Screenshot_LANGUAGES = English Japanese
+Screenshot_LOCALIZED_RESOURCE_FILES = Localizable.strings
 Screenshot_OBJC_FILES = main.m SSController.m SSOverlay.m SSToolbar.m \
 	SSThumbnail.m
 Screenshot_C_FILES = SSWindowServer.c SSRecorder.c

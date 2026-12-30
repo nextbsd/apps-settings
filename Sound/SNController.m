@@ -148,9 +148,9 @@ SNKindText (const SNAudioDevice *d)
 {
   switch (d->kind)
     {
-    case SNAudioBluetooth: return @"Bluetooth";
-    case SNAudioVirtual: return @"Virtual";
-    default: return @"Built-in";
+    case SNAudioBluetooth: return NSLocalizedString(@"Bluetooth", nil);
+    case SNAudioVirtual: return NSLocalizedString(@"Virtual", nil);
+    default: return NSLocalizedString(@"Built-in", nil);
     }
 }
 
@@ -250,7 +250,7 @@ SNKindText (const SNAudioDevice *d)
     NSLog (@"Sound: no pipe for notifications: %s", strerror (errno));
   audio = SNAudioOpen (wakeFDs[1]);
   dockExtra = [[SNDockExtra alloc] initWithIdentifier:SNDockExtraSound
-                                           bundleName:@"Sound"];
+                                           bundleName:NSLocalizedString(@"Sound", nil)];
   [dockExtra setTarget:self action:@selector (dockExtraChanged:)];
   [self findAlertSounds];
 
@@ -408,11 +408,11 @@ SNKindText (const SNAudioDevice *d)
     }
   if (d->kind == SNAudioBluetooth && !d->microphone
       && SNAudioSetMicrophone (audio, d, 1) != 0)
-    NSRunAlertPanel (@"Sound",
+    NSRunAlertPanel (NSLocalizedString(@"Sound", nil),
                      [NSString stringWithFormat:
-                                 @"Couldn't open the microphone of “%@”: "
+                                 NSLocalizedString(@"Couldn't open the microphone of “%@”: "
                                @"bluetoothd isn't answering, or its "
-                               @"hands-free link is down.",
+                               @"hands-free link is down.", nil),
                                SNString (d->name)],
                      @"OK", nil, nil);
   /* bluetoothd's notification brings the new state; until then show
@@ -444,8 +444,8 @@ SNKindText (const SNAudioDevice *d)
     ? [NBSettingsHelper setSoundOutput:key authorization:soundAuth]
     : [NBSettingsHelper setSoundInput:key authorization:soundAuth];
   if (status != NBAuthorizationOK)
-    NSRunAlertPanel (@"Sound",
-                     [NSString stringWithFormat:@"Couldn't switch to “%@”: %@",
+    NSRunAlertPanel (NSLocalizedString(@"Sound", nil),
+                     [NSString stringWithFormat:NSLocalizedString(@"Couldn't switch to “%@”: %@", nil),
                                SNString (d->name),
                                [NBAuthorization messageForStatus:status]],
                      @"OK", nil, nil);
@@ -454,24 +454,24 @@ SNKindText (const SNAudioDevice *d)
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Sound"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Sound", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Sound"
+  [menu addItemWithTitle:NSLocalizedString(@"About Sound", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -484,8 +484,8 @@ SNKindText (const SNAudioDevice *d)
   NSSize inner;
   CGFloat width = SNWindowWidth - 2 * SNMargin;
   CGFloat height, y;
-  NSArray *titles = [NSArray arrayWithObjects:@"Sound Effects", @"Output",
-                             @"Input", nil];
+  NSArray *titles = [NSArray arrayWithObjects:NSLocalizedString(@"Sound Effects", nil), NSLocalizedString(@"Output", nil),
+                             NSLocalizedString(@"Input", nil), nil];
   NSUInteger i;
 
   height = SNTopMargin + SNTabHeight + SNGroupGap + SNRowHeight + SNRowGap
@@ -496,7 +496,7 @@ SNKindText (const SNAudioDevice *d)
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Sound"];
+  [window setTitle:NSLocalizedString(@"Sound", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"Sound"];
   content = AUTORELEASE ([[SNFlippedView alloc]
@@ -525,7 +525,7 @@ SNKindText (const SNAudioDevice *d)
   y = SNTopMargin + SNTabHeight + SNGroupGap;
 
   [content addSubview:SNLabel (NSMakeRect (SNMargin, y + 1, SNLabelWidth, 20),
-                               @"Output volume:", nil)];
+                               NSLocalizedString(@"Output volume:", nil), nil)];
   volumeSlider = SNSlider (NSMakeRect (SNMargin + SNLabelWidth, y,
                                        width - SNLabelWidth - 90,
                                        SNRowHeight),
@@ -533,14 +533,14 @@ SNKindText (const SNAudioDevice *d)
   [content addSubview:volumeSlider];
   muteSwitch = SNSwitch (NSMakeRect (SNWindowWidth - SNMargin - 76, y + 2,
                                      76, SNSwitchHeight),
-                         @"Mute", self, @selector (muteChanged:));
+                         NSLocalizedString(@"Mute", nil), self, @selector (muteChanged:));
   [content addSubview:muteSwitch];
   y += SNRowHeight + SNRowGap;
 
   /* As macOS's "Show volume in menu bar". */
   dockSwitch = SNSwitch (NSMakeRect (SNMargin + SNLabelWidth, y,
                                      width - SNLabelWidth, SNSwitchHeight),
-                         @"Show volume in Dock", self,
+                         NSLocalizedString(@"Show volume in Dock", nil), self,
                          @selector (toggleDockExtra:));
   [content addSubview:dockSwitch];
   [self dockExtraChanged:dockExtra];
@@ -559,19 +559,19 @@ SNKindText (const SNAudioDevice *d)
   NSUInteger row;
 
   [view addSubview:SNLabel (NSMakeRect (SNTabInset, y, width, 18),
-                            @"Select an alert sound:", nil)];
+                            NSLocalizedString(@"Select an alert sound:", nil), nil)];
   y += 18 + SNLabelGap;
   alertTable = SNTable (view, NSMakeRect (SNTabInset, y, width,
                                           SNTableHeight + 20),
                         [NSArray arrayWithObjects:
-                                   @"name", @"Name",
+                                   @"name", NSLocalizedString(@"Name", nil),
                                    [NSNumber numberWithFloat:width - 24], nil],
                         self);
   [alertTable setHeaderView:nil];
   y += SNTableHeight + 20 + SNRowGap;
 
   [view addSubview:SNLabel (NSMakeRect (SNTabInset, y + 1, SNLabelWidth, 20),
-                            @"Alert volume:", nil)];
+                            NSLocalizedString(@"Alert volume:", nil), nil)];
   alertSlider = SNSlider (NSMakeRect (SNTabInset + SNLabelWidth, y,
                                       width - SNLabelWidth, SNRowHeight),
                           self, @selector (alertVolumeChanged:));
@@ -606,15 +606,15 @@ SNKindText (const SNAudioDevice *d)
   CGFloat width = size.width - 2 * SNTabInset, y = SNTabInset, kindW = 120;
 
   [view addSubview:SNLabel (NSMakeRect (SNTabInset, y, width, 18),
-                            @"Select a device for sound output:", nil)];
+                            NSLocalizedString(@"Select a device for sound output:", nil), nil)];
   y += 18 + SNLabelGap;
   outputTable = SNTable (view, NSMakeRect (SNTabInset, y, width,
                                            SNTableHeight),
                          [NSArray arrayWithObjects:
-                                    @"name", @"Name",
+                                    @"name", NSLocalizedString(@"Name", nil),
                                     [NSNumber numberWithFloat:
                                                 width - kindW - 24],
-                                    @"kind", @"Type",
+                                    @"kind", NSLocalizedString(@"Type", nil),
                                     [NSNumber numberWithFloat:kindW], nil],
                          self);
   y += SNTableHeight + SNLabelGap;
@@ -640,14 +640,14 @@ SNKindText (const SNAudioDevice *d)
   CGFloat tableH = SNTableHeight - 48;
 
   [view addSubview:SNLabel (NSMakeRect (SNTabInset, y, width, 18),
-                            @"Select a device for sound input:", nil)];
+                            NSLocalizedString(@"Select a device for sound input:", nil), nil)];
   y += 18 + SNLabelGap;
   inputTable = SNTable (view, NSMakeRect (SNTabInset, y, width, tableH),
                         [NSArray arrayWithObjects:
-                                   @"name", @"Name",
+                                   @"name", NSLocalizedString(@"Name", nil),
                                    [NSNumber numberWithFloat:
                                                width - kindW - 24],
-                                   @"kind", @"Type",
+                                   @"kind", NSLocalizedString(@"Type", nil),
                                    [NSNumber numberWithFloat:kindW], nil],
                         self);
   y += tableH + SNLabelGap;
@@ -658,7 +658,7 @@ SNKindText (const SNAudioDevice *d)
 
   inputVolumeLabel = SNLabel (NSMakeRect (SNTabInset, y + 1, SNLabelWidth,
                                           20),
-                              @"Input volume:", nil);
+                              NSLocalizedString(@"Input volume:", nil), nil);
   [view addSubview:inputVolumeLabel];
   inputSlider = SNSlider (NSMakeRect (SNTabInset + SNLabelWidth, y,
                                       width - SNLabelWidth, SNRowHeight),
@@ -667,7 +667,7 @@ SNKindText (const SNAudioDevice *d)
   y += SNRowHeight + SNRowGap;
 
   [view addSubview:SNLabel (NSMakeRect (SNTabInset, y + 1, SNLabelWidth, 20),
-                            @"Input level:", nil)];
+                            NSLocalizedString(@"Input level:", nil), nil)];
   levelView = AUTORELEASE ([[SNLevelView alloc]
                              initWithFrame:NSMakeRect (SNTabInset
                                                        + SNLabelWidth + 2,
@@ -802,7 +802,7 @@ SNKindText (const SNAudioDevice *d)
       [inputSlider setIntValue:0];
       [inputSlider setEnabled:NO];
       [inputSlider setToolTip:in != NULL && in->kind == SNAudioBluetooth
-                   ? @"A headset's microphone level is set on the headset."
+                   ? NSLocalizedString(@"A headset's microphone level is set on the headset.", nil)
                    : nil];
     }
 }
@@ -826,36 +826,36 @@ SNKindText (const SNAudioDevice *d)
      alert sound can still be chosen, and plays once one is there. */
   [alertSlider setEnabled:out != NULL && !outputStalled];
   [effectsNote setStringValue:out != NULL && !outputStalled ? @""
-               : @"No sound output device. The alert sound you choose "
-               @"is kept, and plays once one is connected."];
+               : NSLocalizedString(@"No sound output device. The alert sound you choose "
+               @"is kept, and plays once one is connected.", nil)];
   if (out == NULL)
     [detail setString:[outputs count]
-            ? @"No device is the output now."
-            : @"No sound output device. Headphones or a headset show "
-            @"here when they connect."];
+            ? NSLocalizedString(@"No device is the output now.", nil)
+            : NSLocalizedString(@"No sound output device. Headphones or a headset show "
+            @"here when they connect.", nil)];
   else if (out->kind == SNAudioBluetooth)
     {
-      [detail appendFormat:@"“%@” plays the sound (%s)",
+      [detail appendFormat:NSLocalizedString(@"“%@” plays the sound (%s)", nil),
               SNString (out->name), out->dsp];
       if (out->battery >= 0)
-        [detail appendFormat:@"; battery %d%%", out->battery];
+        [detail appendFormat:NSLocalizedString(@"; battery %d%%", nil), out->battery];
       [detail appendString:out->absoluteVolume >= 0
-              ? @". Its volume is the headset's own."
-              : @". It has no volume of its own, so the volume moves in "
-              @"6 dB steps."];
+              ? NSLocalizedString(@". Its volume is the headset's own.", nil)
+              : NSLocalizedString(@". It has no volume of its own, so the volume moves in "
+              @"6 dB steps.", nil)];
     }
   else
     {
-      [detail appendFormat:@"“%@” plays the sound (%s).",
+      [detail appendFormat:NSLocalizedString(@"“%@” plays the sound (%s).", nil),
               SNString (out->name), out->dsp];
       if (SNAudioOutputVolumeIsCoarse (out))
-        [detail appendString:@" Its volume moves in 6 dB steps."];
+        [detail appendString:NSLocalizedString(@" Its volume moves in 6 dB steps.", nil)];
     }
   if (out != NULL && outputStalled)
     [detail setString:[NSString stringWithFormat:
-                                  @"“%@” isn't answering (its mixer is "
+                                  NSLocalizedString(@"“%@” isn't answering (its mixer is "
                                 @"waiting for the device), so its volume "
-                                @"can't be changed now.",
+                                @"can't be changed now.", nil),
                                 SNString (out->name)]];
   [outputDetail setStringValue:detail];
 
@@ -864,13 +864,13 @@ SNKindText (const SNAudioDevice *d)
       kernel = YES;
   if ([outputs count] > 1 && kernel && SNAudioMixerRunning ())
     [outputNote setStringValue:
-                  @"Choose a device to play to it: sound that's playing "
+                  NSLocalizedString(@"Choose a device to play to it: sound that's playing "
                 @"moves at once. If it's unplugged, the built-in output "
-                @"plays until it's back."];
+                @"plays until it's back.", nil)];
   else if ([outputs count] > 1 && kernel)
     [outputNote setStringValue:
-                  @"Choosing another output needs audiod, the system "
-                @"mixer, which isn't running."];
+                  NSLocalizedString(@"Choosing another output needs audiod, the system "
+                @"mixer, which isn't running.", nil)];
   else
     [outputNote setStringValue:@""];
 }
@@ -893,33 +893,33 @@ SNKindText (const SNAudioDevice *d)
 
   if (in != NULL)
     [inputDetail setStringValue:
-                   [NSString stringWithFormat:@"“%@” records (%s).",
+                   [NSString stringWithFormat:NSLocalizedString(@"“%@” records (%s).", nil),
                              SNString (in->name), in->dsp]];
   else
-    [inputDetail setStringValue:[inputs count] ? @"No device records now."
-                                               : @"No sound input device. A "
+    [inputDetail setStringValue:[inputs count] ? NSLocalizedString(@"No device records now.", nil)
+                                               : NSLocalizedString(@"No sound input device. A "
                                                @"headset's microphone shows "
                                                @"here while its hands-free "
-                                               @"link is up."];
+                                               @"link is up.", nil)];
 
   if (headset != NULL && headset->microphone)
-    [note appendFormat:@"The microphone of “%@” is open, so it plays in "
+    [note appendFormat:NSLocalizedString(@"The microphone of “%@” is open, so it plays in "
           @"headset quality. Choose another input to hear it in stereo "
-          @"again.", SNString (headset->name)];
+          @"again.", nil), SNString (headset->name)];
   else if (headset != NULL)
-    [note appendFormat:@"While “%@” plays in stereo, recording gets "
+    [note appendFormat:NSLocalizedString(@"While “%@” plays in stereo, recording gets "
           @"silence. Choose it here to use its microphone; it then plays "
-          @"in headset quality, as on macOS.", SNString (headset->name)];
+          @"in headset quality, as on macOS.", nil), SNString (headset->name)];
   for (i = 0; i < [inputs count]; i++)
     if ([self deviceInRow:(NSInteger) i of:inputs]->kind == SNAudioKernel)
       kernel = YES;
   if (kernel && [inputs count] > 1 && SNAudioMixerRunning ())
-    [note appendFormat:@"%@Choose a device to record from it: recording "
+    [note appendFormat:NSLocalizedString(@"%@Choose a device to record from it: recording "
           @"that's running moves at once. If it's unplugged, the built-in "
-          @"input records until it's back.", [note length] ? @" " : @""];
+          @"input records until it's back.", nil), [note length] ? @" " : @""];
   else if (kernel && [inputs count] > 1)
-    [note appendFormat:@"%@Choosing another input needs audiod, the "
-          @"system mixer, which isn't running.",
+    [note appendFormat:NSLocalizedString(@"%@Choosing another input needs audiod, the "
+          @"system mixer, which isn't running.", nil),
           [note length] ? @" " : @""];
   [inputNote setStringValue:note];
 }
@@ -929,7 +929,7 @@ SNKindText (const SNAudioDevice *d)
 - (void)updateMeter
 {
   SNAudioDevice *in = [self defaultInput];
-  BOOL shown = [[[tabs selectedTabViewItem] identifier] isEqual:@"Input"]
+  BOOL shown = [[[tabs selectedTabViewItem] identifier] isEqual:NSLocalizedString(@"Input", nil)]
     && [window isVisible];
   NSString *ident = shown && in != NULL ? SNString (in->ident) : nil;
 
@@ -1185,7 +1185,7 @@ SNGlobalSetting (NSString *key)
               ? NSOnState : NSOffState];
   [dockSwitch setEnabled:installed];
   [dockSwitch setToolTip:installed ? nil
-              : @"The Dock's sound extra isn't installed."];
+              : NSLocalizedString(@"The Dock's sound extra isn't installed.", nil)];
 }
 
 @end

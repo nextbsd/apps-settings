@@ -38,7 +38,7 @@
                      - 2 * LRButtonGap)
 
 static NSString *const LRRight = @"org.nextbsd.settings.locale";
-static NSString *const LRReason = @"change the system language";
+#define LRReason NSLocalizedString(@"change the system language", nil)
 
 /* The NSGlobalDomain keys libs-base reads (LRLocales.h). */
 static NSString *const LRLanguagesKey = @"NSLanguages";
@@ -51,10 +51,12 @@ static NSString *const LRRowType = @"LRLanguageRow";
 /* The measurement and temperature popups' items, in order. */
 static NSString *const LRSystems[] = { @"metric", @"ussystem",
                                        @"uksystem" };
-static NSString *const LRSystemTitles[] = { @"Metric", @"US", @"UK" };
+/* Marks text that is localized where it is used (extract-strings.py). */
+#define NBMark(s) s
+static NSString *const LRSystemTitles[] = { NBMark(@"Metric"), NBMark(@"US"), NBMark(@"UK") };
 static NSString *const LRScales[] = { @"celsius", @"fahrenhe" };
-static NSString *const LRScaleTitles[] = { @"Celsius (°C)",
-                                           @"Fahrenheit (°F)" };
+static NSString *const LRScaleTitles[] = { NBMark(@"Celsius (°C)"),
+                                           NBMark(@"Fahrenheit (°F)") };
 
 /* ISO 4217's currencies without minor units, which the preview shows
    without decimals; libs-base's formatter doesn't take ICU's digits. */
@@ -229,7 +231,7 @@ LRSetField (char *field, NSString *value)
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Language & Region"];
+  [window setTitle:NSLocalizedString(@"Language & Region", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"LanguageRegion"];
 
@@ -246,15 +248,15 @@ LRSetField (char *field, NSString *value)
   inner.origin = NSZeroPoint;
 
   item = AUTORELEASE ([[NSTabViewItem alloc] initWithIdentifier:@"languages"]);
-  [item setLabel:@"Languages"];
+  [item setLabel:NSLocalizedString(@"Languages", nil)];
   [item setView:[self languagesTab:inner]];
   [tabView addTabViewItem:item];
   item = AUTORELEASE ([[NSTabViewItem alloc] initWithIdentifier:@"region"]);
-  [item setLabel:@"Region"];
+  [item setLabel:NSLocalizedString(@"Region", nil)];
   [item setView:[self regionTab:inner]];
   [tabView addTabViewItem:item];
   item = AUTORELEASE ([[NSTabViewItem alloc] initWithIdentifier:@"system"]);
-  [item setLabel:@"System"];
+  [item setLabel:NSLocalizedString(@"System", nil)];
   [item setView:[self systemTab:inner]];
   [tabView addTabViewItem:item];
 
@@ -342,7 +344,7 @@ LRSetField (char *field, NSString *value)
   if ([[column identifier] isEqual:@"Native"])
     return LRNativeNameForDisplay (language, [[column dataCell] font]);
   if (row == 0)
-    return [NSString stringWithFormat:@"%@ — Primary",
+    return [NSString stringWithFormat:NSLocalizedString(@"%@ — Primary", nil),
                      [LRLocales nameOfLanguage:language]];
   return [LRLocales nameOfLanguage:language];
 }
@@ -432,34 +434,34 @@ LRSetField (char *field, NSString *value)
 - (void)buildMenu
 {
   NSMenu *menu = AUTORELEASE ([[NSMenu alloc]
-                                initWithTitle:@"Language & Region"]);
-  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Edit"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+                                initWithTitle:NSLocalizedString(@"Language & Region", nil)]);
+  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Edit", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Language & Region"
+  [menu addItemWithTitle:NSLocalizedString(@"About Language & Region", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
   /* The picker's search field takes typing, so cut, copy and paste. */
-  item = [menu addItemWithTitle:@"Edit" action:NULL keyEquivalent:@""];
-  [edit addItemWithTitle:@"Cut" action:@selector (cut:) keyEquivalent:@"x"];
-  [edit addItemWithTitle:@"Copy" action:@selector (copy:) keyEquivalent:@"c"];
-  [edit addItemWithTitle:@"Paste" action:@selector (paste:)
+  item = [menu addItemWithTitle:NSLocalizedString(@"Edit", nil) action:NULL keyEquivalent:@""];
+  [edit addItemWithTitle:NSLocalizedString(@"Cut", nil) action:@selector (cut:) keyEquivalent:@"x"];
+  [edit addItemWithTitle:NSLocalizedString(@"Copy", nil) action:@selector (copy:) keyEquivalent:@"c"];
+  [edit addItemWithTitle:NSLocalizedString(@"Paste", nil) action:@selector (paste:)
            keyEquivalent:@"v"];
-  [edit addItemWithTitle:@"Select All" action:@selector (selectAll:)
+  [edit addItemWithTitle:NSLocalizedString(@"Select All", nil) action:@selector (selectAll:)
            keyEquivalent:@"a"];
   [menu setSubmenu:edit forItem:item];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -476,13 +478,13 @@ LRSetField (char *field, NSString *value)
   CGFloat rowHeight;
 
   [view addSubview:LRLabel (NSMakeRect (LRTabInset, y, width, 20),
-                            @"Preferred languages:",
+                            NSLocalizedString(@"Preferred languages:", nil),
                             [NSFont boldSystemFontOfSize:13])];
   y += 20 + 4;
   [view addSubview:LRHelp (NSMakeRect (LRTabInset, y, width, 30),
-                           @"Apps use the first language in the list that "
+                           NSLocalizedString(@"Apps use the first language in the list that "
                            @"they're translated into. Drag a language to "
-                           @"change the order.")];
+                           @"change the order.", nil))];
   y += 30 + 8;
 
   languageTable = AUTORELEASE ([[NSTableView alloc]
@@ -540,9 +542,9 @@ LRSetField (char *field, NSString *value)
   y += 24 + LRGroupGap;
 
   [view addSubview:LRHelp (NSMakeRect (LRTabInset, y, width, 32),
-                           @"Apps you open from now on use the new order; "
+                           NSLocalizedString(@"Apps you open from now on use the new order; "
                            @"apps that are open keep theirs until you quit "
-                           @"and reopen them. No password is needed.")];
+                           @"and reopen them. No password is needed.", nil))];
   return view;
 }
 
@@ -559,7 +561,7 @@ LRSetField (char *field, NSString *value)
   NSString *value;
   NSUInteger i;
 
-  [view addSubview:LRRowLabel (y, @"Region:")];
+  [view addSubview:LRRowLabel (y, NSLocalizedString(@"Region:", nil))];
   regionPopup = LRPopUp (NSMakeRect (LRFieldX, y, popupWidth, LRFieldHeight),
                          self,
                          @selector (chooseRegion:));
@@ -572,7 +574,7 @@ LRSetField (char *field, NSString *value)
   [view addSubview:regionPopup];
   y += LRFieldHeight + LRRowGap;
 
-  [view addSubview:LRRowLabel (y, @"First day of week:")];
+  [view addSubview:LRRowLabel (y, NSLocalizedString(@"First day of week:", nil))];
   weekdayPopup = LRPopUp (NSMakeRect (LRFieldX, y, 160, LRFieldHeight), self,
                           @selector (chooseFormat:));
   for (i = 1; i <= 7; i++)
@@ -580,7 +582,7 @@ LRSetField (char *field, NSString *value)
   [view addSubview:weekdayPopup];
   y += LRFieldHeight + LRRowGap;
 
-  [view addSubview:LRRowLabel (y, @"Calendar:")];
+  [view addSubview:LRRowLabel (y, NSLocalizedString(@"Calendar:", nil))];
   calendarPopup = LRPopUp (NSMakeRect (LRFieldX, y, 200, LRFieldHeight), self,
                            @selector (chooseFormat:));
   e = [[LRLocales calendars] objectEnumerator];
@@ -592,33 +594,33 @@ LRSetField (char *field, NSString *value)
   [view addSubview:calendarPopup];
   y += LRFieldHeight + LRRowGap;
 
-  [view addSubview:LRRowLabel (y, @"Time format:")];
+  [view addSubview:LRRowLabel (y, NSLocalizedString(@"Time format:", nil))];
   hour24Button = AUTORELEASE ([[NSButton alloc]
                                 initWithFrame:NSMakeRect (LRFieldX, y + 2,
                                                           popupWidth,
                                                           LRSwitchHeight)]);
   [hour24Button setButtonType:NSSwitchButton];
-  [hour24Button setTitle:@"24-hour time"];
+  [hour24Button setTitle:NSLocalizedString(@"24-hour time", nil)];
   [hour24Button setTarget:self];
   [hour24Button setAction:@selector (chooseFormat:)];
   [view addSubview:hour24Button];
   y += LRFieldHeight + LRRowGap;
 
-  [view addSubview:LRRowLabel (y, @"Measurement units:")];
+  [view addSubview:LRRowLabel (y, NSLocalizedString(@"Measurement units:", nil))];
   measurementPopup = LRPopUp (NSMakeRect (LRFieldX, y, 160, LRFieldHeight),
                               self,
                               @selector (chooseFormat:));
   for (i = 0; i < 3; i++)
-    [measurementPopup addItemWithTitle:LRSystemTitles[i]];
+    [measurementPopup addItemWithTitle:NSLocalizedString (LRSystemTitles[i], nil)];
   [view addSubview:measurementPopup];
   y += LRFieldHeight + LRRowGap;
 
-  [view addSubview:LRRowLabel (y, @"Temperature:")];
+  [view addSubview:LRRowLabel (y, NSLocalizedString(@"Temperature:", nil))];
   temperaturePopup = LRPopUp (NSMakeRect (LRFieldX, y, 160, LRFieldHeight),
                               self,
                               @selector (chooseFormat:));
   for (i = 0; i < 2; i++)
-    [temperaturePopup addItemWithTitle:LRScaleTitles[i]];
+    [temperaturePopup addItemWithTitle:NSLocalizedString (LRScaleTitles[i], nil)];
   [view addSubview:temperaturePopup];
   y += LRFieldHeight + LRGroupGap;
 
@@ -643,7 +645,7 @@ LRSetField (char *field, NSString *value)
   [preview addSubview:previewWeek];
   box = AUTORELEASE ([[NSBox alloc]
                        initWithFrame:NSMakeRect (LRTabInset, y, width, 100)]);
-  [box setTitle:@"Preview"];
+  [box setTitle:NSLocalizedString(@"Preview", nil)];
   [box setTitlePosition:NSAtTop];
   [box setBorderType:NSGrooveBorder];
   [box setContentViewMargins:NSMakeSize (LRBoxInset, LRBoxInset)];
@@ -654,9 +656,9 @@ LRSetField (char *field, NSString *value)
   y += NSHeight ([box frame]) + LRRowGap;
 
   [view addSubview:LRHelp (NSMakeRect (LRTabInset, y, width, 32),
-                           @"Apps you open from now on use these formats; "
+                           NSLocalizedString(@"Apps you open from now on use these formats; "
                            @"apps that are open may keep the old ones until "
-                           @"you reopen them.")];
+                           @"you reopen them.", nil))];
   return view;
 }
 
@@ -669,15 +671,15 @@ LRSetField (char *field, NSString *value)
   NSString *locale;
 
   [view addSubview:LRLabel (NSMakeRect (LRTabInset, y, width, 20),
-                            @"Terminal and command-line programs",
+                            NSLocalizedString(@"Terminal and command-line programs", nil),
                             [NSFont boldSystemFontOfSize:13])];
   y += 20 + LRRowGap;
-  [view addSubview:LRRowLabel (y - 1, @"Language:")];
+  [view addSubview:LRRowLabel (y - 1, NSLocalizedString(@"Language:", nil))];
   terminalLanguage = LRLabel (NSMakeRect (LRFieldX, y, width - LRFieldX + LRTabInset,
                                           18), nil, nil);
   [view addSubview:terminalLanguage];
   y += 18 + 6;
-  [view addSubview:LRRowLabel (y - 1, @"Formats:")];
+  [view addSubview:LRRowLabel (y - 1, NSLocalizedString(@"Formats:", nil))];
   terminalFormats = LRLabel (NSMakeRect (LRFieldX, y, width - LRFieldX + LRTabInset,
                                          18), nil, nil);
   [view addSubview:terminalFormats];
@@ -687,10 +689,10 @@ LRSetField (char *field, NSString *value)
   y += 46 + LRGroupGap;
 
   [view addSubview:LRLabel (NSMakeRect (LRTabInset, y, width, 20),
-                            @"System language",
+                            NSLocalizedString(@"System language", nil),
                             [NSFont boldSystemFontOfSize:13])];
   y += 20 + LRRowGap;
-  [view addSubview:LRRowLabel (y, @"Language:")];
+  [view addSubview:LRRowLabel (y, NSLocalizedString(@"Language:", nil))];
   systemPopup = LRPopUp (NSMakeRect (LRFieldX, y, width - LRFieldX + LRTabInset
                                      - 10, LRFieldHeight),
                          self, @selector (chooseSystemLanguage:));
@@ -705,10 +707,10 @@ LRSetField (char *field, NSString *value)
   [view addSubview:systemPopup];
   y += LRFieldHeight + LRRowGap;
   [view addSubview:LRHelp (NSMakeRect (LRTabInset, y, width, 46),
-                           @"The language of every account that hasn't "
+                           NSLocalizedString(@"The language of every account that hasn't "
                            @"chosen its own, new accounts included, from "
                            @"their next login. Changing it needs an "
-                           @"administrator: click the lock.")];
+                           @"administrator: click the lock.", nil))];
   return view;
 }
 
@@ -729,7 +731,7 @@ LRSetField (char *field, NSString *value)
                                                     LRButtonInset,
                                                     LRButtonWidth,
                                                     LRButtonHeight)]);
-  [revert setTitle:@"Revert"];
+  [revert setTitle:NSLocalizedString(@"Revert", nil)];
   [revert setTarget:self];
   [revert setAction:@selector (revert:)];
   [row addSubview:revert];
@@ -740,7 +742,7 @@ LRSetField (char *field, NSString *value)
                                                       LRButtonInset,
                                                       LRButtonWidth,
                                                       LRButtonHeight)]);
-  [defaults setTitle:@"Defaults"];
+  [defaults setTitle:NSLocalizedString(@"Defaults", nil)];
   [defaults setTarget:self];
   [defaults setAction:@selector (useDefaults:)];
   [row addSubview:defaults];
@@ -880,7 +882,7 @@ LRSetField (char *field, NSString *value)
                   [LRLocales nameOfSystemLocale:lang], lang]];
   else
     [terminalLanguage setStringValue:
-        [NSString stringWithFormat:@"The system's: %@ (%@)",
+        [NSString stringWithFormat:NSLocalizedString(@"The system's: %@ (%@)", nil),
                   [LRLocales nameOfSystemLocale:
                                systemLang != nil ? systemLang : @"C"],
                   systemLang != nil ? systemLang : @"C"]];
@@ -889,14 +891,14 @@ LRSetField (char *field, NSString *value)
         [NSString stringWithFormat:@"%@ (%@)",
                   [LRLocales nameOfSystemLocale:formats], formats]];
   else
-    [terminalFormats setStringValue:@"The language's"];
+    [terminalFormats setStringValue:NSLocalizedString(@"The language's", nil)];
   [terminalNote setStringValue:
       [NSString stringWithFormat:
-                  @"LANG, and LC_TIME, LC_NUMERIC and LC_MONETARY for the "
+                  NSLocalizedString(@"LANG, and LC_TIME, LC_NUMERIC and LC_MONETARY for the "
                   @"formats, from the nearest locales the system has, in "
                   @"~/.login_conf. They take effect at your next login; "
-                  @"this session has LANG=%@.",
-                session != nil ? session : @"(none)"]];
+                  @"this session has LANG=%@.", nil),
+                session != nil ? session : NSLocalizedString(@"(none)", nil)]];
 
   index = systemLang != nil
     ? [systemPopup indexOfItemWithRepresentedObject:systemLang] : -1;
@@ -958,21 +960,21 @@ LRSetField (char *field, NSString *value)
   [numbers setMinimumFractionDigits:0];
   [numbers setMaximumFractionDigits:1];
   if ([[choice measurement] isEqual:@"metric"])
-    distance = [NSString stringWithFormat:@"%@ km, %@ kg",
+    distance = [NSString stringWithFormat:NSLocalizedString(@"%@ km, %@ kg", nil),
                          [numbers stringFromNumber:
                                     [NSNumber numberWithDouble:12.5]],
                          [numbers stringFromNumber:
                                     [NSNumber numberWithDouble:70]]];
   else
     /* The UK goes by miles but weighs in stone. */
-    distance = [NSString stringWithFormat:@"%@ mi, %@",
+    distance = [NSString stringWithFormat:NSLocalizedString(@"%@ mi, %@", nil),
                          [numbers stringFromNumber:
                                     [NSNumber numberWithDouble:7.8]],
                          [[choice measurement] isEqual:@"uksystem"]
-                           ? @"11 st"
+                           ? NSLocalizedString(@"11 st", nil)
                            : [[numbers stringFromNumber:
                                          [NSNumber numberWithDouble:154]]
-                               stringByAppendingString:@" lb"]];
+                               stringByAppendingString:NSLocalizedString(@" lb", nil)]];
   temperature = [[choice temperature] isEqual:@"celsius"]
     ? [NSString stringWithFormat:@"%@ °C",
                 [numbers stringFromNumber:[NSNumber numberWithDouble:21]]]
@@ -1079,8 +1081,8 @@ LRSetField (char *field, NSString *value)
     return;
   if (LRLoginConfWrite ([[self loginConfPath] fileSystemRepresentation],
                         &value) != 0)
-    NSRunAlertPanel (@"Language & Region",
-                     @"The terminal's language couldn't be saved in %@: %s.",
+    NSRunAlertPanel (NSLocalizedString(@"Language & Region", nil),
+                     NSLocalizedString(@"The terminal's language couldn't be saved in %@: %s.", nil),
                      @"OK", nil, nil, [self loginConfPath], strerror (errno));
   [self reload];
 }
@@ -1171,7 +1173,7 @@ LRSetField (char *field, NSString *value)
         return NO;		/* cancelled: nothing to say */
     }
   if (status != NBAuthorizationOK)
-    NSRunAlertPanel (@"Language & Region", @"%@", @"OK", nil, nil,
+    NSRunAlertPanel (NSLocalizedString(@"Language & Region", nil), @"%@", @"OK", nil, nil,
                      [NBAuthorization messageForStatus:status]);
   return status == NBAuthorizationOK;
 }

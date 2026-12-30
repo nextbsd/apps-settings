@@ -1,0 +1,119 @@
+/* Mouse/MSController.m:250, Mouse/MSController.m:280, Mouse/MSController.m:386, Mouse/MSController.m:456, Mouse/MSController.m:598 */
+"Mouse" = "Mouse";
+
+/* Mouse/MSController.m:281, Mouse/MSController.m:287 */
+"Window" = "Window";
+
+/* Mouse/MSController.m:284 */
+"About Mouse" = "About Mouse";
+
+/* Mouse/MSController.m:288 */
+"Minimize" = "Minimize";
+
+/* Mouse/MSController.m:291 */
+"Close" = "Close";
+
+/* Mouse/MSController.m:296 */
+"Hide" = "Hide";
+
+/* Mouse/MSController.m:297 */
+"Quit" = "Quit";
+
+/* Mouse/MSController.m:377 */
+"WindowServer isn't running. Mouse will connect when it starts." = "WindowServer isn't running. Mouse will connect when it starts.";
+
+/* Mouse/MSController.m:379 */
+"This WindowServer can't change mouse settings." = "This WindowServer can't change mouse settings.";
+
+/* Mouse/MSController.m:388 */
+"Scrolling" = "Scrolling";
+
+/* Mouse/MSController.m:450 */
+"No mouse found" = "No mouse found";
+
+/* Mouse/MSController.m:451 */
+"Connect a mouse, or pair one in Bluetooth, and its settings appear here." = "Connect a mouse, or pair one in Bluetooth, and its settings appear here.";
+
+/* Mouse/MSController.m:456 */
+"Mice" = "Mice";
+
+/* Mouse/MSController.m:477 */
+"Tracking speed:" = "Tracking speed:";
+
+/* Mouse/MSController.m:480, Mouse/MSController.m:519, Mouse/MSController.m:544 */
+"Slow" = "Slow";
+
+/* Mouse/MSController.m:480, Mouse/MSController.m:519, Mouse/MSController.m:544 */
+"Fast" = "Fast";
+
+/* Mouse/MSController.m:484 */
+"Pointer acceleration" = "Pointer acceleration";
+
+/* Mouse/MSController.m:490 */
+"The pointer goes further when the mouse moves faster. Off, it goes the same distance however fast." = "The pointer goes further when the mouse moves faster. Off, it goes the same distance however fast.";
+
+/* Mouse/MSController.m:494 */
+"Primary button:" = "Primary button:";
+
+/* Mouse/MSController.m:504 */
+"Left" = "Left";
+
+/* Mouse/MSController.m:505 */
+"Right" = "Right";
+
+/* Mouse/MSController.m:513 */
+"Right swaps the buttons of the trackpad too." = "Right swaps the buttons of the trackpad too.";
+
+/* Mouse/MSController.m:517 */
+"Double-click speed:" = "Double-click speed:";
+
+/* Mouse/MSController.m:534 */
+"Natural scrolling" = "Natural scrolling";
+
+/* Mouse/MSController.m:539 */
+"Content follows the wheel, as it follows your fingers on a trackpad." = "Content follows the wheel, as it follows your fingers on a trackpad.";
+
+/* Mouse/MSController.m:543 */
+"Scroll speed:" = "Scroll speed:";
+
+/* Mouse/MSController.m:548 */
+"The scroll direction and speed are the trackpad's too." = "The scroll direction and speed are the trackpad's too.";
+
+/* Mouse/MSController.m:567 */
+"Defaults" = "Defaults";
+
+/* Mouse/MSController.m:575 */
+"Revert" = "Revert";
+
+/* Mouse/MSController.m:591 */
+"Only the user logged in at the display can change it." = "Only the user logged in at the display can change it.";
+
+/* Mouse/MSController.m:593 */
+"WindowServer doesn't accept that, so Mouse couldn't %@." = "WindowServer doesn't accept that, so Mouse couldn't %@.";
+
+/* Mouse/MSController.m:596 */
+"WindowServer couldn't %@ (%s)." = "WindowServer couldn't %@ (%s).";
+
+/* Mouse/MSController.m:618 */
+"change the tracking speed" = "change the tracking speed";
+
+/* Mouse/MSController.m:627 */
+"change pointer acceleration" = "change pointer acceleration";
+
+/* Mouse/MSController.m:635 */
+"change the primary button" = "change the primary button";
+
+/* Mouse/MSController.m:646 */
+"change the double-click speed" = "change the double-click speed";
+
+/* Mouse/MSController.m:654 */
+"change the scroll direction" = "change the scroll direction";
+
+/* Mouse/MSController.m:666 */
+"change the scroll speed" = "change the scroll speed";
+
+/* Mouse/MSController.m:673 */
+"go back to the defaults" = "go back to the defaults";
+
+/* Mouse/MSController.m:681 */
+"go back to the earlier settings" = "go back to the earlier settings";

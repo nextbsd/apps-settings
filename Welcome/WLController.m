@@ -279,7 +279,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
                                        styleMask:NSTitledWindowMask
                                          backing:NSBackingStoreBuffered
                                            defer:NO];
-  [window setTitle:@"Welcome to NextBSD"];
+  [window setTitle:NSLocalizedString(@"Welcome to NextBSD", nil)];
   [window setDelegate:(id)self];
   [window setReleasedWhenClosed:NO];
   content = AUTORELEASE ([[WLFlippedView alloc]
@@ -308,7 +308,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
 
   back = AUTORELEASE ([[NSButton alloc]
                         initWithFrame:NSMakeRect (WLWidth - WLMargin - 212, WLButtonsTop, 100, 20)]);
-  [back setTitle:@"Back"];
+  [back setTitle:NSLocalizedString(@"Back", nil)];
   [back setTarget:self];
   [back setAction:@selector (goBack:)];
   [content addSubview:back];
@@ -407,9 +407,9 @@ SetPasswordShown (NSTextField *field, BOOL shown)
 - (NSString *)titleOfPage:(NSString *)name
 {
   NSDictionary *titles = [NSDictionary dictionaryWithObjectsAndKeys:
-      @"Welcome", @"welcome", @"Your desktop", @"desktop", @"Language", @"language",
-      @"Time zone", @"timezone", @"Network", @"network",
-      @"Where things are", @"find", @"Install", @"install", nil];
+      NSLocalizedString(@"Welcome", nil), @"welcome", NSLocalizedString(@"Your desktop", nil), @"desktop", NSLocalizedString(@"Language", nil), @"language",
+      NSLocalizedString(@"Time zone", nil), @"timezone", NSLocalizedString(@"Network", nil), @"network",
+      NSLocalizedString(@"Where things are", nil), @"find", NSLocalizedString(@"Install", nil), @"install", nil];
   return [titles objectForKey:name];
 }
 
@@ -450,13 +450,13 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   [back setEnabled:step > 0];
   [next setEnabled:YES];	/* a join may have left them off */
   [skip setEnabled:YES];
-  [next setTitle:[name isEqual:@"install"] ? @"Install…" : last ? @"Done" : @"Continue"];
+  [next setTitle:[name isEqual:@"install"] ? NSLocalizedString(@"Install…", nil) : last ? NSLocalizedString(@"Done", nil) : NSLocalizedString(@"Continue", nil)];
   if (reopened || (last && ![name isEqual:@"install"]))
     [skip setHidden:YES];
   else
     {
       [skip setHidden:NO];
-      [skip setTitle:[name isEqual:@"install"] ? @"Keep Trying" : @"Skip to the End"];
+      [skip setTitle:[name isEqual:@"install"] ? NSLocalizedString(@"Keep Trying", nil) : NSLocalizedString(@"Skip to the End", nil)];
     }
   [page setNeedsDisplay:YES];
 }
@@ -493,18 +493,18 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   [cube setImageScaling:NSImageScaleProportionallyUpOrDown];
   [page addSubview:cube];
   [page addSubview:WLLabel (NSMakeRect (WLMargin + 80, 30, 300, 20),
-                            @"Welcome to NextBSD", 15, YES, NO)];
+                            NSLocalizedString(@"Welcome to NextBSD", nil), 15, YES, NO)];
   [page addSubview:WLLabel (NSMakeRect (WLMargin + 80, 52, 320, 20),
-                            live ? @"You are trying NextBSD from live media."
-                                 : @"A few questions, then the desktop is yours.",
+                            live ? NSLocalizedString(@"You are trying NextBSD from live media.", nil)
+                                 : NSLocalizedString(@"A few questions, then the desktop is yours.", nil),
                             13, NO, YES)];
   [self note:(live
-              ? @"Running from live media. Nothing is written to disk: look around as "
+              ? NSLocalizedString(@"Running from live media. Nothing is written to disk: look around as "
                 @"long as you like, and install when you are ready. What you choose here "
-                @"comes along when you install."
-              : @"Everything asked here can be changed later. The desktop style is in "
+                @"comes along when you install.", nil)
+              : NSLocalizedString(@"Everything asked here can be changed later. The desktop style is in "
                 @"Workspace → Preferences → Desktop; the rest is in the settings apps, "
-                @"under Preferences in the Dock.")
+                @"under Preferences in the Dock.", nil))
           at:104 height:62];
 }
 
@@ -572,17 +572,17 @@ SetPasswordShown (NSTextField *field, BOOL shown)
 
 - (void)buildDesktop
 {
-  NSArray *names = [NSArray arrayWithObjects:@"NeXT", @"Mac", @"Windows", nil];
+  NSArray *names = [NSArray arrayWithObjects:@"NeXT", NSLocalizedString(@"Mac", nil), NSLocalizedString(@"Windows", nil), nil];
   NSArray *details = [NSArray arrayWithObjects:
-      @"Dock at the right, menus that float, miniaturize and close.",
-      @"Dock at the bottom, one menu bar at the top, close at the left.",
-      @"A taskbar with a Start menu, menus in each window, close at the right.", nil];
+      NSLocalizedString(@"Dock at the right, menus that float, miniaturize and close.", nil),
+      NSLocalizedString(@"Dock at the bottom, one menu bar at the top, close at the left.", nil),
+      NSLocalizedString(@"A taskbar with a Start menu, menus in each window, close at the right.", nil), nil];
   CGFloat w = floor ((WLPageWidth - 2 * WLMargin - 2 * WLGap) / 3);
   NSUInteger i;
   NSButton *box;
 
-  [self heading:@"Which desktop are you used to?"
-            sub:@"NextBSD puts its Dock, menus and window buttons where you expect them."];
+  [self heading:NSLocalizedString(@"Which desktop are you used to?", nil)
+            sub:NSLocalizedString(@"NextBSD puts its Dock, menus and window buttons where you expect them.", nil)];
   ASSIGN (cards, [NSMutableArray array]);
   for (i = 0; i < 3; i++)
     {
@@ -595,7 +595,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
       [cards addObject:card];
       [page addSubview:card];
     }
-  [page addSubview:WLLabel (NSMakeRect (WLMargin, 275, 84, 18), @"Appearance:", 13, NO, YES)];
+  [page addSubview:WLLabel (NSMakeRect (WLMargin, 275, 84, 18), NSLocalizedString(@"Appearance:", nil), 13, NO, YES)];
   ASSIGN (looks, [NSMutableArray array]);
   for (i = 0; i < 2; i++)
     {
@@ -607,18 +607,18 @@ SetPasswordShown (NSTextField *field, BOOL shown)
       [looks addObject:look];
       [page addSubview:look];
     }
-  [page addSubview:WLLabel (NSMakeRect (WLMargin, 309, 84, 18), @"Keyboard:", 13, NO, YES)];
+  [page addSubview:WLLabel (NSMakeRect (WLMargin, 309, 84, 18), NSLocalizedString(@"Keyboard:", nil), 13, NO, YES)];
   box = AUTORELEASE ([[NSButton alloc] initWithFrame:NSMakeRect (WLMargin + 92, 308, 320,
                                                                 WLSwitchHeight)]);
   [box setButtonType:NSSwitchButton];
-  [box setTitle:@"Make a PC keyboard act like a Mac keyboard"];
+  [box setTitle:NSLocalizedString(@"Make a PC keyboard act like a Mac keyboard", nil)];
   [box setState:macKeys ? NSOnState : NSOffState];
   [box setTarget:self];
   [box setAction:@selector (toggleMacKeys:)];
   [page addSubview:box];
   [page addSubview:WLLabel (NSMakeRect (WLMargin + 92, 331, WLPageWidth - 2 * WLMargin - 92, 32),
-                            @"On: Command is the key next to the space bar (Alt), as on a Mac. "
-                            @"Off: Command is the Windows key.", 11, NO, YES)];
+                            NSLocalizedString(@"On: Command is the key next to the space bar (Alt), as on a Mac. "
+                            @"Off: Command is the Windows key.", nil), 11, NO, YES)];
 }
 
 /* -- Language -- */
@@ -637,15 +637,15 @@ SetPasswordShown (NSTextField *field, BOOL shown)
       @"pt", @"nl", @"se", @"jp", nil];
   NSUInteger i;
 
-  [self heading:@"Language and keyboard"
-            sub:@"The keyboard below is the one in use now."];
-  [page addSubview:WLLabel (NSMakeRect (WLMargin, 83, 84, 18), @"Language:", 13, NO, YES)];
+  [self heading:NSLocalizedString(@"Language and keyboard", nil)
+            sub:NSLocalizedString(@"The keyboard below is the one in use now.", nil)];
+  [page addSubview:WLLabel (NSMakeRect (WLMargin, 83, 84, 18), NSLocalizedString(@"Language:", nil), 13, NO, YES)];
   languagePopUp = AUTORELEASE ([[NSPopUpButton alloc]
                                  initWithFrame:NSMakeRect (WLMargin + 92, 80, 220, 22) pullsDown:NO]);
   [languagePopUp addItemsWithTitles:langs];
   [page addSubview:languagePopUp];
   [page addSubview:WLLabel (NSMakeRect (WLMargin, 80 + 22 + WLRowGap + 3, 84, 18),
-                            @"Keyboard:", 13, NO, YES)];
+                            NSLocalizedString(@"Keyboard:", nil), 13, NO, YES)];
   layoutPopUp = AUTORELEASE ([[NSPopUpButton alloc]
                                initWithFrame:NSMakeRect (WLMargin + 92, 80 + 22 + WLRowGap,
                                                          220, 22) pullsDown:NO]);
@@ -657,8 +657,8 @@ SetPasswordShown (NSTextField *field, BOOL shown)
         [layoutPopUp selectItemAtIndex:i];
     }
   [page addSubview:layoutPopUp];
-  [self note:@"A new language is used from the next login. More layouts, and a second "
-             @"one to switch to, are in Keyboard."
+  [self note:NSLocalizedString(@"A new language is used from the next login. More layouts, and a second "
+             @"one to switch to, are in Keyboard.", nil)
           at:160 height:48];
 }
 
@@ -714,7 +714,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
         {
           DTZone *z = [shownZones objectAtIndex:row];
           ASSIGN (zoneName, [z name]);
-          [zoneChosen setStringValue:[NSString stringWithFormat:@"Chosen: %@ (%@)",
+          [zoneChosen setStringValue:[NSString stringWithFormat:NSLocalizedString(@"Chosen: %@ (%@)", nil),
                                         [z city], [z name]]];
         }
       return;
@@ -724,7 +724,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
     BOOL secured = row >= 0 && ![[[networks objectAtIndex:row] objectForKey:@"security"]
                                   isEqual:@"open"];
     [passphrase setEnabled:secured];
-    [next setTitle:row >= 0 ? @"Join" : @"Continue"];
+    [next setTitle:row >= 0 ? NSLocalizedString(@"Join", nil) : NSLocalizedString(@"Continue", nil)];
   }
 }
 
@@ -756,14 +756,14 @@ SetPasswordShown (NSTextField *field, BOOL shown)
 {
   CGFloat w = WLPageWidth - 2 * WLMargin;
 
-  [self heading:@"Time zone"
-            sub:@"The clock is set from the network. Search for your city, or the nearest large one."];
+  [self heading:NSLocalizedString(@"Time zone", nil)
+            sub:NSLocalizedString(@"The clock is set from the network. Search for your city, or the nearest large one.", nil)];
   if (zones == nil)
     zones = RETAIN (DTZonesLoad ());
   zoneSearch = AUTORELEASE ([[NSSearchField alloc] initWithFrame:NSMakeRect (WLMargin, 78, w, 22)]);
   [zoneSearch setTarget:self];
   [zoneSearch setAction:@selector (filterZones:)];
-  [[zoneSearch cell] setPlaceholderString:@"Search cities and countries"];
+  [[zoneSearch cell] setPlaceholderString:NSLocalizedString(@"Search cities and countries", nil)];
   [page addSubview:zoneSearch];
   zoneTable = [self tableIn:NSMakeRect (WLMargin, 108, w, 196)
                     columns:[NSArray arrayWithObjects:@"city", @"country", @"time", nil]
@@ -771,8 +771,8 @@ SetPasswordShown (NSTextField *field, BOOL shown)
                                        [NSNumber numberWithFloat:150],
                                        [NSNumber numberWithFloat:60], nil]];
   zoneChosen = WLLabel (NSMakeRect (WLMargin, 312, w, 18),
-                        zoneName ? [NSString stringWithFormat:@"Chosen: %@", zoneName]
-                                 : @"Not set. Pick a city, or search for one.",
+                        zoneName ? [NSString stringWithFormat:NSLocalizedString(@"Chosen: %@", nil), zoneName]
+                                 : NSLocalizedString(@"Not set. Pick a city, or search for one.", nil),
                         WLSmallSize, NO, YES);
   [page addSubview:zoneChosen];
   [self filterZones:nil];
@@ -787,13 +787,13 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   if (zoneName == nil)
     return YES;
   auth = [NBAuthorization authorizationWithRight:@"org.nextbsd.settings.datetime"];
-  if (![NBAuthorizationPanel obtainAuthorization:auth reason:@"set the time zone"
+  if (![NBAuthorizationPanel obtainAuthorization:auth reason:NSLocalizedString(@"set the time zone", nil)
                                        forWindow:window])
     return NO;
   status = [NBSettingsHelper setTimeZone:zoneName authorization:auth];
   if (status != NBAuthorizationOK)
     {
-      NSRunAlertPanel (@"Time zone", @"%@", @"OK", nil, nil,
+      NSRunAlertPanel (NSLocalizedString(@"Time zone", nil), @"%@", @"OK", nil, nil,
                        [NBAuthorization messageForStatus:status]);
       return NO;
     }
@@ -821,7 +821,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   NS_HANDLER
     [self performSelector:done withObject:[NSDictionary dictionaryWithObjectsAndKeys:
         [NSNumber numberWithInt:1], @"status", @"", @"output",
-        @"wlan(8) is missing", @"error", nil]];
+        NSLocalizedString(@"wlan(8) is missing", nil), @"error", nil]];
     return;
   NS_ENDHANDLER
   wlanRunning++;
@@ -901,7 +901,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   if ([found count] == 0)
     {
       /* Nothing yet (a radio still waking up): look again soon. */
-      [netStatus setStringValue:@"No networks found yet. Still looking…"];
+      [netStatus setStringValue:NSLocalizedString(@"No networks found yet. Still looking…", nil)];
       [self performSelector:@selector (rescan:)
                  withObject:[NSNumber numberWithUnsignedInteger:shown] afterDelay:5];
     }
@@ -956,20 +956,20 @@ SetPasswordShown (NSTextField *field, BOOL shown)
                                             userInfo:nil repeats:YES];
   if (!radio)
     {
-      [self heading:@"No network yet" sub:@"No cable is plugged in and there is no wireless card."];
-      [self note:@"Nothing to set up now. Plug in a cable at any time and NextBSD connects by "
+      [self heading:NSLocalizedString(@"No network yet", nil) sub:NSLocalizedString(@"No cable is plugged in and there is no wireless card.", nil)];
+      [self note:NSLocalizedString(@"Nothing to set up now. Plug in a cable at any time and NextBSD connects by "
                  @"itself. Until then the clock is not set from the network and Software "
-                 @"cannot fetch apps."
+                 @"cannot fetch apps.", nil)
               at:84 height:64];
       return;
     }
-  [self heading:@"Connect to a network"
-            sub:@"Choose a wireless network, or plug in a cable and this page moves on by itself."];
+  [self heading:NSLocalizedString(@"Connect to a network", nil)
+            sub:NSLocalizedString(@"Choose a wireless network, or plug in a cable and this page moves on by itself.", nil)];
   netTable = [self tableIn:NSMakeRect (WLMargin, 80, w, 140)
                    columns:[NSArray arrayWithObjects:@"name", @"security", nil]
                     widths:[NSArray arrayWithObjects:[NSNumber numberWithFloat:300],
                                       [NSNumber numberWithFloat:80], nil]];
-  [page addSubview:WLLabel (NSMakeRect (WLMargin, 233, 84, 18), @"Passphrase:", 13, NO, YES)];
+  [page addSubview:WLLabel (NSMakeRect (WLMargin, 233, 84, 18), NSLocalizedString(@"Passphrase:", nil), 13, NO, YES)];
   passphrase = AUTORELEASE ([[NSSecureTextField alloc]
                               initWithFrame:NSMakeRect (WLMargin + 92, 230, w - 92 - 138, 22)]);
   [passphrase setEnabled:NO];
@@ -978,13 +978,13 @@ SetPasswordShown (NSTextField *field, BOOL shown)
     NSButton *show = AUTORELEASE ([[NSButton alloc]
                                     initWithFrame:NSMakeRect (WLMargin + w - 128, 232, 128, 18)]);
     [show setButtonType:NSSwitchButton];
-    [show setTitle:@"Show password"];
+    [show setTitle:NSLocalizedString(@"Show password", nil)];
     [show setState:NSOffState];
     [show setTarget:self];
     [show setAction:@selector (showPassphrase:)];
     [page addSubview:show];
   }
-  netStatus = WLLabel (NSMakeRect (WLMargin, 262, w, 34), @"Looking for networks…",
+  netStatus = WLLabel (NSMakeRect (WLMargin, 262, w, 34), NSLocalizedString(@"Looking for networks…", nil),
                        WLSmallSize, NO, YES);
   [page addSubview:netStatus];
   [self scanNetworks];
@@ -1023,13 +1023,13 @@ SetPasswordShown (NSTextField *field, BOOL shown)
     typed = @"";
   else if ([typed length] > 0 && ([typed length] < 8 || [typed length] > 63))
     {
-      [netStatus setStringValue:@"A passphrase has 8 to 63 characters."];
+      [netStatus setStringValue:NSLocalizedString(@"A passphrase has 8 to 63 characters.", nil)];
       return NO;
     }
   ASSIGN (joining, [n objectForKey:@"ssid"]);
   joiningTyped = [typed length] > 0;
   [self setJoinControlsEnabled:NO];
-  [netStatus setStringValue:[NSString stringWithFormat:@"Joining “%@”…", joining]];
+  [netStatus setStringValue:[NSString stringWithFormat:NSLocalizedString(@"Joining “%@”…", nil), joining]];
   /* -w waits for the outcome; with no passphrase, a network joined before
      uses the one saved, and wlan says when one is needed. */
   [self runWlan:[NSArray arrayWithObjects:@"connect", @"-w", joining, typed, nil]
@@ -1049,20 +1049,20 @@ SetPasswordShown (NSTextField *field, BOOL shown)
   [self setJoinControlsEnabled:YES];
   if (status == 0)
     {
-      [netStatus setStringValue:[NSString stringWithFormat:@"Connected to “%@”.", ssid]];
+      [netStatus setStringValue:[NSString stringWithFormat:NSLocalizedString(@"Connected to “%@”.", nil), ssid]];
       [self networkIsUp];
       return;
     }
   if (status == 2 && [error rangeOfString:@"not remembered"].location != NSNotFound)
-    text = [NSString stringWithFormat:@"“%@” is secured. Type its passphrase, then Join.", ssid];
+    text = [NSString stringWithFormat:NSLocalizedString(@"“%@” is secured. Type its passphrase, then Join.", nil), ssid];
   else if (status == 2 && [error rangeOfString:@"incorrect"].location != NSNotFound)
     text = [NSString stringWithFormat:joiningTyped
-                       ? @"The passphrase for “%@” is incorrect. Type it again, then Join."
-                       : @"The saved passphrase for “%@” is incorrect. Type it again, then Join.",
+                       ? NSLocalizedString(@"The passphrase for “%@” is incorrect. Type it again, then Join.", nil)
+                       : NSLocalizedString(@"The saved passphrase for “%@” is incorrect. Type it again, then Join.", nil),
                      ssid];
   else if (status == 3)
-    text = [NSString stringWithFormat:@"“%@” is not in range. Choose another network, "
-                                      @"or move closer and Join again.", ssid];
+    text = [NSString stringWithFormat:NSLocalizedString(@"“%@” is not in range. Choose another network, "
+                                      @"or move closer and Join again.", nil), ssid];
   else
     {
       /* "wlan: connect: 'X': the network refused the join" */
@@ -1070,7 +1070,7 @@ SetPasswordShown (NSTextField *field, BOOL shown)
         error = [error substringFromIndex:NSMaxRange (said)];
       error = [error stringByTrimmingCharactersInSet:
                        [NSCharacterSet whitespaceAndNewlineCharacterSet]];
-      text = [NSString stringWithFormat:@"Could not join “%@”%@%@.", ssid,
+      text = [NSString stringWithFormat:NSLocalizedString(@"Could not join “%@”%@%@.", nil), ssid,
                        [error length] ? @": " : @"", error];
     }
   [netStatus setStringValue:text];
@@ -1096,20 +1096,20 @@ SetPasswordShown (NSTextField *field, BOOL shown)
 
 - (void)buildFind
 {
-  [self heading:@"Where things are" sub:nil];
-  [self row:[NSImage imageNamed:@"Preferences.png"] title:@"Preferences"
-       text:@"The settings apps, from the Dock." y:50];
+  [self heading:NSLocalizedString(@"Where things are", nil) sub:nil];
+  [self row:[NSImage imageNamed:@"Preferences.png"] title:NSLocalizedString(@"Preferences", nil)
+       text:NSLocalizedString(@"The settings apps, from the Dock.", nil) y:50];
   [self row:[[NSWorkspace sharedWorkspace] iconForFile:@"/System/Applications/Software.app"]
-      title:@"Software" text:@"Find and install apps." y:96];
-  [self row:[NSImage imageNamed:@"Welcome.png"] title:@"NextBSD Help"
-       text:@"In every app's Help menu. Welcome is there too." y:142];
+      title:NSLocalizedString(@"Software", nil) text:NSLocalizedString(@"Find and install apps.", nil) y:96];
+  [self row:[NSImage imageNamed:@"Welcome.png"] title:NSLocalizedString(@"NextBSD Help", nil)
+       text:NSLocalizedString(@"In every app's Help menu. Welcome is there too.", nil) y:142];
 }
 
 - (void)buildInstall
 {
-  [self heading:@"Install NextBSD on this computer"
-            sub:@"Keep trying it from the media, or put it on a disk."];
-  [self note:@"The installer asks its own questions, so they are not asked here."
+  [self heading:NSLocalizedString(@"Install NextBSD on this computer", nil)
+            sub:NSLocalizedString(@"Keep trying it from the media, or put it on a disk.", nil)];
+  [self note:NSLocalizedString(@"The installer asks its own questions, so they are not asked here.", nil)
           at:84 height:44];
 }
 

@@ -1,0 +1,275 @@
+/* Keyboard/KBController.m:50, Keyboard/KBController.m:1053 */
+"None" = "None";
+
+/* Keyboard/KBController.m:50, Keyboard/KBController.m:59 */
+"Caps Lock" = "Caps Lock";
+
+/* Keyboard/KBController.m:59 */
+"Control" = "Control";
+
+/* Keyboard/KBController.m:59 */
+"Escape" = "Escape";
+
+/* Keyboard/KBController.m:59 */
+"No Action" = "No Action";
+
+/* Keyboard/KBController.m:318 */
+"Input" = "Input";
+
+/* Keyboard/KBController.m:321, Keyboard/KBController.m:375, Keyboard/KBController.m:514, Keyboard/KBController.m:569, Keyboard/KBController.m:584, Keyboard/KBController.m:1205 */
+"Keyboard" = "Keyboard";
+
+/* Keyboard/KBController.m:375 */
+"%@ is already in the list." = "%@ is already in the list.";
+
+/* Keyboard/KBController.m:385 */
+"add the input source" = "add the input source";
+
+/* Keyboard/KBController.m:502 */
+"change the order" = "change the order";
+
+/* Keyboard/KBController.m:515, Keyboard/KBController.m:523 */
+"Edit" = "Edit";
+
+/* Keyboard/KBController.m:516, Keyboard/KBController.m:530 */
+"Window" = "Window";
+
+/* Keyboard/KBController.m:519 */
+"About Keyboard" = "About Keyboard";
+
+/* Keyboard/KBController.m:524 */
+"Cut" = "Cut";
+
+/* Keyboard/KBController.m:525 */
+"Copy" = "Copy";
+
+/* Keyboard/KBController.m:526 */
+"Paste" = "Paste";
+
+/* Keyboard/KBController.m:527 */
+"Select All" = "Select All";
+
+/* Keyboard/KBController.m:531 */
+"Minimize" = "Minimize";
+
+/* Keyboard/KBController.m:534 */
+"Close" = "Close";
+
+/* Keyboard/KBController.m:539 */
+"Hide" = "Hide";
+
+/* Keyboard/KBController.m:540 */
+"Quit" = "Quit";
+
+/* Keyboard/KBController.m:569, Keyboard/KBController.m:778 */
+"Input Sources" = "Input Sources";
+
+/* Keyboard/KBController.m:570 */
+"Shortcuts" = "Shortcuts";
+
+/* Keyboard/KBController.m:619 */
+"Revert" = "Revert";
+
+/* Keyboard/KBController.m:632 */
+"Defaults" = "Defaults";
+
+/* Keyboard/KBController.m:672 */
+"The layouts you type with, up to four. Drag one to reorder; double-click one to switch to it." = "The layouts you type with, up to four. Drag one to reorder; double-click one to switch to it.";
+
+/* Keyboard/KBController.m:699 */
+"Input Source" = "Input Source";
+
+/* Keyboard/KBController.m:704 */
+"Input Menu" = "Input Menu";
+
+/* Keyboard/KBController.m:741 */
+"Switch To" = "Switch To";
+
+/* Keyboard/KBController.m:752 */
+"Switch layouts with:" = "Switch layouts with:";
+
+/* Keyboard/KBController.m:765 */
+"Show Input menu in Dock" = "Show Input menu in Dock";
+
+/* Keyboard/KBController.m:772 */
+"It shows when there are two layouts or more." = "It shows when there are two layouts or more.";
+
+/* Keyboard/KBController.m:779 */
+"Switching" = "Switching";
+
+/* Keyboard/KBController.m:795 */
+"Key repeat rate:" = "Key repeat rate:";
+
+/* Keyboard/KBController.m:803 */
+"Off" = "Off";
+
+/* Keyboard/KBController.m:806 */
+"Slow" = "Slow";
+
+/* Keyboard/KBController.m:807 */
+"Fast" = "Fast";
+
+/* Keyboard/KBController.m:813 */
+"Delay until repeat:" = "Delay until repeat:";
+
+/* Keyboard/KBController.m:821 */
+"Long" = "Long";
+
+/* Keyboard/KBController.m:823 */
+"Short" = "Short";
+
+/* Keyboard/KBController.m:829 */
+"Try it:" = "Try it:";
+
+/* Keyboard/KBController.m:833 */
+"Hold down a key here" = "Hold down a key here";
+
+/* Keyboard/KBController.m:841 */
+"Caps Lock key:" = "Caps Lock key:";
+
+/* Keyboard/KBController.m:855 */
+"Swap Command and Option" = "Swap Command and Option";
+
+/* Keyboard/KBController.m:862 */
+"For PC keyboards: the Alt key beside the space bar becomes Command, and the Windows key Option, as on a Mac keyboard." = "For PC keyboards: the Alt key beside the space bar becomes Command, and the Windows key Option, as on a Mac keyboard.";
+
+/* Keyboard/KBController.m:869 */
+"Key Repeat" = "Key Repeat";
+
+/* Keyboard/KBController.m:870 */
+"Modifier Keys" = "Modifier Keys";
+
+/* Keyboard/KBController.m:895, Keyboard/KBController.m:1058 */
+"Action" = "Action";
+
+/* Keyboard/KBController.m:900, Keyboard/KBController.m:1058 */
+"Keys" = "Keys";
+
+/* Keyboard/KBController.m:912 */
+"These can't be changed yet. While a layout that isn't Latin is in use, Command shortcuts use the first Latin layout in the list." = "These can't be changed yet. While a layout that isn't Latin is in use, Command shortcuts use the first Latin layout in the list.";
+
+/* Keyboard/KBController.m:919 */
+"Keyboard Shortcuts" = "Keyboard Shortcuts";
+
+/* Keyboard/KBController.m:990 */
+"WindowServer isn't running. Keyboard will connect when it starts." = "WindowServer isn't running. Keyboard will connect when it starts.";
+
+/* Keyboard/KBController.m:1016, Keyboard/KBController.m:1019 */
+"%d ms" = "%d ms";
+
+/* Keyboard/KBController.m:1033 */
+"It switches layouts (Input Sources)." = "It switches layouts (Input Sources).";
+
+/* Keyboard/KBController.m:1063 */
+"Switch to the next input source" = "Switch to the next input source";
+
+/* Keyboard/KBController.m:1065, Keyboard/KBController.m:1066, Keyboard/KBController.m:1067 */
+"Show the overview" = "Show the overview";
+
+/* Keyboard/KBController.m:1065 */
+"Start key (tap)" = "Start key (tap)";
+
+/* Keyboard/KBController.m:1066 */
+"Control+Up" = "Control+Up";
+
+/* Keyboard/KBController.m:1067 */
+"Mission Control key" = "Mission Control key";
+
+/* Keyboard/KBController.m:1068 */
+"Switch to the next app" = "Switch to the next app";
+
+/* Keyboard/KBController.m:1068 */
+"Command+Tab" = "Command+Tab";
+
+/* Keyboard/KBController.m:1069 */
+"Quit the app" = "Quit the app";
+
+/* Keyboard/KBController.m:1069 */
+"Command+Q" = "Command+Q";
+
+/* Keyboard/KBController.m:1070 */
+"Hide the app" = "Hide the app";
+
+/* Keyboard/KBController.m:1070 */
+"Command+H" = "Command+H";
+
+/* Keyboard/KBController.m:1071 */
+"Close the window" = "Close the window";
+
+/* Keyboard/KBController.m:1071 */
+"Command+W" = "Command+W";
+
+/* Keyboard/KBController.m:1072 */
+"Minimize the window" = "Minimize the window";
+
+/* Keyboard/KBController.m:1072 */
+"Command+M" = "Command+M";
+
+/* Keyboard/KBController.m:1073 */
+"Cut, Copy, Paste" = "Cut, Copy, Paste";
+
+/* Keyboard/KBController.m:1073 */
+"Command+X, C, V" = "Command+X, C, V";
+
+/* Keyboard/KBController.m:1074 */
+"Undo" = "Undo";
+
+/* Keyboard/KBController.m:1074 */
+"Command+Z" = "Command+Z";
+
+/* Keyboard/KBController.m:1192 */
+"Only the user logged in at the display can change the keyboard settings." = "Only the user logged in at the display can change the keyboard settings.";
+
+/* Keyboard/KBController.m:1195 */
+"WindowServer couldn't make a keymap of that layout, so Keyboard couldn't %@." = "WindowServer couldn't make a keymap of that layout, so Keyboard couldn't %@.";
+
+/* Keyboard/KBController.m:1198 */
+"WindowServer doesn't take that value of %@, so Keyboard couldn't %@." = "WindowServer doesn't take that value of %@, so Keyboard couldn't %@.";
+
+/* Keyboard/KBController.m:1201 */
+"This WindowServer has no keyboard settings." = "This WindowServer has no keyboard settings.";
+
+/* Keyboard/KBController.m:1203 */
+"WindowServer couldn't %@ (%s)." = "WindowServer couldn't %@ (%s).";
+
+/* Keyboard/KBController.m:1225 */
+"remove the input source" = "remove the input source";
+
+/* Keyboard/KBController.m:1241 */
+"switch to the layout" = "switch to the layout";
+
+/* Keyboard/KBController.m:1253 */
+"change the switching keys" = "change the switching keys";
+
+/* Keyboard/KBController.m:1277 */
+"change the key repeat rate" = "change the key repeat rate";
+
+/* Keyboard/KBController.m:1287 */
+"change the key repeat delay" = "change the key repeat delay";
+
+/* Keyboard/KBController.m:1301 */
+"change what Caps Lock does" = "change what Caps Lock does";
+
+/* Keyboard/KBController.m:1311 */
+"swap Command and Option" = "swap Command and Option";
+
+/* Keyboard/KBController.m:1329 */
+"go back to the default settings" = "go back to the default settings";
+
+/* Keyboard/KBController.m:1345 */
+"revert the settings" = "revert the settings";
+
+/* Keyboard/KBSourcePicker.m:152 */
+"Add Input Source" = "Add Input Source";
+
+/* Keyboard/KBSourcePicker.m:161 */
+"Choose a keyboard layout to add:" = "Choose a keyboard layout to add:";
+
+/* Keyboard/KBSourcePicker.m:176 */
+"Search" = "Search";
+
+/* Keyboard/KBSourcePicker.m:197 */
+"Cancel" = "Cancel";
+
+/* Keyboard/KBSourcePicker.m:210 */
+"Add" = "Add";

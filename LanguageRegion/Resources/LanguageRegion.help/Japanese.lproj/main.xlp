@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Language & Region Help, in Japanese: same ids and links as
+     ../main.xlp. The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>言語と地域 ヘルプ</title>
+</header>
+
+<chapter id="languages" name="言語を選ぶ" keywords="language preferred primary translation add remove order 言語 優先 翻訳 追加 削除 順番 日本語">
+<p>言語と地域では、アプリが使う言語と、日付、時刻、数値、単位の書き方を設定します。ウインドウには<b>言語</b>、<b>地域</b>、<b>システム</b>の 3 つのタブがあります。</p>
+
+<aside>
+  <related>
+    <ref id="region">地域と書式</ref>
+    <ref id="system">端末とシステムの言語</ref>
+    <ref id="trouble">うまくいかないとき</ref>
+  </related>
+</aside>
+
+<img src="languageregion-window.png" width="560"/>
+
+<p><b>優先する言語</b>には、使う言語が順番に、それぞれの言語での名前で並びます。アプリは、一覧のうち翻訳されている最初の言語を使います。最初の言語には<b>優先</b>と表示されます。</p>
+<ul>
+  <li>言語を<b>追加</b>するには、<b>+</b> をクリックし、言語を選んで<b>追加</b>をクリックします。検索欄に入力すると、すばやく見つかります。</li>
+  <li><b>削除</b>するには、選択して <b>−</b> をクリックします。言語は最低 1 つ残ります。</li>
+  <li><b>順番を変える</b>には、言語を上下にドラッグします。</li>
+</ul>
+<p>言語の設定は自分だけのものなので、パスワードは不要です。</p>
+</chapter>
+
+<chapter id="region" name="地域と書式" keywords="region country formats week calendar 24-hour time metric units temperature celsius fahrenheit preview 地域 国 書式 週 カレンダー 24 時間 メートル法 単位 温度 摂氏 華氏 プレビュー">
+<p><b>地域</b>タブで、住んでいる地域を選びます。地域を選ぶと、その地域の日付、時刻、数値、金額の書き方になります。そのうえで、次の項目を個別に変えられます。</p>
+<ul>
+  <li><b>週の最初の曜日</b> (カレンダー用)。</li>
+  <li><b>カレンダー</b> (西暦など)。</li>
+  <li><b>24 時間表示</b>、または午前・午後を付ける 12 時間表示。</li>
+  <li><b>単位</b>: メートル法、ヤード・ポンド法 (米国)、ヤード・ポンド法 (英国)。</li>
+  <li><b>温度</b>: 摂氏または華氏。</li>
+</ul>
+<p><b>プレビュー</b>には、日付、時刻、数値、金額、単位の見え方が表示されます。別の地域を選ぶと、これらはすべてその地域の設定に戻ります。</p>
+
+<p><b>デフォルト</b>は、システムの言語と書式に戻します。<b>元に戻す</b>は、言語と地域を開いたときの状態にすべて戻します。</p>
+</chapter>
+
+<chapter id="system" name="端末とシステムの言語" keywords="terminal command line locale lang login system language administrator 端末 コマンドライン ロケール ログイン システム 言語 管理者">
+<p><b>システム</b>タブには、Terminal やほかのコマンドラインのプログラムが使う言語と書式が表示されます。これらはほかのタブでの選択に従い、次にログインしたときから有効になります。</p>
+
+<p><b>システムの言語</b>は、自分で言語を選んでいないすべてのアカウント (新しいアカウントも含む) の言語です。コンピュータ全体の設定なのでロックされています。左下のカギをクリックして管理者の名前とパスワードを入力してから、言語を選んでください。各アカウントが次にログインしたときから有効になります。</p>
+</chapter>
+
+<chapter id="trouble" name="うまくいかないとき" keywords="problem language not changed app reopen login locked 問題 言語 変わらない アプリ 開き直す ログイン ロック">
+<ul>
+  <li><b>アプリが前の言語のまま</b>: 開いているアプリは、終了して開き直すまで言語が変わらず、書式も前のままのことがあります。メニューや Dock まで切り替えるには、ログインし直してください。</li>
+  <li><b>Terminal が変わらない</b>: 端末の言語は、次にログインしたときに変わります。</li>
+  <li><b>アプリがまったくその言語にならない</b>: そのアプリはその言語に翻訳されていないので、一覧で次にある、そのアプリが持っている言語を使います。</li>
+  <li><b>システムの言語を選べない</b>: カギが閉じています。クリックして、管理者の名前とパスワードを入力してください。</li>
+  <li><b>「端末の言語を ... に保存できませんでした」</b>: 言語と地域が、ホームフォルダの設定ファイルに書き込めませんでした。</li>
+</ul>
+</chapter>
+</document>

@@ -44,8 +44,10 @@ static const int KBDelays[] = { 2000, 1500, 1000, 750, 500, 350, 250, 150 };
 static NSString *const KBShortcutValues[] = {
   @"None", @"ControlSpace", @"WinSpace", @"AltShift", @"CapsLock"
 };
+/* Marks text that is localized where it is used (extract-strings.py). */
+#define NBMark(s) s
 static NSString *const KBShortcutTitles[] = {
-  @"None", @"Control+Space", @"Command+Space", @"Option+Shift", @"Caps Lock"
+  NBMark(@"None"), @"Control+Space", @"Command+Space", @"Option+Shift", NBMark(@"Caps Lock")
 };
 
 /* Caps Lock: the XKB option for each item of the popup ("" is Caps
@@ -54,7 +56,7 @@ static NSString *const KBCapsOptions[] = {
   @"", @"ctrl:nocaps", @"caps:escape", @"caps:none"
 };
 static NSString *const KBCapsTitles[] = {
-  @"Caps Lock", @"Control", @"Escape", @"No Action"
+  NBMark(@"Caps Lock"), NBMark(@"Control"), NBMark(@"Escape"), NBMark(@"No Action")
 };
 static NSString *const KBSwapOption = @"altwin:swap_alt_win";
 
@@ -155,7 +157,7 @@ KBPopUp (NSRect frame, NSString *const *titles, int count, id target, SEL action
 
   for (i = 0; i < count; i++)
     {
-      [popup addItemWithTitle:titles[i]];
+      [popup addItemWithTitle:NSLocalizedString (titles[i], nil)];
       [[popup lastItem] setTag:i];
     }
   [popup setTarget:target];
@@ -313,10 +315,10 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   activeLayout = -1;
   picker = [[KBSourcePicker alloc] initWithDelegate:self];
   dockExtra = [[NBDockExtra alloc] initWithIdentifier:NBDockExtraInput
-                                           bundleName:@"Input"];
+                                           bundleName:NSLocalizedString(@"Input", nil)];
   [dockExtra setTarget:self action:@selector (dockExtraChanged:)];
   [self buildWindow];
-  connection = [[KBConnection alloc] initWithName:@"Keyboard" delegate:self];
+  connection = [[KBConnection alloc] initWithName:NSLocalizedString(@"Keyboard", nil) delegate:self];
   [self reload];
 
   /* -NBSettingsSection input-sources|keyboard|shortcuts */
@@ -370,7 +372,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
     if ([[source objectForKey:@"Layout"] isEqual:layout]
         && [[source objectForKey:@"Variant"] isEqual:variant])
       {
-        NSRunAlertPanel (@"Keyboard", @"%@ is already in the list.", @"OK",
+        NSRunAlertPanel (NSLocalizedString(@"Keyboard", nil), NSLocalizedString(@"%@ is already in the list.", nil), @"OK",
                          nil, nil,
                          [[KBXkbRegistry sharedRegistry]
                            nameOfLayout:layout variant:variant]);
@@ -380,7 +382,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
     return;
   [list addObject:[NSDictionary dictionaryWithObjectsAndKeys:
                                   layout, @"Layout", variant, @"Variant", nil]];
-  [self setLayouts:list what:@"add the input source"];
+  [self setLayouts:list what:NSLocalizedString(@"add the input source", nil)];
 }
 
 /* ---- tables ---- */
@@ -497,7 +499,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   [list removeObjectAtIndex:from];
   [list insertObject:source atIndex:MIN ((NSUInteger) row, [list count])];
   RELEASE (source);
-  if (![self setLayouts:list what:@"change the order"])
+  if (![self setLayouts:list what:NSLocalizedString(@"change the order", nil)])
     return NO;
   [sourceTable selectRow:row byExtendingSelection:NO];
   return YES;
@@ -509,33 +511,33 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Keyboard"]);
-  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Edit"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Keyboard", nil)]);
+  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Edit", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Keyboard"
+  [menu addItemWithTitle:NSLocalizedString(@"About Keyboard", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
   /* For the "Try it" field. */
-  item = [menu addItemWithTitle:@"Edit" action:NULL keyEquivalent:@""];
-  [edit addItemWithTitle:@"Cut" action:@selector (cut:) keyEquivalent:@"x"];
-  [edit addItemWithTitle:@"Copy" action:@selector (copy:) keyEquivalent:@"c"];
-  [edit addItemWithTitle:@"Paste" action:@selector (paste:) keyEquivalent:@"v"];
-  [edit addItemWithTitle:@"Select All" action:@selector (selectAll:)
+  item = [menu addItemWithTitle:NSLocalizedString(@"Edit", nil) action:NULL keyEquivalent:@""];
+  [edit addItemWithTitle:NSLocalizedString(@"Cut", nil) action:@selector (cut:) keyEquivalent:@"x"];
+  [edit addItemWithTitle:NSLocalizedString(@"Copy", nil) action:@selector (copy:) keyEquivalent:@"c"];
+  [edit addItemWithTitle:NSLocalizedString(@"Paste", nil) action:@selector (paste:) keyEquivalent:@"v"];
+  [edit addItemWithTitle:NSLocalizedString(@"Select All", nil) action:@selector (selectAll:)
            keyEquivalent:@"a"];
   [menu setSubmenu:edit forItem:item];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -564,8 +566,8 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   tabs = [NSArray arrayWithObjects:[self inputSourcesTab:pageWidth],
                   [self keyboardTab:pageWidth],
                   [self shortcutsTab:pageWidth], nil];
-  titles = [NSArray arrayWithObjects:@"Input Sources", @"Keyboard",
-                    @"Shortcuts", nil];
+  titles = [NSArray arrayWithObjects:NSLocalizedString(@"Input Sources", nil), NSLocalizedString(@"Keyboard", nil),
+                    NSLocalizedString(@"Shortcuts", nil), nil];
   identifiers = [NSArray arrayWithObjects:@"input-sources", @"keyboard",
                          @"shortcuts", nil];
   for (i = 0; i < [tabs count]; i++)
@@ -579,7 +581,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Keyboard"];
+  [window setTitle:NSLocalizedString(@"Keyboard", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"Keyboard"];
   content = [window contentView];
@@ -614,7 +616,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
                                                           KBBottomMargin,
                                                           KBButtonWidth,
                                                           KBButtonHeight)]);
-  [revertButton setTitle:@"Revert"];
+  [revertButton setTitle:NSLocalizedString(@"Revert", nil)];
   [revertButton setTarget:self];
   [revertButton setAction:@selector (revert:)];
   [content addSubview:revertButton];
@@ -627,7 +629,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
                                                             KBBottomMargin,
                                                             KBButtonWidth,
                                                             KBButtonHeight)]);
-  [defaultsButton setTitle:@"Defaults"];
+  [defaultsButton setTitle:NSLocalizedString(@"Defaults", nil)];
   [defaultsButton setTarget:self];
   [defaultsButton setAction:@selector (useDefaults:)];
   [content addSubview:defaultsButton];
@@ -667,8 +669,8 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   list = AUTORELEASE ([[KBFlippedView alloc]
                         initWithFrame:NSMakeRect (0, 0, inner, 10)]);
   [list addSubview:KBHelp (NSMakeRect (0, y, inner, 18),
-                           @"The layouts you type with, up to four. Drag one "
-                           @"to reorder; double-click one to switch to it.")];
+                           NSLocalizedString(@"The layouts you type with, up to four. Drag one "
+                           @"to reorder; double-click one to switch to it.", nil))];
   y += 24;
 
   sourceTable = AUTORELEASE ([[NSTableView alloc]
@@ -694,12 +696,12 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   [column setEditable:NO];
   [sourceTable addTableColumn:column];
   column = AUTORELEASE ([[NSTableColumn alloc] initWithIdentifier:@"Name"]);
-  [[column headerCell] setStringValue:@"Input Source"];
+  [[column headerCell] setStringValue:NSLocalizedString(@"Input Source", nil)];
   [column setWidth:inner - 24 - 110 - 12];
   [column setEditable:NO];
   [sourceTable addTableColumn:column];
   column = AUTORELEASE ([[NSTableColumn alloc] initWithIdentifier:@"Short"]);
-  [[column headerCell] setStringValue:@"Input Menu"];
+  [[column headerCell] setStringValue:NSLocalizedString(@"Input Menu", nil)];
   [[column dataCell] setAlignment:NSCenterTextAlignment];
   [column setWidth:110];
   [column setEditable:NO];
@@ -736,7 +738,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   switchButton = AUTORELEASE ([[NSButton alloc]
                                 initWithFrame:NSMakeRect (inner - 120, y, 120,
                                                           24)]);
-  [switchButton setTitle:@"Switch To"];
+  [switchButton setTitle:NSLocalizedString(@"Switch To", nil)];
   [switchButton setTarget:self];
   [switchButton setAction:@selector (switchToSource:)];
   [list addSubview:switchButton];
@@ -747,7 +749,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   y = 0;
   switching = AUTORELEASE ([[KBFlippedView alloc]
                              initWithFrame:NSMakeRect (0, 0, inner, 10)]);
-  [switching addSubview:KBRowLabel (y, @"Switch layouts with:")];
+  [switching addSubview:KBRowLabel (y, NSLocalizedString(@"Switch layouts with:", nil))];
   shortcutPopup = KBPopUp (NSMakeRect (KBLabelWidth + 8, y, 200,
                                        KBPopupHeight),
                            KBShortcutTitles, KBCount (KBShortcutValues), self,
@@ -760,21 +762,21 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
                                                             - 8,
                                                             KBSwitchHeight)]);
   [showMenuSwitch setButtonType:NSSwitchButton];
-  [showMenuSwitch setTitle:@"Show Input menu in Dock"];
+  [showMenuSwitch setTitle:NSLocalizedString(@"Show Input menu in Dock", nil)];
   [showMenuSwitch setTarget:self];
   [showMenuSwitch setAction:@selector (toggleShowMenu:)];
   [switching addSubview:showMenuSwitch];
   y += KBSwitchHeight + 2;
   [switching addSubview:KBHelp (NSMakeRect (KBLabelWidth + 8 + 20, y,
                                             inner - KBLabelWidth - 28, 18),
-                                @"It shows when there are two layouts or "
-                                @"more.")];
+                                NSLocalizedString(@"It shows when there are two layouts or "
+                                @"more.", nil))];
   y += 18;
   [switching setFrameSize:NSMakeSize (inner, y)];
 
   return [self stack:[NSArray arrayWithObjects:
-                                KBGroup (@"Input Sources", list, groupWidth),
-                              KBGroup (@"Switching", switching, groupWidth),
+                                KBGroup (NSLocalizedString(@"Input Sources", nil), list, groupWidth),
+                              KBGroup (NSLocalizedString(@"Switching", nil), switching, groupWidth),
                               nil]
                width:width];
 }
@@ -790,7 +792,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
 
   repeat = AUTORELEASE ([[KBFlippedView alloc]
                           initWithFrame:NSMakeRect (0, 0, inner, 10)]);
-  [repeat addSubview:KBRowLabel (y, @"Key repeat rate:")];
+  [repeat addSubview:KBRowLabel (y, NSLocalizedString(@"Key repeat rate:", nil))];
   rateSlider = KBStopSlider (NSMakeRect (sliderX, y, sliderW, 26),
                              KBCount (KBIntervals), self, @selector (setRate:));
   [repeat addSubview:rateSlider];
@@ -798,17 +800,17 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
                        KBSmallFont ());
   [repeat addSubview:rateValue];
   y += 26;
-  [repeat addSubview:KBLabel (NSMakeRect (sliderX, y, 60, 16), @"Off",
+  [repeat addSubview:KBLabel (NSMakeRect (sliderX, y, 60, 16), NSLocalizedString(@"Off", nil),
                               KBSmallFont ())];
   [repeat addSubview:KBLabel (NSMakeRect (sliderX + sliderW / KBCount (KBIntervals),
-                                          y, 60, 16), @"Slow", KBSmallFont ())];
-  label = KBLabel (NSMakeRect (sliderX + sliderW - 60, y, 60, 16), @"Fast",
+                                          y, 60, 16), NSLocalizedString(@"Slow", nil), KBSmallFont ())];
+  label = KBLabel (NSMakeRect (sliderX + sliderW - 60, y, 60, 16), NSLocalizedString(@"Fast", nil),
                    KBSmallFont ());
   [label setAlignment:NSRightTextAlignment];
   [repeat addSubview:label];
   y += 16 + KBRowGap;
 
-  [repeat addSubview:KBRowLabel (y, @"Delay until repeat:")];
+  [repeat addSubview:KBRowLabel (y, NSLocalizedString(@"Delay until repeat:", nil))];
   delaySlider = KBStopSlider (NSMakeRect (sliderX, y, sliderW, 26),
                               KBCount (KBDelays), self, @selector (setDelay:));
   [repeat addSubview:delaySlider];
@@ -816,19 +818,19 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
                         KBSmallFont ());
   [repeat addSubview:delayValue];
   y += 26;
-  [repeat addSubview:KBLabel (NSMakeRect (sliderX, y, 60, 16), @"Long",
+  [repeat addSubview:KBLabel (NSMakeRect (sliderX, y, 60, 16), NSLocalizedString(@"Long", nil),
                               KBSmallFont ())];
-  label = KBLabel (NSMakeRect (sliderX + sliderW - 60, y, 60, 16), @"Short",
+  label = KBLabel (NSMakeRect (sliderX + sliderW - 60, y, 60, 16), NSLocalizedString(@"Short", nil),
                    KBSmallFont ());
   [label setAlignment:NSRightTextAlignment];
   [repeat addSubview:label];
   y += 16 + KBRowGap;
 
-  [repeat addSubview:KBRowLabel (y, @"Try it:")];
+  [repeat addSubview:KBRowLabel (y, NSLocalizedString(@"Try it:", nil))];
   tryField = AUTORELEASE ([[NSTextField alloc]
                             initWithFrame:NSMakeRect (sliderX, y, sliderW,
                                                       KBPopupHeight)]);
-  [[tryField cell] setPlaceholderString:@"Hold down a key here"];
+  [[tryField cell] setPlaceholderString:NSLocalizedString(@"Hold down a key here", nil)];
   [repeat addSubview:tryField];
   y += KBPopupHeight;
   [repeat setFrameSize:NSMakeSize (inner, y)];
@@ -836,7 +838,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   y = 0;
   modifiers = AUTORELEASE ([[KBFlippedView alloc]
                              initWithFrame:NSMakeRect (0, 0, inner, 10)]);
-  [modifiers addSubview:KBRowLabel (y, @"Caps Lock key:")];
+  [modifiers addSubview:KBRowLabel (y, NSLocalizedString(@"Caps Lock key:", nil))];
   capsPopup = KBPopUp (NSMakeRect (sliderX, y, 160, KBPopupHeight),
                        KBCapsTitles,
                        KBCount (KBCapsOptions), self, @selector (chooseCaps:));
@@ -850,22 +852,22 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
                                                         inner - sliderX,
                                                         KBSwitchHeight)]);
   [swapSwitch setButtonType:NSSwitchButton];
-  [swapSwitch setTitle:@"Swap Command and Option"];
+  [swapSwitch setTitle:NSLocalizedString(@"Swap Command and Option", nil)];
   [swapSwitch setTarget:self];
   [swapSwitch setAction:@selector (toggleSwap:)];
   [modifiers addSubview:swapSwitch];
   y += KBSwitchHeight + 2;
   [modifiers addSubview:KBHelp (NSMakeRect (sliderX + 20, y,
                                             inner - sliderX - 20, 30),
-                                @"For PC keyboards: the Alt key beside the "
+                                NSLocalizedString(@"For PC keyboards: the Alt key beside the "
                                 @"space bar becomes Command, and the Windows "
-                                @"key Option, as on a Mac keyboard.")];
+                                @"key Option, as on a Mac keyboard.", nil))];
   y += 30;
   [modifiers setFrameSize:NSMakeSize (inner, y)];
 
   return [self stack:[NSArray arrayWithObjects:
-                                KBGroup (@"Key Repeat", repeat, groupWidth),
-                              KBGroup (@"Modifier Keys", modifiers, groupWidth),
+                                KBGroup (NSLocalizedString(@"Key Repeat", nil), repeat, groupWidth),
+                              KBGroup (NSLocalizedString(@"Modifier Keys", nil), modifiers, groupWidth),
                               nil]
                width:width];
 }
@@ -890,12 +892,12 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
                                  initWithFrame:NSMakeRect (0, 0, inner - 20,
                                                            230)]);
   column = AUTORELEASE ([[NSTableColumn alloc] initWithIdentifier:@"Action"]);
-  [[column headerCell] setStringValue:@"Action"];
+  [[column headerCell] setStringValue:NSLocalizedString(@"Action", nil)];
   [column setWidth:inner - 20 - keysWidth - 8];
   [column setEditable:NO];
   [shortcutTable addTableColumn:column];
   column = AUTORELEASE ([[NSTableColumn alloc] initWithIdentifier:@"Keys"]);
-  [[column headerCell] setStringValue:@"Keys"];
+  [[column headerCell] setStringValue:NSLocalizedString(@"Keys", nil)];
   [column setWidth:keysWidth];
   [column setEditable:NO];
   [shortcutTable addTableColumn:column];
@@ -907,14 +909,14 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   [view addSubview:scroll];
   y += 230 + 6;
   [view addSubview:KBHelp (NSMakeRect (0, y, inner, 30),
-                           @"These can't be changed yet. While a layout that "
+                           NSLocalizedString(@"These can't be changed yet. While a layout that "
                            @"isn't Latin is in use, Command shortcuts use the "
-                           @"first Latin layout in the list.")];
+                           @"first Latin layout in the list.", nil))];
   y += 30;
   [view setFrameSize:NSMakeSize (inner, y)];
 
   return [self stack:[NSArray arrayWithObject:
-                                KBGroup (@"Keyboard Shortcuts", view,
+                                KBGroup (NSLocalizedString(@"Keyboard Shortcuts", nil), view,
                                          groupWidth)]
                width:width];
 }
@@ -985,8 +987,8 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   int i, caps = 0;
 
   [statusLabel setStringValue:(connected ? @""
-                               : @"WindowServer isn't running. Keyboard will "
-                               @"connect when it starts.")];
+                               : NSLocalizedString(@"WindowServer isn't running. Keyboard will "
+                               @"connect when it starts.", nil))];
 
   [addButton setEnabled:connected && count < KBMaxLayouts];
   [removeButton setEnabled:connected && count > 1 && row >= 0];
@@ -1011,10 +1013,10 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   [rateValue setStringValue:
                !connected ? @""
              : [[self setting:KBKeyRepeatInterval] intValue] == 0 ? @"off"
-             : [NSString stringWithFormat:@"%d ms",
+             : [NSString stringWithFormat:NSLocalizedString(@"%d ms", nil),
                          [[self setting:KBKeyRepeatInterval] intValue]]];
   [delayValue setStringValue:
-                connected ? [NSString stringWithFormat:@"%d ms",
+                connected ? [NSString stringWithFormat:NSLocalizedString(@"%d ms", nil),
                                       [[self setting:KBKeyRepeatDelay] intValue]]
               : @""];
   [rateSlider setEnabled:connected];
@@ -1028,8 +1030,8 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   [capsPopup selectItemAtIndex:caps];
   capsSwitches = [shortcut caseInsensitiveCompare:@"CapsLock"] == NSOrderedSame;
   [capsPopup setEnabled:connected && !capsSwitches];
-  [capsNote setStringValue:(capsSwitches ? @"It switches layouts "
-                            @"(Input Sources)." : @"")];
+  [capsNote setStringValue:(capsSwitches ? NSLocalizedString(@"It switches layouts "
+                            @"(Input Sources).", nil) : @"")];
   [swapSwitch setState:[options containsObject:KBSwapOption]
                 ? NSOnState : NSOffState];
   [swapSwitch setEnabled:connected];
@@ -1048,28 +1050,28 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
 {
   NSMutableArray *list = [NSMutableArray array];
   NSString *shortcut = [self setting:KBKeyboardLayoutShortcut];
-  NSString *keys = @"None";
+  NSString *keys = NSLocalizedString(@"None", nil);
   int i;
 
 #define KBShortcut(action, k) \
   [list addObject:[NSDictionary dictionaryWithObjectsAndKeys: \
-                                  (action), @"Action", (k), @"Keys", nil]]
+                                  (action), NSLocalizedString(@"Action", nil), (k), NSLocalizedString(@"Keys", nil), nil]]
 
   for (i = 1; i < KBCount (KBShortcutValues); i++)
     if ([shortcut caseInsensitiveCompare:KBShortcutValues[i]] == NSOrderedSame)
-      keys = KBShortcutTitles[i];
-  KBShortcut (@"Switch to the next input source", keys);
+      keys = NSLocalizedString (KBShortcutTitles[i], nil);
+  KBShortcut (NSLocalizedString(@"Switch to the next input source", nil), keys);
   if (![[self setting:@"StartKeyShowsOverview"] isEqual:@"false"])
-    KBShortcut (@"Show the overview", @"Start key (tap)");
-  KBShortcut (@"Show the overview", @"Control+Up");
-  KBShortcut (@"Show the overview", @"Mission Control key");
-  KBShortcut (@"Switch to the next app", @"Command+Tab");
-  KBShortcut (@"Quit the app", @"Command+Q");
-  KBShortcut (@"Hide the app", @"Command+H");
-  KBShortcut (@"Close the window", @"Command+W");
-  KBShortcut (@"Minimize the window", @"Command+M");
-  KBShortcut (@"Cut, Copy, Paste", @"Command+X, C, V");
-  KBShortcut (@"Undo", @"Command+Z");
+    KBShortcut (NSLocalizedString(@"Show the overview", nil), NSLocalizedString(@"Start key (tap)", nil));
+  KBShortcut (NSLocalizedString(@"Show the overview", nil), NSLocalizedString(@"Control+Up", nil));
+  KBShortcut (NSLocalizedString(@"Show the overview", nil), NSLocalizedString(@"Mission Control key", nil));
+  KBShortcut (NSLocalizedString(@"Switch to the next app", nil), NSLocalizedString(@"Command+Tab", nil));
+  KBShortcut (NSLocalizedString(@"Quit the app", nil), NSLocalizedString(@"Command+Q", nil));
+  KBShortcut (NSLocalizedString(@"Hide the app", nil), NSLocalizedString(@"Command+H", nil));
+  KBShortcut (NSLocalizedString(@"Close the window", nil), NSLocalizedString(@"Command+W", nil));
+  KBShortcut (NSLocalizedString(@"Minimize the window", nil), NSLocalizedString(@"Command+M", nil));
+  KBShortcut (NSLocalizedString(@"Cut, Copy, Paste", nil), NSLocalizedString(@"Command+X, C, V", nil));
+  KBShortcut (NSLocalizedString(@"Undo", nil), NSLocalizedString(@"Command+Z", nil));
 #undef KBShortcut
   ASSIGN (shortcuts, list);
   [shortcutTable reloadData];
@@ -1187,20 +1189,20 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   NSString *why;
 
   if (error == EPERM)
-    why = @"Only the user logged in at the display can change the keyboard "
-      @"settings.";
+    why = NSLocalizedString(@"Only the user logged in at the display can change the keyboard "
+      @"settings.", nil);
   else if (error == EINVAL && [key hasPrefix:@"KeyboardLayout"])
-    why = [NSString stringWithFormat:@"WindowServer couldn't make a keymap "
-                    @"of that layout, so Keyboard couldn't %@.", what];
+    why = [NSString stringWithFormat:NSLocalizedString(@"WindowServer couldn't make a keymap "
+                    @"of that layout, so Keyboard couldn't %@.", nil), what];
   else if (error == EINVAL)
-    why = [NSString stringWithFormat:@"WindowServer doesn't take that value "
-                    @"of %@, so Keyboard couldn't %@.", key, what];
+    why = [NSString stringWithFormat:NSLocalizedString(@"WindowServer doesn't take that value "
+                    @"of %@, so Keyboard couldn't %@.", nil), key, what];
   else if (error == ENOTSUP)
-    why = @"This WindowServer has no keyboard settings.";
+    why = NSLocalizedString(@"This WindowServer has no keyboard settings.", nil);
   else
-    why = [NSString stringWithFormat:@"WindowServer couldn't %@ (%s).", what,
+    why = [NSString stringWithFormat:NSLocalizedString(@"WindowServer couldn't %@ (%s).", nil), what,
                     strerror (error)];
-  NSRunAlertPanel (@"Keyboard", @"%@", @"OK", nil, nil, why);
+  NSRunAlertPanel (NSLocalizedString(@"Keyboard", nil), @"%@", @"OK", nil, nil, why);
 }
 
 /* ---- actions ---- */
@@ -1220,7 +1222,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   if (row < 0 || (NSUInteger) row >= [list count] || [list count] < 2)
     return;
   [list removeObjectAtIndex:row];
-  if ([self setLayouts:list what:@"remove the input source"])
+  if ([self setLayouts:list what:NSLocalizedString(@"remove the input source", nil)])
     [sourceTable selectRow:MIN ((NSUInteger) row, [layouts count] - 1)
       byExtendingSelection:NO];
 }
@@ -1236,7 +1238,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
     return;
   e = [connection setActiveLayout:(unsigned) row];
   if (e != 0)
-    [self report:e key:nil what:@"switch to the layout"];
+    [self report:e key:nil what:NSLocalizedString(@"switch to the layout", nil)];
   [self connectionLayoutDidChange:connection];
 }
 
@@ -1248,7 +1250,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
     return;
   [self apply:[NSDictionary dictionaryWithObject:KBShortcutValues[i]
                                           forKey:KBKeyboardLayoutShortcut]
-         what:@"change the switching keys"];
+         what:NSLocalizedString(@"change the switching keys", nil)];
 }
 
 /* The Dock owns its extras: ask it (NBDockExtra). */
@@ -1272,7 +1274,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   [self apply:[NSDictionary dictionaryWithObject:
                               [NSString stringWithFormat:@"%d", KBIntervals[i]]
                                           forKey:KBKeyRepeatInterval]
-         what:@"change the key repeat rate"];
+         what:NSLocalizedString(@"change the key repeat rate", nil)];
 }
 
 - (void)setDelay:(id)sender
@@ -1282,7 +1284,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   [self apply:[NSDictionary dictionaryWithObject:
                               [NSString stringWithFormat:@"%d", KBDelays[i]]
                                           forKey:KBKeyRepeatDelay]
-         what:@"change the key repeat delay"];
+         what:NSLocalizedString(@"change the key repeat delay", nil)];
 }
 
 - (void)chooseCaps:(id)sender
@@ -1296,7 +1298,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   [options removeObject:@"caps:ctrl_modifier"];
   if (choice > 0 && choice < KBCount (KBCapsOptions))
     [options addObject:KBCapsOptions[choice]];
-  [self setOptions:options what:@"change what Caps Lock does"];
+  [self setOptions:options what:NSLocalizedString(@"change what Caps Lock does", nil)];
 }
 
 - (void)toggleSwap:(id)sender
@@ -1306,7 +1308,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   [options removeObject:KBSwapOption];
   if ([sender state] == NSOnState)
     [options addObject:KBSwapOption];
-  [self setOptions:options what:@"swap Command and Option"];
+  [self setOptions:options what:NSLocalizedString(@"swap Command and Option", nil)];
 }
 
 /* Back to the system's settings: the session's values and the user's
@@ -1324,7 +1326,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
                                               forKey:KBInputSources]);
   if (![dockExtra isShown])
     [dockExtra setShown:YES];
-  if ([self apply:values what:@"go back to the default settings"])
+  if ([self apply:values what:NSLocalizedString(@"go back to the default settings", nil)])
     changed = YES;
   [self updateControls];
 }
@@ -1340,7 +1342,7 @@ KBSaveDefaults (NSString *domainName, NSDictionary *values)
   e = [connection setSettings:launchSession failedKey:&failed];
   if (e != 0)
     {
-      [self report:e key:failed what:@"revert the settings"];
+      [self report:e key:failed what:NSLocalizedString(@"revert the settings", nil)];
       [self reload];
       return;
     }

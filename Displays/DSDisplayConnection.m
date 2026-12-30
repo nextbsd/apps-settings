@@ -304,7 +304,7 @@ DSCollectMode (const ws_display_mode_t *mode, void *ctx)
   /* The settings way, for the one display. */
   NSString *value = mode != nil
     ? [NSString stringWithFormat:@"%ux%u", [mode width], [mode height]]
-    : @"Default";
+    : NSLocalizedString(@"Default", nil);
   return [self setSetting:@"DisplayLooksLike" value:value];
 }
 

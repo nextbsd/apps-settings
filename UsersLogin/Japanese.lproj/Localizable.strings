@@ -1,0 +1,278 @@
+/* UsersLogin/ULAccountPanel.m:83 */
+"Add a user" = "ユーザを追加";
+
+/* UsersLogin/ULAccountPanel.m:84 */
+"The account's home will be in /Local/Users. Leave the password empty for an account without one." = "アカウントのホームは /Local/Users に作られます。パスワードを空欄にすると、パスワードなしのアカウントになります。";
+
+/* UsersLogin/ULAccountPanel.m:86 */
+"Full name:" = "フルネーム:";
+
+/* UsersLogin/ULAccountPanel.m:89 */
+"Short name:" = "ショートネーム:";
+
+/* UsersLogin/ULAccountPanel.m:92, Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "パスワード:";
+
+/* UsersLogin/ULAccountPanel.m:94, UsersLogin/ULAccountPanel.m:140 */
+"Verify:" = "確認:";
+
+/* UsersLogin/ULAccountPanel.m:101, UsersLogin/ULController.m:263 */
+"Administrator" = "管理者";
+
+/* UsersLogin/ULAccountPanel.m:103 */
+"Create User" = "ユーザを作成";
+
+/* UsersLogin/ULAccountPanel.m:128 */
+"Change the password of \"%@\"" = "「%@」のパスワードを変更";
+
+/* UsersLogin/ULAccountPanel.m:130 */
+"Leave the new password empty for no password." = "パスワードなしにするには、新しいパスワードを空欄にします。";
+
+/* UsersLogin/ULAccountPanel.m:134 */
+"Old password:" = "古いパスワード:";
+
+/* UsersLogin/ULAccountPanel.m:137 */
+"New password:" = "新しいパスワード:";
+
+/* UsersLogin/ULAccountPanel.m:141 */
+"Change Password" = "パスワードを変更";
+
+/* UsersLogin/ULAccountPanel.m:190, UsersLogin/ULController.m:184, UsersLogin/ULController.m:281, UsersLogin/ULController.m:634, UsersLogin/ULController.m:639, UsersLogin/ULController.m:678, UsersLogin/ULController.m:683, UsersLogin/ULController.m:737, UsersLogin/ULController.m:740 */
+"Users & Login" = "ユーザとログイン";
+
+/* UsersLogin/ULAccountPanel.m:257, UsersLogin/ULController.m:687, Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "キャンセル";
+
+/* UsersLogin/ULAccountPanel.m:285 */
+"The two passwords aren't the same." = "2 つのパスワードが一致しません。";
+
+/* UsersLogin/ULAccountPanel.m:301 */
+"Type the full name of the person the account is for." = "アカウントを使う人のフルネームを入力してください。";
+
+/* UsersLogin/ULAccountPanel.m:304 */
+"A full name can't have a \":\"." = "フルネームには「:」を使えません。";
+
+/* UsersLogin/ULAccountPanel.m:306 */
+"There's already an account with that short name." = "そのショートネームのアカウントはすでにあります。";
+
+/* UsersLogin/ULAccounts.m:253 */
+"Type a short name for the account." = "アカウントのショートネームを入力してください。";
+
+/* UsersLogin/ULAccounts.m:256 */
+"A short name can't be longer than %d characters." = "ショートネームは %d 文字までです。";
+
+/* UsersLogin/ULAccounts.m:260 */
+"A short name can only have the letters A to Z, digits, and \".\", \"_\" and \"-\"." = "ショートネームに使えるのは A 〜 Z の英字、数字、「.」「_」「-」だけです。";
+
+/* UsersLogin/ULAccounts.m:264 */
+"A short name has to start with a letter." = "ショートネームは英字で始める必要があります。";
+
+/* UsersLogin/ULAccounts.m:266 */
+"Names starting with \"_\" are for the system's own accounts." = "「_」で始まる名前はシステム用のアカウントです。";
+
+/* UsersLogin/ULController.m:40 */
+"change users and login settings" = "ユーザとログインの設定の変更";
+
+/* UsersLogin/ULController.m:201 */
+"Users" = "ユーザ";
+
+/* UsersLogin/ULController.m:205 */
+"Login Options" = "ログインオプション";
+
+/* UsersLogin/ULController.m:263 */
+"Standard" = "通常";
+
+/* UsersLogin/ULController.m:265 */
+"%@ (you)" = "%@ (あなた)";
+
+/* UsersLogin/ULController.m:282, UsersLogin/ULController.m:290 */
+"Edit" = "編集";
+
+/* UsersLogin/ULController.m:283, UsersLogin/ULController.m:298 */
+"Window" = "ウインドウ";
+
+/* UsersLogin/ULController.m:286 */
+"About Users & Login" = "ユーザとログインについて";
+
+/* UsersLogin/ULController.m:291 */
+"Cut" = "カット";
+
+/* UsersLogin/ULController.m:292 */
+"Copy" = "コピー";
+
+/* UsersLogin/ULController.m:293 */
+"Paste" = "ペースト";
+
+/* UsersLogin/ULController.m:295 */
+"Select All" = "すべてを選択";
+
+/* UsersLogin/ULController.m:299 */
+"Minimize" = "最小化";
+
+/* UsersLogin/ULController.m:302 */
+"Close" = "閉じる";
+
+/* UsersLogin/ULController.m:307 */
+"Hide" = "隠す";
+
+/* UsersLogin/ULController.m:308 */
+"Quit" = "終了";
+
+/* UsersLogin/ULController.m:322 */
+"Name" = "名前";
+
+/* UsersLogin/ULController.m:322 */
+"Short Name" = "ショートネーム";
+
+/* UsersLogin/ULController.m:322 */
+"Account" = "アカウント";
+
+/* UsersLogin/ULController.m:351 */
+"Add User…" = "ユーザを追加...";
+
+/* UsersLogin/ULController.m:356 */
+"Delete…" = "削除...";
+
+/* UsersLogin/ULController.m:360 */
+"Change Password…" = "パスワードを変更...";
+
+/* UsersLogin/ULController.m:366 */
+"Allow this user to administer this computer" = "このユーザにこのコンピュータの管理を許可";
+
+/* UsersLogin/ULController.m:384 */
+"Automatic login:" = "自動ログイン:";
+
+/* UsersLogin/ULController.m:396 */
+"Only an account without a password can log in automatically." = "自動ログインできるのは、パスワードのないアカウントだけです。";
+
+/* UsersLogin/ULController.m:402 */
+"Display login window as:" = "ログインウインドウの表示:";
+
+/* UsersLogin/ULController.m:404 */
+"List of users" = "ユーザのリスト";
+
+/* UsersLogin/ULController.m:409 */
+"Name and password" = "名前とパスワード";
+
+/* UsersLogin/ULController.m:416 */
+"Show the Restart and Shut Down buttons" = "「再起動」と「電源オフ」ボタンを表示";
+
+/* UsersLogin/ULController.m:423 */
+"Login options take effect the next time the login window opens." = "ログインオプションは、次にログインウインドウが開いたときに有効になります。";
+
+/* UsersLogin/ULController.m:442 */
+"Revert" = "元に戻す";
+
+/* UsersLogin/ULController.m:446 */
+"Defaults" = "デフォルト";
+
+/* UsersLogin/ULController.m:518 */
+"This computer is joined to the directory server%@%@. Its accounts are managed there." = "このコンピュータはディレクトリサーバ%1$@%2$@に参加しています。アカウントはそこで管理されています。";
+
+/* UsersLogin/ULController.m:525 */
+"%@%@ Home: /Local/Users/%@.%@" = "%1$@%2$@ ホーム: /Local/Users/%3$@。%4$@";
+
+/* UsersLogin/ULController.m:526 */
+"This account has no password. " = "このアカウントにはパスワードがありません。";
+
+/* UsersLogin/ULController.m:528 */
+"You're logged in as this user." = "このユーザでログインしています。";
+
+/* UsersLogin/ULController.m:530 */
+" You can change your own password without unlocking." = " 自分のパスワードはロックを解除せずに変更できます。";
+
+/* UsersLogin/ULController.m:536 */
+"Off" = "オフ";
+
+/* UsersLogin/ULController.m:634 */
+"An account named \"%@\" can't be made. Short names use the letters A to Z, digits, \".\", \"_\" and \"-\", and start with a letter." = "「%@」という名前のアカウントは作成できません。ショートネームには A 〜 Z の英字、数字、「.」「_」「-」を使い、英字で始めます。";
+
+/* UsersLogin/ULController.m:684 */
+"Delete the account \"%@\" (%@)? Anything it has running stops. Its home, /Local/Users/%@, can be kept or deleted with it." = "アカウント「%1$@」(%2$@) を削除しますか? 実行中のものは停止します。ホーム /Local/Users/%3$@ は残すことも、一緒に削除することもできます。";
+
+/* UsersLogin/ULController.m:687 */
+"Keep Home" = "ホームを残す";
+
+/* UsersLogin/ULController.m:687 */
+"Delete Home" = "ホームを削除";
+
+/* UsersLogin/ULController.m:737 */
+"The old password wasn't right." = "古いパスワードが違います。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "完了しました。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "画面の前にいるユーザだけが変更できます。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "これを変更する権限がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "変更するにはカギをクリックしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "名前またはパスワードが正しくありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "そのアカウントは管理者ではありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "この設定には SettingsRights.plist の規則がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "その値は使えません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "このコンピュータはその設定に対応していません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "変更できませんでした。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "その名前のアカウントはすでにあります。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "これは唯一の管理者です。先に別のアカウントを管理者にしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "そのアカウントはこのコンピュータの画面でログイン中です。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "すでにアップデートの確認、ダウンロード、またはインストールが行われています。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "設定ヘルパ (org.nextbsd.SettingsHelper) を利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "変更を許可しますか?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%1$@ が次の操作をしようとしています: %2$@。お使いのアカウント (%3$@) にはパスワードがないため、パスワードは求められません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "許可";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ が変更を加えようとしています。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "次の操作を許可するには、パスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "次の操作を許可するには、管理者の名前とパスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "名前:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "ロック解除";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "設定ヘルパを利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "画面の前のユーザだけが解除できます。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "カギをクリックすると変更できなくなります。";

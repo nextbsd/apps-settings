@@ -1,0 +1,224 @@
+/* Sound/SNController.m:151 */
+"Bluetooth" = "Bluetooth";
+
+/* Sound/SNController.m:152 */
+"Virtual" = "仮想";
+
+/* Sound/SNController.m:153 */
+"Built-in" = "内蔵";
+
+/* Sound/SNController.m:253, Sound/SNController.m:411, Sound/SNController.m:447, Sound/SNController.m:457, Sound/SNController.m:499 */
+"Sound" = "サウンド";
+
+/* Sound/SNController.m:413 */
+"Couldn't open the microphone of “%@”: bluetoothd isn't answering, or its hands-free link is down." = "「%@」のマイクを開けませんでした: bluetoothd が応答しないか、ハンズフリーの接続が切れています。";
+
+/* Sound/SNController.m:448 */
+"Couldn't switch to “%@”: %@" = "「%1$@」に切り替えられませんでした: %2$@";
+
+/* Sound/SNController.m:458, Sound/SNController.m:464 */
+"Window" = "ウインドウ";
+
+/* Sound/SNController.m:461 */
+"About Sound" = "サウンドについて";
+
+/* Sound/SNController.m:465 */
+"Minimize" = "最小化";
+
+/* Sound/SNController.m:468 */
+"Close" = "閉じる";
+
+/* Sound/SNController.m:473 */
+"Hide" = "隠す";
+
+/* Sound/SNController.m:474 */
+"Quit" = "終了";
+
+/* Sound/SNController.m:487 */
+"Sound Effects" = "サウンドエフェクト";
+
+/* Sound/SNController.m:487 */
+"Output" = "出力";
+
+/* Sound/SNController.m:488, Sound/SNController.m:932 */
+"Input" = "入力";
+
+/* Sound/SNController.m:528 */
+"Output volume:" = "出力音量:";
+
+/* Sound/SNController.m:536 */
+"Mute" = "消音";
+
+/* Sound/SNController.m:543 */
+"Show volume in Dock" = "Dock に音量を表示";
+
+/* Sound/SNController.m:562 */
+"Select an alert sound:" = "警告音を選択:";
+
+/* Sound/SNController.m:567, Sound/SNController.m:614, Sound/SNController.m:647 */
+"Name" = "名前";
+
+/* Sound/SNController.m:574 */
+"Alert volume:" = "警告音の音量:";
+
+/* Sound/SNController.m:609 */
+"Select a device for sound output:" = "サウンド出力装置を選択:";
+
+/* Sound/SNController.m:617, Sound/SNController.m:650 */
+"Type" = "種類";
+
+/* Sound/SNController.m:643 */
+"Select a device for sound input:" = "サウンド入力装置を選択:";
+
+/* Sound/SNController.m:661 */
+"Input volume:" = "入力音量:";
+
+/* Sound/SNController.m:670 */
+"Input level:" = "入力レベル:";
+
+/* Sound/SNController.m:805 */
+"A headset's microphone level is set on the headset." = "ヘッドセットのマイクのレベルは、ヘッドセット側で設定します。";
+
+/* Sound/SNController.m:829 */
+"No sound output device. The alert sound you choose is kept, and plays once one is connected." = "サウンド出力装置がありません。選んだ警告音は保存され、装置を接続すると鳴ります。";
+
+/* Sound/SNController.m:833 */
+"No device is the output now." = "現在、出力になっている装置はありません。";
+
+/* Sound/SNController.m:834 */
+"No sound output device. Headphones or a headset show here when they connect." = "サウンド出力装置がありません。ヘッドフォンやヘッドセットは接続するとここに表示されます。";
+
+/* Sound/SNController.m:838 */
+"“%@” plays the sound (%s)" = "「%1$@」でサウンドを再生します (%2$s)";
+
+/* Sound/SNController.m:841 */
+"; battery %d%%" = "、バッテリー %d%%";
+
+/* Sound/SNController.m:843 */
+". Its volume is the headset's own." = "。音量はヘッドセット側で調節します。";
+
+/* Sound/SNController.m:844 */
+". It has no volume of its own, so the volume moves in 6 dB steps." = "。この装置には音量調節がないため、音量は 6 dB 単位で変わります。";
+
+/* Sound/SNController.m:849 */
+"“%@” plays the sound (%s)." = "「%1$@」でサウンドを再生します (%2$s)。";
+
+/* Sound/SNController.m:852 */
+" Its volume moves in 6 dB steps." = " 音量は 6 dB 単位で変わります。";
+
+/* Sound/SNController.m:856 */
+"“%@” isn't answering (its mixer is waiting for the device), so its volume can't be changed now." = "「%@」が応答しないため (ミキサが装置を待っています)、今は音量を変更できません。";
+
+/* Sound/SNController.m:867 */
+"Choose a device to play to it: sound that's playing moves at once. If it's unplugged, the built-in output plays until it's back." = "再生する装置を選びます。再生中のサウンドはすぐに切り替わります。装置を外すと、戻るまで内蔵の出力で再生します。";
+
+/* Sound/SNController.m:872 */
+"Choosing another output needs audiod, the system mixer, which isn't running." = "ほかの出力を選ぶには、システムのミキサ audiod が必要ですが、動いていません。";
+
+/* Sound/SNController.m:896 */
+"“%@” records (%s)." = "「%1$@」で録音します (%2$s)。";
+
+/* Sound/SNController.m:899 */
+"No device records now." = "現在、録音している装置はありません。";
+
+/* Sound/SNController.m:900 */
+"No sound input device. A headset's microphone shows here while its hands-free link is up." = "サウンド入力装置がありません。ヘッドセットのマイクは、ハンズフリーで接続している間ここに表示されます。";
+
+/* Sound/SNController.m:906 */
+"The microphone of “%@” is open, so it plays in headset quality. Choose another input to hear it in stereo again." = "「%@」のマイクを使っているため、ヘッドセット品質で再生しています。ステレオに戻すには、ほかの入力を選んでください。";
+
+/* Sound/SNController.m:910 */
+"While “%@” plays in stereo, recording gets silence. Choose it here to use its microphone; it then plays in headset quality, as on macOS." = "「%@」がステレオで再生している間、録音は無音になります。マイクを使うにはここで選んでください。macOS と同じく、再生はヘッドセット品質になります。";
+
+/* Sound/SNController.m:917 */
+"%@Choose a device to record from it: recording that's running moves at once. If it's unplugged, the built-in input records until it's back." = "%@録音する装置を選びます。録音中のものはすぐに切り替わります。装置を外すと、戻るまで内蔵の入力で録音します。";
+
+/* Sound/SNController.m:921 */
+"%@Choosing another input needs audiod, the system mixer, which isn't running." = "%@ほかの入力を選ぶには、システムのミキサ audiod が必要ですが、動いていません。";
+
+/* Sound/SNController.m:1188 */
+"The Dock's sound extra isn't installed." = "Dock のサウンド表示がインストールされていません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "完了しました。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "画面の前にいるユーザだけが変更できます。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "これを変更する権限がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "変更するにはカギをクリックしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "名前またはパスワードが正しくありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "そのアカウントは管理者ではありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "この設定には SettingsRights.plist の規則がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "その値は使えません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "このコンピュータはその設定に対応していません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "変更できませんでした。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "その名前のアカウントはすでにあります。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "これは唯一の管理者です。先に別のアカウントを管理者にしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "そのアカウントはこのコンピュータの画面でログイン中です。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "すでにアップデートの確認、ダウンロード、またはインストールが行われています。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "設定ヘルパ (org.nextbsd.SettingsHelper) を利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "変更を許可しますか?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%1$@ が次の操作をしようとしています: %2$@。お使いのアカウント (%3$@) にはパスワードがないため、パスワードは求められません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "許可";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "キャンセル";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ が変更を加えようとしています。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "次の操作を許可するには、パスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "次の操作を許可するには、管理者の名前とパスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "名前:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "パスワード:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "ロック解除";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "設定ヘルパを利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "画面の前のユーザだけが解除できます。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "カギをクリックすると変更できなくなります。";

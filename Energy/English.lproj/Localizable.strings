@@ -1,0 +1,191 @@
+/* Energy/ENController.m:38 */
+"change the Energy settings" = "change the Energy settings";
+
+/* Energy/ENController.m:127 */
+"Never" = "Never";
+
+/* Energy/ENController.m:129 */
+"1 hour" = "1 hour";
+
+/* Energy/ENController.m:130 */
+"%d hours" = "%d hours";
+
+/* Energy/ENController.m:131 */
+"1 minute" = "1 minute";
+
+/* Energy/ENController.m:132 */
+"%d minutes" = "%d minutes";
+
+/* Energy/ENController.m:194, Energy/ENController.m:256, Energy/ENController.m:676 */
+"Energy" = "Energy";
+
+/* Energy/ENController.m:257, Energy/ENController.m:263 */
+"Window" = "Window";
+
+/* Energy/ENController.m:260 */
+"About Energy" = "About Energy";
+
+/* Energy/ENController.m:264 */
+"Minimize" = "Minimize";
+
+/* Energy/ENController.m:267 */
+"Close" = "Close";
+
+/* Energy/ENController.m:272 */
+"Hide" = "Hide";
+
+/* Energy/ENController.m:273 */
+"Quit" = "Quit";
+
+/* Energy/ENController.m:351 */
+"Battery" = "Battery";
+
+/* Energy/ENController.m:354 */
+"On Battery" = "On Battery";
+
+/* Energy/ENController.m:359 */
+"On Power Adapter" = "On Power Adapter";
+
+/* Energy/ENController.m:359 */
+"Sleep" = "Sleep";
+
+/* Energy/ENController.m:414 */
+", charging" = ", charging";
+
+/* Energy/ENController.m:416 */
+", %@ until full" = ", %@ until full";
+
+/* Energy/ENController.m:420 */
+", charged" = ", charged";
+
+/* Energy/ENController.m:422 */
+", %@ left" = ", %@ left";
+
+/* Energy/ENController.m:426 */
+"Running on the power adapter." = "Running on the power adapter.";
+
+/* Energy/ENController.m:427 */
+"Running on the battery." = "Running on the battery.";
+
+/* Energy/ENController.m:436 */
+"Condition: %s." = "Condition: %s.";
+
+/* Energy/ENController.m:440 */
+"Condition: Normal." = "Condition: Normal.";
+
+/* Energy/ENController.m:441 */
+"Condition: Service recommended." = "Condition: Service recommended.";
+
+/* Energy/ENController.m:443 */
+"Condition: unknown." = "Condition: unknown.";
+
+/* Energy/ENController.m:445 */
+" Maximum capacity %d%% of new (%d of %d mAh)." = " Maximum capacity %d%% of new (%d of %d mAh).";
+
+/* Energy/ENController.m:448 */
+" Cycle count %d." = " Cycle count %d.";
+
+/* Energy/ENController.m:460 */
+"Show battery in Dock" = "Show battery in Dock";
+
+/* Energy/ENController.m:516 */
+"Turn the display off after:" = "Turn the display off after:";
+
+/* Energy/ENController.m:521 */
+"Put the computer to sleep after:" = "Put the computer to sleep after:";
+
+/* Energy/ENController.m:533 */
+"This computer can't sleep yet." = "This computer can't sleep yet.";
+
+/* Energy/ENController.m:546 */
+"Wake for network access" = "Wake for network access";
+
+/* Energy/ENController.m:578 */
+"Revert" = "Revert";
+
+/* Energy/ENController.m:589 */
+"Defaults" = "Defaults";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "Done.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "Only the user at the computer's screen can change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "You aren't allowed to change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "Click the lock to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "The name or password wasn't right.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "That account isn't an administrator's.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "This setting has no rule in SettingsRights.plist.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "That value isn't allowed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "This computer doesn't support that setting.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "The change couldn't be made.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "There's already an account with that name.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "That's the only administrator. Make another account an administrator first.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "That account is logged in at the computer's screen.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "An update is already being checked for, downloaded or installed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "The settings helper (org.nextbsd.SettingsHelper) isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "Allow changes?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%@ wants to %@. Your account (%@) has no password, so none is asked for.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "Allow";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "Cancel";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ wants to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "Enter your password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "Enter an administrator's name and password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "Name:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "Password:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "Unlock";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "The settings helper isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "Only the user at the screen can unlock.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "Click the lock to prevent further changes.";

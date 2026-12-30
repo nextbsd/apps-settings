@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mouse Help, in Japanese: same ids and links as ../main.xlp. The
+     format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>マウス ヘルプ</title>
+</header>
+
+<chapter id="mouse" name="マウスを設定する" keywords="pointer tracking speed acceleration left right handed primary button double-click ポインタ 軌跡 速さ 加速 左利き 右利き 主ボタン ダブルクリック">
+<p>マウスでは、ポインタとマウスのボタンの動きを設定します。ウインドウの上には、接続しているマウスの名前が表示されます。変更はすぐに有効になります (スライダは指を離したときに有効になります)。</p>
+
+<aside>
+  <related>
+    <ref id="scrolling">スクロール</ref>
+    <ref id="defaults-revert">デフォルトと元に戻す</ref>
+    <ref id="trouble">うまくいかないとき</ref>
+  </related>
+</aside>
+
+<img src="mouse-window.png" width="560"/>
+
+<ul>
+  <li><b>軌跡の速さ</b>: ポインタの動く速さ。</li>
+  <li><b>ポインタの加速</b>: マウスを速く動かすほど、ポインタが遠くまで動きます。オフにすると、速さに関係なく同じ距離だけ動きます。</li>
+  <li><b>主ボタン</b>: 左手でマウスを使うなら<b>右</b>を選びます。トラックパッドのボタンも入れ替わります。</li>
+  <li><b>ダブルクリックの速度</b>: 2 回のクリックをダブルクリックとみなす間隔。</li>
+</ul>
+
+<p>設定はユーザごとに保存され、ログインするたびに戻ります。</p>
+</chapter>
+
+<chapter id="scrolling" name="スクロール" keywords="scroll wheel natural direction speed trackpad スクロール ホイール ナチュラル 方向 速度 トラックパッド">
+<p><b>ナチュラルスクロール</b>をオンにすると、トラックパッドで指に合わせて動くように、内容がホイールを回した方向に動きます。オフにすると逆に動きます。</p>
+
+<p><b>スクロールの速度</b>で、ホイールをひと回しでどれだけスクロールするかを設定します。</p>
+
+<note>スクロールの方向と速度は、マウスとトラックパッドで共通です。ここで変えると、トラックパッドでも変わります。</note>
+</chapter>
+
+<chapter id="defaults-revert" name="デフォルトと元に戻す" keywords="reset undo restore default リセット 取り消す 戻す デフォルト">
+<p>ウインドウの下の 2 つのボタンで、変更を取り消せます。</p>
+<ul>
+  <li><b>デフォルト</b>は、すべての設定を NextBSD の初めの設定に戻します。</li>
+  <li><b>元に戻す</b>は、マウスを開いたときの設定に戻します。</li>
+</ul>
+</chapter>
+
+<chapter id="trouble" name="うまくいかないとき" keywords="problem no mouse found windowserver error 問題 マウスが見つかりません エラー">
+<ul>
+  <li><b>「マウスが見つかりません」</b>: ウインドウの上だけが表示されます。マウスを接続するか Bluetooth でペアリングすると、設定が表示されます。</li>
+  <li><b>「WindowServer が動いていません」</b>: WindowServer が起動すると、マウスは自動的に接続します。</li>
+  <li><b>「ディスプレイの前でログインしているユーザだけが変更できます」</b>: マウスの設定は、別のログインからではなく、画面でログインしているアカウントからだけ変えられます。</li>
+</ul>
+</chapter>
+</document>

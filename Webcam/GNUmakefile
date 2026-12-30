@@ -18,6 +18,8 @@ endif
 include $(GNUSTEP_MAKEFILES)/common.make
 
 APP_NAME = Webcam
+Webcam_LANGUAGES = English Japanese
+Webcam_LOCALIZED_RESOURCE_FILES = Localizable.strings
 Webcam_OBJC_FILES = main.m WCController.m WCPreviewView.m WCShutterButton.m \
 	WCStripView.m
 Webcam_C_FILES = WCCapture.c WCCaptureCamerad.c WCCaptureTestPattern.c \

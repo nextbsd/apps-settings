@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Printers Help, in Japanese: same ids and links as ../main.xlp. The
+     format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>プリンタ ヘルプ</title>
+</header>
+
+<chapter id="printers" name="プリンタの設定" keywords="printer queue jobs documents waiting status プリンタ キュー ジョブ 書類 待機 状態">
+<p>プリンタには、このコンピュータに設定されているプリンタが並び、デフォルトのプリンタには ✓ が付きます。プリンタを選択すると、その状態、場所、種類、アドレスと、プリント待ちの書類がその所有者と状態と一緒に表示されます。</p>
+
+<img src="printers-window.png" width="640"/>
+
+<p>プリンタはプリントシステムの動きに追従するので、書類は自動的にキューに現れたり消えたりします。</p>
+
+<related>
+  <ref id="adding">プリンタを追加する、削除する</ref>
+  <ref id="printer-options">デフォルトのプリンタ、用紙サイズ、両面</ref>
+</related>
+</chapter>
+
+<chapter id="adding" name="プリンタを追加する、削除する" keywords="add remove printer airprint ipp everywhere driverless address lock 追加 削除 プリンタ ドライバ不要 アドレス ロック カギ">
+<p>プリンタの追加と削除には管理者が必要です。先に左下のカギをクリックするか、+ や − をクリックしたときに尋ねられます。</p>
+<ul>
+  <li><b>+</b> をクリックします。近くのプリンタを探して一覧にします。一覧から選ぶか、printer.local、192.168.1.20、ipp:// で始まるアドレスなど、プリンタの<b>アドレス</b>を入力します。必要なら<b>名前</b>を変え、<b>場所</b>を入力して、<b>追加</b>をクリックします。</li>
+  <li>プリンタを削除するには、選択して <b>−</b> をクリックします。そのプリンタを待っている書類はキャンセルされます。</li>
+</ul>
+<p>最初に追加したプリンタがデフォルトのプリンタになります。</p>
+<note>いまのところ追加できるのは、IPP Everywhere や AirPrint に対応したドライバ不要のプリンタだけです。ほかのプリンタには、まだインストールされていないドライバが必要です。</note>
+<related>
+  <ref id="printers-problems">うまくいかないとき</ref>
+</related>
+</chapter>
+
+<chapter id="printer-options" name="デフォルトのプリンタ、用紙サイズ、両面" keywords="default printer paper size a4 letter two-sided duplex defaults revert デフォルト プリンタ 用紙サイズ 両面 元に戻す">
+<p>これらは自分だけの設定です。パスワードは不要で、すぐに有効になります。</p>
+<ul>
+  <li>一覧の下の<b>デフォルトのプリンタ</b>は、プリントするときにアプリが最初に選ぶプリンタです。</li>
+  <li><b>用紙サイズ</b>と<b>両面</b>は、プリントするときにほかを選ばない限り、選択したプリンタが使う設定です。そのプリンタが対応しているものだけが並び、1 つしかないときはメニューが淡色表示になります。</li>
+</ul>
+<p><b>デフォルト</b>は、すべてのプリンタの用紙サイズと両面を、プリンタ自体の設定に戻します。<b>元に戻す</b>は、デフォルトのプリンタ、用紙サイズ、両面を、プリンタを開いたときの状態に戻します。どちらもプリンタの追加や削除はしません。</p>
+</chapter>
+
+<chapter id="printers-problems" name="うまくいかないとき" keywords="problem cupsd couldn't be added printing support 問題 追加できない プリントシステム">
+<ul>
+  <li><b>プリントシステム (cupsd) が応答しません</b>: プリントの機能がインストールされていない可能性があります。nextbsd-printing-support パッケージに含まれています。</li>
+  <li><b>プリンタが設定されていません</b>: + をクリックして追加してください。</li>
+  <li><b>近くにドライバ不要のプリンタは見つかりません</b>: プリンタの電源が切れているか、別のネットワークにあるかもしれません。代わりにアドレスを入力してください。</li>
+  <li>プリンタを<b>追加できませんでした</b>: 電源が入っているか、ドライバ不要 (IPP Everywhere または AirPrint) のプリンタかを確かめてください。</li>
+  <li>デフォルトのプリンタや設定を<b>保存できませんでした</b>: ホームフォルダにプリントの設定を書き込めませんでした。</li>
+</ul>
+<related>
+  <ref id="adding">プリンタを追加する、削除する</ref>
+</related>
+</chapter>
+</document>

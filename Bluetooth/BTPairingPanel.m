@@ -154,7 +154,7 @@ BTAllDigits (NSString *s)
                 styleMask:NSTitledWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [_panel setTitle:@"Bluetooth"];
+  [_panel setTitle:NSLocalizedString(@"Bluetooth", nil)];
   [_panel setLevel:NSModalPanelWindowLevel];
   [_panel setReleasedWhenClosed:NO];
   [_panel setHidesOnDeactivate:NO];
@@ -210,7 +210,7 @@ BTAllDigits (NSString *s)
                                                    BTPanelBottom,
                                                    BTButtonWidth,
                                                    BTButtonHeight)]);
-  [_pair setTitle:@"Pair"];
+  [_pair setTitle:NSLocalizedString(@"Pair", nil)];
   [_pair setKeyEquivalent:@"\r"];
   [_pair setTarget:self];
   [_pair setAction:@selector (pair:)];
@@ -223,7 +223,7 @@ BTAllDigits (NSString *s)
                                                      BTPanelBottom,
                                                      BTButtonWidth,
                                                      BTButtonHeight)]);
-  [_cancel setTitle:@"Cancel"];
+  [_cancel setTitle:NSLocalizedString(@"Cancel", nil)];
   [_cancel setKeyEquivalent:@"\e"];
   [_cancel setTarget:self];
   [_cancel setAction:@selector (cancel:)];
@@ -346,8 +346,8 @@ BTAllDigits (NSString *s)
 
   if (waiting && expires > 0)
     [_expires setStringValue:[NSString stringWithFormat:
-        @"The request ends in %d %@.", expires,
-        expires == 1 ? @"second" : @"seconds"]];
+        NSLocalizedString(@"The request ends in %d %@.", nil), expires,
+        expires == 1 ? NSLocalizedString(@"second", nil) : NSLocalizedString(@"seconds", nil)]];
   else
     [_expires setStringValue:@""];
 
@@ -357,37 +357,37 @@ BTAllDigits (NSString *s)
   _shownState = shown;
   _shownPasskey = _passkey;
 
-  [_title setStringValue:[NSString stringWithFormat:@"Pairing with %@", _name]];
-  [_pair setTitle:@"Pair"];
+  [_title setStringValue:[NSString stringWithFormat:NSLocalizedString(@"Pairing with %@", nil), _name]];
+  [_pair setTitle:NSLocalizedString(@"Pair", nil)];
   if (!waiting)
     [_message setStringValue:
         state == BTPairPending && !_answered && !_incoming
-        ? [NSString stringWithFormat:@"Connecting to %@...", name]
-        : [NSString stringWithFormat:@"Pairing with %@...", name]];
+        ? [NSString stringWithFormat:NSLocalizedString(@"Connecting to %@...", nil), name]
+        : [NSString stringWithFormat:NSLocalizedString(@"Pairing with %@...", nil), name]];
   else
     switch (_method)
       {
       case BTMethodNumericComparison:
         [_message setStringValue:[NSString stringWithFormat:
-            @"Pair with %@ if it shows this code:", name]];
+            NSLocalizedString(@"Pair with %@ if it shows this code:", nil), name]];
         break;
       case BTMethodPasskeyEntry:
         [_message setStringValue:[NSString stringWithFormat:
-            @"Type the code that %@ shows:", name]];
+            NSLocalizedString(@"Type the code that %@ shows:", nil), name]];
         break;
       case BTMethodPasskeyDisplay:
         [_message setStringValue:[NSString stringWithFormat:
-            @"Type this code on %@, then press Return or Enter on it:",
+            NSLocalizedString(@"Type this code on %@, then press Return or Enter on it:", nil),
             name]];
         break;
       case BTMethodPIN:
         [_message setStringValue:[NSString stringWithFormat:
-            @"Type the PIN for %@. Headsets often use 0000 or 1234.",
+            NSLocalizedString(@"Type the PIN for %@. Headsets often use 0000 or 1234.", nil),
             name]];
         break;
       default:
         [_message setStringValue:[NSString stringWithFormat:
-            @"%@ wants to pair with this computer.", name]];
+            NSLocalizedString(@"%@ wants to pair with this computer.", nil), name]];
         break;
       }
   [_code setStringValue:code

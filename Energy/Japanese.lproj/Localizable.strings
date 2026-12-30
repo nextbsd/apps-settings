@@ -1,0 +1,191 @@
+/* Energy/ENController.m:38 */
+"change the Energy settings" = "省エネルギー設定の変更";
+
+/* Energy/ENController.m:127 */
+"Never" = "しない";
+
+/* Energy/ENController.m:129 */
+"1 hour" = "1 時間";
+
+/* Energy/ENController.m:130 */
+"%d hours" = "%d 時間";
+
+/* Energy/ENController.m:131 */
+"1 minute" = "1 分";
+
+/* Energy/ENController.m:132 */
+"%d minutes" = "%d 分";
+
+/* Energy/ENController.m:194, Energy/ENController.m:256, Energy/ENController.m:676 */
+"Energy" = "省エネルギー";
+
+/* Energy/ENController.m:257, Energy/ENController.m:263 */
+"Window" = "ウインドウ";
+
+/* Energy/ENController.m:260 */
+"About Energy" = "省エネルギーについて";
+
+/* Energy/ENController.m:264 */
+"Minimize" = "最小化";
+
+/* Energy/ENController.m:267 */
+"Close" = "閉じる";
+
+/* Energy/ENController.m:272 */
+"Hide" = "隠す";
+
+/* Energy/ENController.m:273 */
+"Quit" = "終了";
+
+/* Energy/ENController.m:351 */
+"Battery" = "バッテリー";
+
+/* Energy/ENController.m:354 */
+"On Battery" = "バッテリー使用時";
+
+/* Energy/ENController.m:359 */
+"On Power Adapter" = "電源アダプタ使用時";
+
+/* Energy/ENController.m:359 */
+"Sleep" = "スリープ";
+
+/* Energy/ENController.m:414 */
+", charging" = "、充電中";
+
+/* Energy/ENController.m:416 */
+", %@ until full" = "、満充電まで %@";
+
+/* Energy/ENController.m:420 */
+", charged" = "、充電完了";
+
+/* Energy/ENController.m:422 */
+", %@ left" = "、残り %@";
+
+/* Energy/ENController.m:426 */
+"Running on the power adapter." = "電源アダプタで動作しています。";
+
+/* Energy/ENController.m:427 */
+"Running on the battery." = "バッテリーで動作しています。";
+
+/* Energy/ENController.m:436 */
+"Condition: %s." = "状態: %s。";
+
+/* Energy/ENController.m:440 */
+"Condition: Normal." = "状態: 正常。";
+
+/* Energy/ENController.m:441 */
+"Condition: Service recommended." = "状態: 修理サービス推奨。";
+
+/* Energy/ENController.m:443 */
+"Condition: unknown." = "状態: 不明。";
+
+/* Energy/ENController.m:445 */
+" Maximum capacity %d%% of new (%d of %d mAh)." = " 最大容量は新品の %1$d%% (%3$d mAh 中 %2$d mAh)。";
+
+/* Energy/ENController.m:448 */
+" Cycle count %d." = " 充放電回数 %d。";
+
+/* Energy/ENController.m:460 */
+"Show battery in Dock" = "Dock にバッテリーを表示";
+
+/* Energy/ENController.m:516 */
+"Turn the display off after:" = "ディスプレイをオフにするまでの時間:";
+
+/* Energy/ENController.m:521 */
+"Put the computer to sleep after:" = "コンピュータをスリープさせるまでの時間:";
+
+/* Energy/ENController.m:533 */
+"This computer can't sleep yet." = "このコンピュータはまだスリープできません。";
+
+/* Energy/ENController.m:546 */
+"Wake for network access" = "ネットワークアクセスでスリープを解除";
+
+/* Energy/ENController.m:578 */
+"Revert" = "元に戻す";
+
+/* Energy/ENController.m:589 */
+"Defaults" = "デフォルト";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "完了しました。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "画面の前にいるユーザだけが変更できます。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "これを変更する権限がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "変更するにはカギをクリックしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "名前またはパスワードが正しくありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "そのアカウントは管理者ではありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "この設定には SettingsRights.plist の規則がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "その値は使えません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "このコンピュータはその設定に対応していません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "変更できませんでした。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "その名前のアカウントはすでにあります。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "これは唯一の管理者です。先に別のアカウントを管理者にしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "そのアカウントはこのコンピュータの画面でログイン中です。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "すでにアップデートの確認、ダウンロード、またはインストールが行われています。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "設定ヘルパ (org.nextbsd.SettingsHelper) を利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "変更を許可しますか?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%1$@ が次の操作をしようとしています: %2$@。お使いのアカウント (%3$@) にはパスワードがないため、パスワードは求められません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "許可";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "キャンセル";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ が変更を加えようとしています。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "次の操作を許可するには、パスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "次の操作を許可するには、管理者の名前とパスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "名前:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "パスワード:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "ロック解除";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "設定ヘルパを利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "画面の前のユーザだけが解除できます。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "カギをクリックすると変更できなくなります。";

@@ -1,0 +1,224 @@
+/* Sound/SNController.m:151 */
+"Bluetooth" = "Bluetooth";
+
+/* Sound/SNController.m:152 */
+"Virtual" = "Virtual";
+
+/* Sound/SNController.m:153 */
+"Built-in" = "Built-in";
+
+/* Sound/SNController.m:253, Sound/SNController.m:411, Sound/SNController.m:447, Sound/SNController.m:457, Sound/SNController.m:499 */
+"Sound" = "Sound";
+
+/* Sound/SNController.m:413 */
+"Couldn't open the microphone of “%@”: bluetoothd isn't answering, or its hands-free link is down." = "Couldn't open the microphone of “%@”: bluetoothd isn't answering, or its hands-free link is down.";
+
+/* Sound/SNController.m:448 */
+"Couldn't switch to “%@”: %@" = "Couldn't switch to “%@”: %@";
+
+/* Sound/SNController.m:458, Sound/SNController.m:464 */
+"Window" = "Window";
+
+/* Sound/SNController.m:461 */
+"About Sound" = "About Sound";
+
+/* Sound/SNController.m:465 */
+"Minimize" = "Minimize";
+
+/* Sound/SNController.m:468 */
+"Close" = "Close";
+
+/* Sound/SNController.m:473 */
+"Hide" = "Hide";
+
+/* Sound/SNController.m:474 */
+"Quit" = "Quit";
+
+/* Sound/SNController.m:487 */
+"Sound Effects" = "Sound Effects";
+
+/* Sound/SNController.m:487 */
+"Output" = "Output";
+
+/* Sound/SNController.m:488, Sound/SNController.m:932 */
+"Input" = "Input";
+
+/* Sound/SNController.m:528 */
+"Output volume:" = "Output volume:";
+
+/* Sound/SNController.m:536 */
+"Mute" = "Mute";
+
+/* Sound/SNController.m:543 */
+"Show volume in Dock" = "Show volume in Dock";
+
+/* Sound/SNController.m:562 */
+"Select an alert sound:" = "Select an alert sound:";
+
+/* Sound/SNController.m:567, Sound/SNController.m:614, Sound/SNController.m:647 */
+"Name" = "Name";
+
+/* Sound/SNController.m:574 */
+"Alert volume:" = "Alert volume:";
+
+/* Sound/SNController.m:609 */
+"Select a device for sound output:" = "Select a device for sound output:";
+
+/* Sound/SNController.m:617, Sound/SNController.m:650 */
+"Type" = "Type";
+
+/* Sound/SNController.m:643 */
+"Select a device for sound input:" = "Select a device for sound input:";
+
+/* Sound/SNController.m:661 */
+"Input volume:" = "Input volume:";
+
+/* Sound/SNController.m:670 */
+"Input level:" = "Input level:";
+
+/* Sound/SNController.m:805 */
+"A headset's microphone level is set on the headset." = "A headset's microphone level is set on the headset.";
+
+/* Sound/SNController.m:829 */
+"No sound output device. The alert sound you choose is kept, and plays once one is connected." = "No sound output device. The alert sound you choose is kept, and plays once one is connected.";
+
+/* Sound/SNController.m:833 */
+"No device is the output now." = "No device is the output now.";
+
+/* Sound/SNController.m:834 */
+"No sound output device. Headphones or a headset show here when they connect." = "No sound output device. Headphones or a headset show here when they connect.";
+
+/* Sound/SNController.m:838 */
+"“%@” plays the sound (%s)" = "“%@” plays the sound (%s)";
+
+/* Sound/SNController.m:841 */
+"; battery %d%%" = "; battery %d%%";
+
+/* Sound/SNController.m:843 */
+". Its volume is the headset's own." = ". Its volume is the headset's own.";
+
+/* Sound/SNController.m:844 */
+". It has no volume of its own, so the volume moves in 6 dB steps." = ". It has no volume of its own, so the volume moves in 6 dB steps.";
+
+/* Sound/SNController.m:849 */
+"“%@” plays the sound (%s)." = "“%@” plays the sound (%s).";
+
+/* Sound/SNController.m:852 */
+" Its volume moves in 6 dB steps." = " Its volume moves in 6 dB steps.";
+
+/* Sound/SNController.m:856 */
+"“%@” isn't answering (its mixer is waiting for the device), so its volume can't be changed now." = "“%@” isn't answering (its mixer is waiting for the device), so its volume can't be changed now.";
+
+/* Sound/SNController.m:867 */
+"Choose a device to play to it: sound that's playing moves at once. If it's unplugged, the built-in output plays until it's back." = "Choose a device to play to it: sound that's playing moves at once. If it's unplugged, the built-in output plays until it's back.";
+
+/* Sound/SNController.m:872 */
+"Choosing another output needs audiod, the system mixer, which isn't running." = "Choosing another output needs audiod, the system mixer, which isn't running.";
+
+/* Sound/SNController.m:896 */
+"“%@” records (%s)." = "“%@” records (%s).";
+
+/* Sound/SNController.m:899 */
+"No device records now." = "No device records now.";
+
+/* Sound/SNController.m:900 */
+"No sound input device. A headset's microphone shows here while its hands-free link is up." = "No sound input device. A headset's microphone shows here while its hands-free link is up.";
+
+/* Sound/SNController.m:906 */
+"The microphone of “%@” is open, so it plays in headset quality. Choose another input to hear it in stereo again." = "The microphone of “%@” is open, so it plays in headset quality. Choose another input to hear it in stereo again.";
+
+/* Sound/SNController.m:910 */
+"While “%@” plays in stereo, recording gets silence. Choose it here to use its microphone; it then plays in headset quality, as on macOS." = "While “%@” plays in stereo, recording gets silence. Choose it here to use its microphone; it then plays in headset quality, as on macOS.";
+
+/* Sound/SNController.m:917 */
+"%@Choose a device to record from it: recording that's running moves at once. If it's unplugged, the built-in input records until it's back." = "%@Choose a device to record from it: recording that's running moves at once. If it's unplugged, the built-in input records until it's back.";
+
+/* Sound/SNController.m:921 */
+"%@Choosing another input needs audiod, the system mixer, which isn't running." = "%@Choosing another input needs audiod, the system mixer, which isn't running.";
+
+/* Sound/SNController.m:1188 */
+"The Dock's sound extra isn't installed." = "The Dock's sound extra isn't installed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "Done.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "Only the user at the computer's screen can change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "You aren't allowed to change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "Click the lock to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "The name or password wasn't right.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "That account isn't an administrator's.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "This setting has no rule in SettingsRights.plist.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "That value isn't allowed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "This computer doesn't support that setting.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "The change couldn't be made.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "There's already an account with that name.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "That's the only administrator. Make another account an administrator first.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "That account is logged in at the computer's screen.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "An update is already being checked for, downloaded or installed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "The settings helper (org.nextbsd.SettingsHelper) isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "Allow changes?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%@ wants to %@. Your account (%@) has no password, so none is asked for.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "Allow";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "Cancel";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ wants to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "Enter your password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "Enter an administrator's name and password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "Name:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "Password:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "Unlock";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "The settings helper isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "Only the user at the screen can unlock.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "Click the lock to prevent further changes.";

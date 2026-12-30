@@ -233,8 +233,8 @@ SSDrawRecordDot (NSRect r, CGFloat radius)
     }
   if (i == SSItemButton)
     {
-      NSString *title = _recording ? @"Stop"
-        : SSToolRecords (_tool) ? @"Record" : @"Capture";
+      NSString *title = _recording ? NSLocalizedString(@"Stop", nil)
+        : SSToolRecords (_tool) ? NSLocalizedString(@"Record", nil) : NSLocalizedString(@"Capture", nil);
       NSColor *fill = _recording ? SSRecordRed : SSAccent;
       NSDictionary *attrs;
       NSSize size;
@@ -287,7 +287,7 @@ SSDrawRecordDot (NSRect r, CGFloat radius)
                           [NSFont boldSystemFontOfSize:14],
                         NSFontAttributeName, SSIconColor,
                         NSForegroundColorAttributeName, nil];
-        NSString *title = @"Options";
+        NSString *title = NSLocalizedString(@"Options", nil);
         NSSize size = [title sizeWithAttributes:attrs];
         CGFloat x = NSMinX (r) + 8;
         NSBezierPath *v = [NSBezierPath bezierPath];

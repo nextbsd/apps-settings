@@ -37,7 +37,7 @@
 static NSString *const ULRight = @"org.nextbsd.settings.users";
 static NSString *const ULOwnPasswordRight
   = @"org.nextbsd.settings.users.own-password";
-static NSString *const ULReason = @"change users and login settings";
+#define ULReason NSLocalizedString(@"change users and login settings", nil)
 
 /* A view laid out from the top down. */
 @interface ULFlippedView : NSView
@@ -181,7 +181,7 @@ enum
                           | NSMiniaturizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Users & Login"];
+  [window setTitle:NSLocalizedString(@"Users & Login", nil)];
   [window setReleasedWhenClosed:NO];
   [window setFrameAutosaveName:@"UsersLogin"];
 
@@ -198,11 +198,11 @@ enum
   inner.origin = NSZeroPoint;
 
   item = AUTORELEASE ([[NSTabViewItem alloc] initWithIdentifier:@"users"]);
-  [item setLabel:@"Users"];
+  [item setLabel:NSLocalizedString(@"Users", nil)];
   [item setView:[self usersTab:inner]];
   [tabView addTabViewItem:item];
   item = AUTORELEASE ([[NSTabViewItem alloc] initWithIdentifier:@"login"]);
-  [item setLabel:@"Login Options"];
+  [item setLabel:NSLocalizedString(@"Login Options", nil)];
   [item setView:[self optionsTab:inner]];
   [tabView addTabViewItem:item];
 
@@ -260,9 +260,9 @@ enum
   if ([which isEqual:@"name"])
     return [account name];
   if ([which isEqual:@"kind"])
-    return [account isAdmin] ? @"Administrator" : @"Standard";
+    return [account isAdmin] ? NSLocalizedString(@"Administrator", nil) : NSLocalizedString(@"Standard", nil);
   if ([[account name] isEqual:NSUserName ()])
-    return [NSString stringWithFormat:@"%@ (you)", [account fullName]];
+    return [NSString stringWithFormat:NSLocalizedString(@"%@ (you)", nil), [account fullName]];
   return [account fullName];
 }
 
@@ -278,34 +278,34 @@ enum
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Users & Login"]);
-  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Edit"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Users & Login", nil)]);
+  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Edit", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Users & Login"
+  [menu addItemWithTitle:NSLocalizedString(@"About Users & Login", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
   /* The panels take typing, so cut, copy and paste. */
-  item = [menu addItemWithTitle:@"Edit" action:NULL keyEquivalent:@""];
-  [edit addItemWithTitle:@"Cut" action:@selector (cut:) keyEquivalent:@"x"];
-  [edit addItemWithTitle:@"Copy" action:@selector (copy:) keyEquivalent:@"c"];
-  [edit addItemWithTitle:@"Paste" action:@selector (paste:)
+  item = [menu addItemWithTitle:NSLocalizedString(@"Edit", nil) action:NULL keyEquivalent:@""];
+  [edit addItemWithTitle:NSLocalizedString(@"Cut", nil) action:@selector (cut:) keyEquivalent:@"x"];
+  [edit addItemWithTitle:NSLocalizedString(@"Copy", nil) action:@selector (copy:) keyEquivalent:@"c"];
+  [edit addItemWithTitle:NSLocalizedString(@"Paste", nil) action:@selector (paste:)
            keyEquivalent:@"v"];
-  [edit addItemWithTitle:@"Select All" action:@selector (selectAll:)
+  [edit addItemWithTitle:NSLocalizedString(@"Select All", nil) action:@selector (selectAll:)
            keyEquivalent:@"a"];
   [menu setSubmenu:edit forItem:item];
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -319,7 +319,7 @@ enum
   NSScrollView *scroll;
   NSTableColumn *column;
   NSString *const ids[] = { @"fullName", @"name", @"kind" };
-  NSString *const titles[] = { @"Name", @"Short Name", @"Account" };
+  NSString *const titles[] = { NSLocalizedString(@"Name", nil), NSLocalizedString(@"Short Name", nil), NSLocalizedString(@"Account", nil) };
   const CGFloat widths[] = { 200, 130, 120 };
   int i;
 
@@ -348,22 +348,22 @@ enum
   y += 170 + ULRowGap;
 
   addButton = ULButton (NSMakeRect (ULTabInset, y, 110, ULButtonHeight),
-                        @"Add User…", -1, self, @selector (addUser:));
+                        NSLocalizedString(@"Add User…", nil), -1, self, @selector (addUser:));
   [view addSubview:addButton];
   deleteButton = ULButton (NSMakeRect (ULTabInset + 110 + ULButtonGap, y,
                                        110,
                                        ULButtonHeight),
-                           @"Delete…", -1, self, @selector (deleteUser:));
+                           NSLocalizedString(@"Delete…", nil), -1, self, @selector (deleteUser:));
   [view addSubview:deleteButton];
   passwordButton = ULButton (NSMakeRect (ULTabInset + width - 160, y, 160,
                                          ULButtonHeight),
-                             @"Change Password…", -1, self,
+                             NSLocalizedString(@"Change Password…", nil), -1, self,
                              @selector (changePassword:));
   [view addSubview:passwordButton];
   y += ULButtonHeight + ULRowGap;
 
   adminButton = ULButton (NSMakeRect (ULTabInset, y, width, ULSwitchHeight),
-                          @"Allow this user to administer this computer",
+                          NSLocalizedString(@"Allow this user to administer this computer", nil),
                           NSSwitchButton, self, @selector (toggleAdmin:));
   [view addSubview:adminButton];
   y += ULSwitchHeight + ULRowGap;
@@ -381,7 +381,7 @@ enum
                                        initWithFrame:frame]);
   CGFloat width = NSWidth (frame) - 2 * ULTabInset, y = ULTabInset;
 
-  [view addSubview:ULRowLabel (y, @"Automatic login:")];
+  [view addSubview:ULRowLabel (y, NSLocalizedString(@"Automatic login:", nil))];
   autoLoginPopup = AUTORELEASE ([[NSPopUpButton alloc]
                                   initWithFrame:NSMakeRect (ULFieldX, y, 220,
                                                             ULFieldHeight)
@@ -393,35 +393,35 @@ enum
   y += ULFieldHeight + 4;
   autoLoginNote = ULLabel (NSMakeRect (ULFieldX, y, width - ULFieldX
                                        + ULTabInset, 32),
-                           @"Only an account without a password can log in "
-                           @"automatically.", ULSmallFont ());
+                           NSLocalizedString(@"Only an account without a password can log in "
+                           @"automatically.", nil), ULSmallFont ());
   [[autoLoginNote cell] setWraps:YES];
   [view addSubview:autoLoginNote];
   y += 32 + ULGroupGap;
 
-  [view addSubview:ULRowLabel (y - 2, @"Display login window as:")];
+  [view addSubview:ULRowLabel (y - 2, NSLocalizedString(@"Display login window as:", nil))];
   listButton = ULButton (NSMakeRect (ULFieldX, y, 240, ULSwitchHeight),
-                         @"List of users", NSRadioButton, self,
+                         NSLocalizedString(@"List of users", nil), NSRadioButton, self,
                          @selector (chooseLoginWindow:));
   [view addSubview:listButton];
   y += ULSwitchStep;
   fieldsButton = ULButton (NSMakeRect (ULFieldX, y, 240, ULSwitchHeight),
-                           @"Name and password", NSRadioButton, self,
+                           NSLocalizedString(@"Name and password", nil), NSRadioButton, self,
                            @selector (chooseLoginWindow:));
   [view addSubview:fieldsButton];
   y += ULSwitchHeight + ULGroupGap;
 
   powerButton = ULButton (NSMakeRect (ULFieldX, y, width - ULFieldX
                                       + ULTabInset, ULSwitchHeight),
-                          @"Show the Restart and Shut Down buttons",
+                          NSLocalizedString(@"Show the Restart and Shut Down buttons", nil),
                           NSSwitchButton, self,
                           @selector (chooseLoginWindow:));
   [view addSubview:powerButton];
   y += ULSwitchHeight + ULGroupGap;
 
   optionsNote = ULLabel (NSMakeRect (ULTabInset, y, width, 32),
-                         @"Login options take effect the next time the "
-                         @"login window opens.", ULSmallFont ());
+                         NSLocalizedString(@"Login options take effect the next time the "
+                         @"login window opens.", nil), ULSmallFont ());
   [[optionsNote cell] setWraps:YES];
   [view addSubview:optionsNote];
   return view;
@@ -439,11 +439,11 @@ enum
   [row addSubview:lockView];
   [row addSubview:ULButton (NSMakeRect (width - ULButtonWidth, ULButtonInset,
                                         ULButtonWidth, ULButtonHeight),
-                            @"Revert", -1, self, @selector (revert:))];
+                            NSLocalizedString(@"Revert", nil), -1, self, @selector (revert:))];
   [row addSubview:ULButton (NSMakeRect (width - 2 * ULButtonWidth
                                         - ULButtonGap, ULButtonInset,
                                         ULButtonWidth, ULButtonHeight),
-                            @"Defaults", -1, self,
+                            NSLocalizedString(@"Defaults", nil), -1, self,
                             @selector (useDefaults:))];
   return row;
 }
@@ -515,25 +515,25 @@ enum
   if (!own)
     [userNote setStringValue:
         [NSString stringWithFormat:
-                    @"This computer is joined to the directory server%@%@. "
-                    @"Its accounts are managed there.",
+                    NSLocalizedString(@"This computer is joined to the directory server%@%@. "
+                    @"Its accounts are managed there.", nil),
                   [server length] > 0 ? @" " : @"", server]];
   else if (account == nil)
     [userNote setStringValue:@""];
   else
     [userNote setStringValue:
-        [NSString stringWithFormat:@"%@%@ Home: /Local/Users/%@.%@",
-                  [account hasPassword] ? @"" : @"This account has no "
-                                                @"password. ",
-                  me ? @"You're logged in as this user." : @"",
+        [NSString stringWithFormat:NSLocalizedString(@"%@%@ Home: /Local/Users/%@.%@", nil),
+                  [account hasPassword] ? @"" : NSLocalizedString(@"This account has no "
+                                                @"password. ", nil),
+                  me ? NSLocalizedString(@"You're logged in as this user.", nil) : @"",
                   [account name],
-                  !unlocked && me ? @" You can change your own password "
-                                    @"without unlocking." : @""]];
+                  !unlocked && me ? NSLocalizedString(@" You can change your own password "
+                                    @"without unlocking.", nil) : @""]];
 
   /* Off, then each account; only one without a password can log in
      automatically. */
   [autoLoginPopup removeAllItems];
-  [autoLoginPopup addItemWithTitle:@"Off"];
+  [autoLoginPopup addItemWithTitle:NSLocalizedString(@"Off", nil)];
   [[autoLoginPopup lastItem] setRepresentedObject:@""];
   e = [accounts objectEnumerator];
   while ((a = [e nextObject]) != nil)
@@ -631,12 +631,12 @@ enum
         return NO;		/* cancelled: nothing to say */
     }
   if (status == NBAuthorizationInvalid && op == ULOpCreate)
-    NSRunAlertPanel (@"Users & Login", @"An account named \"%@\" can't be "
+    NSRunAlertPanel (NSLocalizedString(@"Users & Login", nil), NSLocalizedString(@"An account named \"%@\" can't be "
                      @"made. Short names use the letters A to Z, digits, "
-                     @"\".\", \"_\" and \"-\", and start with a letter.",
+                     @"\".\", \"_\" and \"-\", and start with a letter.", nil),
                      @"OK", nil, nil, [value objectForKey:@"name"]);
   else if (status != NBAuthorizationOK)
-    NSRunAlertPanel (@"Users & Login", @"%@", @"OK", nil, nil,
+    NSRunAlertPanel (NSLocalizedString(@"Users & Login", nil), @"%@", @"OK", nil, nil,
                      [NBAuthorization messageForStatus:status]);
   ASSIGN (stamp, ULAccountsStamp ());
   [self reload];
@@ -675,16 +675,16 @@ enum
       admins++;
   if ([account isAdmin] && admins == 1)
     {
-      NSRunAlertPanel (@"Users & Login", @"%@", @"OK", nil, nil,
+      NSRunAlertPanel (NSLocalizedString(@"Users & Login", nil), @"%@", @"OK", nil, nil,
                        [NBAuthorization messageForStatus:
                                           NBAuthorizationLastAdmin]);
       return;
     }
-  answer = NSRunAlertPanel (@"Users & Login",
-                            @"Delete the account \"%@\" (%@)? Anything it "
+  answer = NSRunAlertPanel (NSLocalizedString(@"Users & Login", nil),
+                            NSLocalizedString(@"Delete the account \"%@\" (%@)? Anything it "
                             @"has running stops. Its home, /Local/Users/%@, "
-                            @"can be kept or deleted with it.",
-                            @"Keep Home", @"Cancel", @"Delete Home",
+                            @"can be kept or deleted with it.", nil),
+                            NSLocalizedString(@"Keep Home", nil), NSLocalizedString(@"Cancel", nil), NSLocalizedString(@"Delete Home", nil),
                             [account fullName], [account name],
                             [account name]);
   if (answer == NSAlertAlternateReturn)
@@ -734,10 +734,10 @@ enum
                                    forUser:[account name]
                              authorization:mine];
   if (status == NBAuthorizationFailed)
-    NSRunAlertPanel (@"Users & Login", @"The old password wasn't right.",
+    NSRunAlertPanel (NSLocalizedString(@"Users & Login", nil), NSLocalizedString(@"The old password wasn't right.", nil),
                      @"OK", nil, nil);
   else if (status != NBAuthorizationOK)
-    NSRunAlertPanel (@"Users & Login", @"%@", @"OK", nil, nil,
+    NSRunAlertPanel (NSLocalizedString(@"Users & Login", nil), @"%@", @"OK", nil, nil,
                      [NBAuthorization messageForStatus:status]);
   ASSIGN (stamp, ULAccountsStamp ());
   [self reload];

@@ -1,0 +1,233 @@
+/* Displays/DSConfirmPanel.m:118, Displays/DSController.m:222, Displays/DSController.m:354, Displays/DSController.m:1098 */
+"Displays" = "Displays";
+
+/* Displays/DSConfirmPanel.m:140 */
+"Keep these display settings?" = "Keep these display settings?";
+
+/* Displays/DSConfirmPanel.m:169 */
+"Keep Changes" = "Keep Changes";
+
+/* Displays/DSConfirmPanel.m:182 */
+"Revert" = "Revert";
+
+/* Displays/DSConfirmPanel.m:197 */
+"If you don't answer, the previous settings come back in %d %@." = "If you don't answer, the previous settings come back in %d %@.";
+
+/* Displays/DSConfirmPanel.m:198 */
+"second" = "second";
+
+/* Displays/DSConfirmPanel.m:198 */
+"seconds" = "seconds";
+
+/* Displays/DSController.m:281 */
+"move the display" = "move the display";
+
+/* Displays/DSController.m:292, Displays/DSController.m:1234 */
+"make it the main display" = "make it the main display";
+
+/* Displays/DSController.m:305 */
+"keep the settings" = "keep the settings";
+
+/* Displays/DSController.m:336 */
+" (interlaced)" = " (interlaced)";
+
+/* Displays/DSController.m:338 */
+" (default)" = " (default)";
+
+/* Displays/DSController.m:355, Displays/DSController.m:361 */
+"Window" = "Window";
+
+/* Displays/DSController.m:358 */
+"About Displays" = "About Displays";
+
+/* Displays/DSController.m:362 */
+"Minimize" = "Minimize";
+
+/* Displays/DSController.m:365 */
+"Close" = "Close";
+
+/* Displays/DSController.m:370 */
+"Hide" = "Hide";
+
+/* Displays/DSController.m:371 */
+"Quit" = "Quit";
+
+/* Displays/DSController.m:480 */
+"WindowServer isn't running. Displays will connect when it starts." = "WindowServer isn't running. Displays will connect when it starts.";
+
+/* Displays/DSController.m:482 */
+"This WindowServer has no display settings." = "This WindowServer has no display settings.";
+
+/* Displays/DSController.m:485 */
+"Arrangement" = "Arrangement";
+
+/* Displays/DSController.m:489 */
+"Display" = "Display";
+
+/* Displays/DSController.m:493 */
+"Night Shift" = "Night Shift";
+
+/* Displays/DSController.m:542 */
+"Drag the displays to arrange them. Drag the white menu bar to another display to make it the main display." = "Drag the displays to arrange them. Drag the white menu bar to another display to make it the main display.";
+
+/* Displays/DSController.m:561 */
+"Mirror Displays" = "Mirror Displays";
+
+/* Displays/DSController.m:583 */
+"Optimize for:" = "Optimize for:";
+
+/* Displays/DSController.m:628 */
+"Settings for:" = "Settings for:";
+
+/* Displays/DSController.m:633 */
+" (main)" = " (main)";
+
+/* Displays/DSController.m:653 */
+"%u x %u pixels" = "%u x %u pixels";
+
+/* Displays/DSController.m:658 */
+", built-in" = ", built-in";
+
+/* Displays/DSController.m:665 */
+"Mirroring %@" = "Mirroring %@";
+
+/* Displays/DSController.m:666 */
+"another display" = "another display";
+
+/* Displays/DSController.m:668 */
+"Main display" = "Main display";
+
+/* Displays/DSController.m:668 */
+"Extended display" = "Extended display";
+
+/* Displays/DSController.m:670 */
+"Looks like %.0f x %.0f" = "Looks like %.0f x %.0f";
+
+/* Displays/DSController.m:673 */
+" (HiDPI, %ux)" = " (HiDPI, %ux)";
+
+/* Displays/DSController.m:693 */
+"Use as:" = "Use as:";
+
+/* Displays/DSController.m:695 */
+"Main Display" = "Main Display";
+
+/* Displays/DSController.m:697 */
+"Extended Display" = "Extended Display";
+
+/* Displays/DSController.m:704 */
+"Mirror for %@" = "Mirror for %@";
+
+/* Displays/DSController.m:734 */
+"Looks like:" = "Looks like:";
+
+/* Displays/DSController.m:740 */
+"Default for display (%@)" = "Default for display (%@)";
+
+/* Displays/DSController.m:742 */
+"Default for display" = "Default for display";
+
+/* Displays/DSController.m:818 */
+"The modes the display has, in pixels. Choosing one runs the display at it." = "The modes the display has, in pixels. Choosing one runs the display at it.";
+
+/* Displays/DSController.m:856, Displays/DSDisplayConnection.m:307 */
+"Default" = "Default";
+
+/* Displays/DSController.m:863 */
+"Larger Text" = "Larger Text";
+
+/* Displays/DSController.m:865 */
+"More Space" = "More Space";
+
+/* Displays/DSController.m:874 */
+"This display offers no other sizes." = "This display offers no other sizes.";
+
+/* Displays/DSController.m:888 */
+"Show all resolutions" = "Show all resolutions";
+
+/* Displays/DSController.m:911 */
+"Refresh rate:" = "Refresh rate:";
+
+/* Displays/DSController.m:931 */
+"Unknown" = "Unknown";
+
+/* Displays/DSController.m:966 */
+"Night Shift warms the colours of every display, which may be easier on the eyes at night." = "Night Shift warms the colours of every display, which may be easier on the eyes at night.";
+
+/* Displays/DSController.m:971 */
+"Night Shift:" = "Night Shift:";
+
+/* Displays/DSController.m:974, Displays/DSFakeDisplays.m:179 */
+"Off" = "Off";
+
+/* Displays/DSController.m:976 */
+"On" = "On";
+
+/* Displays/DSController.m:978 */
+"Scheduled" = "Scheduled";
+
+/* Displays/DSController.m:999 */
+"From:" = "From:";
+
+/* Night Shift: From 22:00 to 07:00 — Displays/DSController.m:1008 */
+"to" = "to";
+
+/* Displays/DSController.m:1017 */
+"24-hour time" = "24-hour time";
+
+/* Displays/DSController.m:1022 */
+"Colour temperature:" = "Colour temperature:";
+
+/* Displays/DSController.m:1033 */
+"Less Warm" = "Less Warm";
+
+/* Displays/DSController.m:1034 */
+"More Warm" = "More Warm";
+
+/* Displays/DSController.m:1089 */
+"Only the user logged in at the display can change it." = "Only the user logged in at the display can change it.";
+
+/* Displays/DSController.m:1091 */
+"The display can't do that, so Displays couldn't %@." = "The display can't do that, so Displays couldn't %@.";
+
+/* Displays/DSController.m:1094 */
+"The display was disconnected." = "The display was disconnected.";
+
+/* Displays/DSController.m:1096 */
+"WindowServer couldn't %@ (%s)." = "WindowServer couldn't %@ (%s).";
+
+/* Displays/DSController.m:1122, Displays/DSController.m:1150 */
+"change the size" = "change the size";
+
+/* Displays/DSController.m:1198 */
+"change the resolution" = "change the resolution";
+
+/* Displays/DSController.m:1218 */
+"change the refresh rate" = "change the refresh rate";
+
+/* Displays/DSController.m:1244, Displays/DSController.m:1274 */
+"stop mirroring" = "stop mirroring";
+
+/* Displays/DSController.m:1244 */
+"mirror the display" = "mirror the display";
+
+/* Displays/DSController.m:1274 */
+"mirror the displays" = "mirror the displays";
+
+/* Displays/DSController.m:1291 */
+"change which display the picture is made for" = "change which display the picture is made for";
+
+/* Displays/DSController.m:1302 */
+"change Night Shift" = "change Night Shift";
+
+/* Displays/DSController.m:1335 */
+"change Night Shift's schedule" = "change Night Shift's schedule";
+
+/* Displays/DSController.m:1357 */
+"change the colour temperature" = "change the colour temperature";
+
+/* Displays/DSDisplay.m:15 */
+"%u Hz" = "%u Hz";
+
+/* Displays/DSDisplay.m:16 */
+"%.2f Hz" = "%.2f Hz";

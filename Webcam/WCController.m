@@ -330,9 +330,9 @@ WCNewestFirst (id a, id b, void *context)
   if (path == nil)
     return;
   if (![[NSWorkspace sharedWorkspace] openFile:path])
-    NSRunAlertPanel (@"Webcam",
+    NSRunAlertPanel (NSLocalizedString(@"Webcam", nil),
                      [NSString stringWithFormat:
-                                 @"No app is set to open “%@”.",
+                                 NSLocalizedString(@"No app is set to open “%@”.", nil),
                                [path lastPathComponent]],
                      @"OK", nil, nil);
 }
@@ -382,64 +382,64 @@ WCNewestFirst (id a, id b, void *context)
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Webcam"]);
-  NSMenu *captureMenu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Capture"]);
-  NSMenu *options = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Options"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Webcam", nil)]);
+  NSMenu *captureMenu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Capture", nil)]);
+  NSMenu *options = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Options", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Webcam"
+  [menu addItemWithTitle:NSLocalizedString(@"About Webcam", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
 
-  item = [menu addItemWithTitle:@"Capture" action:NULL keyEquivalent:@""];
-  shutterItem = (NSMenuItem *) [captureMenu addItemWithTitle:@"Take Photo"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Capture", nil) action:NULL keyEquivalent:@""];
+  shutterItem = (NSMenuItem *) [captureMenu addItemWithTitle:NSLocalizedString(@"Take Photo", nil)
                                                       action:@selector
                                                       (shutterPressed:)
                                                keyEquivalent:@"t"];
-  [captureMenu addItemWithTitle:@"Open"
+  [captureMenu addItemWithTitle:NSLocalizedString(@"Open", nil)
                          action:@selector (openCapture:)
                   keyEquivalent:@"o"];
-  [captureMenu addItemWithTitle:@"Show in Workspace"
+  [captureMenu addItemWithTitle:NSLocalizedString(@"Show in Workspace", nil)
                          action:@selector (showInWorkspace:)
                   keyEquivalent:@""];
   [menu setSubmenu:captureMenu forItem:item];
 
-  item = [menu addItemWithTitle:@"Options" action:NULL keyEquivalent:@""];
-  mirrorItem = (NSMenuItem *) [options addItemWithTitle:@"Mirror Image"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Options", nil) action:NULL keyEquivalent:@""];
+  mirrorItem = (NSMenuItem *) [options addItemWithTitle:NSLocalizedString(@"Mirror Image", nil)
                                                  action:@selector
                                                  (toggleMirror:)
                                           keyEquivalent:@""];
   [mirrorItem setState:([[NSUserDefaults standardUserDefaults]
                           boolForKey:WCMirrorKey] ? NSOnState : NSOffState)];
-  pngItem = (NSMenuItem *) [options addItemWithTitle:@"Save Photos as PNG"
+  pngItem = (NSMenuItem *) [options addItemWithTitle:NSLocalizedString(@"Save Photos as PNG", nil)
                                               action:@selector (choosePNG:)
                                        keyEquivalent:@""];
-  jpegItem = (NSMenuItem *) [options addItemWithTitle:@"Save Photos as JPEG"
+  jpegItem = (NSMenuItem *) [options addItemWithTitle:NSLocalizedString(@"Save Photos as JPEG", nil)
                                                action:@selector (chooseJPEG:)
                                         keyEquivalent:@""];
   [menu setSubmenu:options forItem:item];
   [self showPhotoFormat];
 
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 
   /* The strip's own. */
-  stripMenu = [[NSMenu alloc] initWithTitle:@"Capture"];
-  [stripMenu addItemWithTitle:@"Open"
+  stripMenu = [[NSMenu alloc] initWithTitle:NSLocalizedString(@"Capture", nil)];
+  [stripMenu addItemWithTitle:NSLocalizedString(@"Open", nil)
                        action:@selector (openCapture:)
                 keyEquivalent:@""];
-  [stripMenu addItemWithTitle:@"Show in Workspace"
+  [stripMenu addItemWithTitle:NSLocalizedString(@"Show in Workspace", nil)
                        action:@selector (showInWorkspace:)
                 keyEquivalent:@""];
 }
@@ -463,7 +463,7 @@ WCNewestFirst (id a, id b, void *context)
                                   | NSResizableWindowMask)
                          backing:NSBackingStoreBuffered
                            defer:NO];
-  [window setTitle:@"Webcam"];
+  [window setTitle:NSLocalizedString(@"Webcam", nil)];
   [window setReleasedWhenClosed:NO];
   [window setContentMinSize:NSMakeSize (WCPreviewWidth,
                                         240 + WCBarHeight + WCStripHeight)];
@@ -521,8 +521,8 @@ WCNewestFirst (id a, id b, void *context)
                                                          barMid - 12,
                                                          WCModeWidth, 24)]);
   [modeControl setSegmentCount:2];
-  [modeControl setLabel:@"Photo" forSegment:0];
-  [modeControl setLabel:@"Video" forSegment:1];
+  [modeControl setLabel:NSLocalizedString(@"Photo", nil) forSegment:0];
+  [modeControl setLabel:NSLocalizedString(@"Video", nil) forSegment:1];
   [modeControl setWidth:WCModeWidth / 2 - 2 forSegment:0];
   [modeControl setWidth:WCModeWidth / 2 - 2 forSegment:1];
   [modeControl setSelectedSegment:
@@ -543,7 +543,7 @@ WCNewestFirst (id a, id b, void *context)
                                                              WCSwitchWidth,
                                                              WCSwitchHeight)]);
   [countdownSwitch setButtonType:NSSwitchButton];
-  [countdownSwitch setTitle:@"Countdown"];
+  [countdownSwitch setTitle:NSLocalizedString(@"Countdown", nil)];
   [countdownSwitch setState:([defaults boolForKey:WCCountdownKey]
                              ? NSOnState : NSOffState)];
   [countdownSwitch setTarget:self];
@@ -557,7 +557,7 @@ WCNewestFirst (id a, id b, void *context)
                                                      WCPreviewWidth,
                                                      WCPreviewHeight)]);
   [preview setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
-  [preview setMessage:@"Looking for cameras…"];
+  [preview setMessage:NSLocalizedString(@"Looking for cameras…", nil)];
   [content addSubview:preview];
 
   [self showMode];
@@ -644,7 +644,7 @@ WCNewestFirst (id a, id b, void *context)
   else
     {
       [self closeCamera];
-      [preview setMessage:@"No camera"];
+      [preview setMessage:NSLocalizedString(@"No camera", nil)];
     }
   [self showCameras];
 }
@@ -685,16 +685,16 @@ WCNewestFirst (id a, id b, void *context)
       NSString *problem = WCString (WCCaptureProblem ());
 
       if ([problem length] == 0)
-        problem = @"No camera is connected";
-      [window setTitle:(pattern ? @"Webcam — Test Pattern" : @"Webcam")];
+        problem = NSLocalizedString(@"No camera is connected", nil);
+      [window setTitle:(pattern ? NSLocalizedString(@"Webcam — Test Pattern", nil) : NSLocalizedString(@"Webcam", nil))];
       [preview setBadge:(pattern ? [NSString stringWithFormat:
-                                               @"Test Pattern — %@", problem]
+                                               NSLocalizedString(@"Test Pattern — %@", nil), problem]
                          : nil)];
     }
   else
     {
-      [cameraLabel setStringValue:@"No camera"];
-      [window setTitle:@"Webcam"];
+      [cameraLabel setStringValue:NSLocalizedString(@"No camera", nil)];
+      [window setTitle:NSLocalizedString(@"Webcam", nil)];
       [preview setBadge:nil];
     }
 }
@@ -714,12 +714,12 @@ WCNewestFirst (id a, id b, void *context)
     {
       NSLog (@"Webcam: can't open %s: %s", cameras[index].ident, error);
       [preview setMessage:[NSString stringWithFormat:
-                                      @"Can't use “%@”: %@",
+                                      NSLocalizedString(@"Can't use “%@”: %@", nil),
                                     WCString (cameras[index].name),
                                     WCString (error)]];
     }
   else
-    [preview setMessage:@"Starting the camera…"];
+    [preview setMessage:NSLocalizedString(@"Starting the camera…", nil)];
   [self showCameras];
 }
 
@@ -784,9 +784,9 @@ WCNewestFirst (id a, id b, void *context)
           NSString *why = WCString (error);
 
           [self stopRecording];
-          NSRunAlertPanel (@"Webcam",
+          NSRunAlertPanel (NSLocalizedString(@"Webcam", nil),
                            [NSString stringWithFormat:
-                                       @"The recording stopped: %@", why],
+                                       NSLocalizedString(@"The recording stopped: %@", nil), why],
                            @"OK", nil, nil);
           return;
         }
@@ -806,10 +806,10 @@ WCNewestFirst (id a, id b, void *context)
   else
     [shutter setKind:([self videoMode] ? WCShutterVideo : WCShutterPhoto)];
   if (recorder != NULL)
-    [shutterItem setTitle:@"Stop Recording"];
+    [shutterItem setTitle:NSLocalizedString(@"Stop Recording", nil)];
   else
-    [shutterItem setTitle:([self videoMode] ? @"Record Video"
-                           : @"Take Photo")];
+    [shutterItem setTitle:([self videoMode] ? NSLocalizedString(@"Record Video", nil)
+                           : NSLocalizedString(@"Take Photo", nil))];
   [cameraPopUp setEnabled:(recorder == NULL)];
 }
 
@@ -870,7 +870,7 @@ WCNewestFirst (id a, id b, void *context)
               extension:(NSString *)extension
 {
   NSString *stamp = [[NSDate date]
-                      descriptionWithCalendarFormat:@"%Y-%m-%d at %H.%M.%S"
+                      descriptionWithCalendarFormat:NSLocalizedString(@"%Y-%m-%d at %H.%M.%S", nil)
                                            timeZone:nil
                                              locale:nil];
   NSString *base = [NSString stringWithFormat:@"%@ %@", kind, stamp];
@@ -897,16 +897,16 @@ WCNewestFirst (id a, id b, void *context)
 
   if (folder == nil)
     {
-      NSRunAlertPanel (@"Webcam",
-                       @"The photo couldn't be saved: there's no folder "
-                       @"for photos, and one can't be made.",
+      NSRunAlertPanel (NSLocalizedString(@"Webcam", nil),
+                       NSLocalizedString(@"The photo couldn't be saved: there's no folder "
+                       @"for photos, and one can't be made.", nil),
                        @"OK", nil, nil);
       return;
     }
   /* The photo is the picture as shown. */
   if ([self mirrors] && WCFrameMirror (&frame, &scratch) == 0)
     shown = &scratch;
-  path = [self newPathIn:folder kind:@"Photo"
+  path = [self newPathIn:folder kind:NSLocalizedString(@"Photo", nil)
                extension:(jpeg ? @"jpg" : @"png")];
   r = jpeg ? WCImageWriteJPEG (shown, WCJPEGQuality,
                                [path fileSystemRepresentation], error,
@@ -916,9 +916,9 @@ WCNewestFirst (id a, id b, void *context)
   [preview flash];
   if (r != 0)
     {
-      NSRunAlertPanel (@"Webcam",
+      NSRunAlertPanel (NSLocalizedString(@"Webcam", nil),
                        [NSString stringWithFormat:
-                                   @"The photo couldn't be saved to “%@”: %@",
+                                   NSLocalizedString(@"The photo couldn't be saved to “%@”: %@", nil),
                                  folder, WCString (error)],
                        @"OK", nil, nil);
       return;
@@ -936,21 +936,21 @@ WCNewestFirst (id a, id b, void *context)
 
   if (folder == nil)
     {
-      NSRunAlertPanel (@"Webcam",
-                       @"Recording couldn't start: there's no folder for "
-                       @"videos, and one can't be made.",
+      NSRunAlertPanel (NSLocalizedString(@"Webcam", nil),
+                       NSLocalizedString(@"Recording couldn't start: there's no folder for "
+                       @"videos, and one can't be made.", nil),
                        @"OK", nil, nil);
       return;
     }
-  path = [self newPathIn:folder kind:@"Video"
+  path = [self newPathIn:folder kind:NSLocalizedString(@"Video", nil)
                extension:WCString (WCRecorderExtension)];
   recorder = WCRecorderStart ([path fileSystemRepresentation], frame.width,
                               frame.height, error, sizeof (error));
   if (recorder == NULL)
     {
-      NSRunAlertPanel (@"Webcam",
+      NSRunAlertPanel (NSLocalizedString(@"Webcam", nil),
                        [NSString stringWithFormat:
-                                   @"Recording couldn't start in “%@”: %@",
+                                   NSLocalizedString(@"Recording couldn't start in “%@”: %@", nil),
                                  folder, WCString (error)],
                        @"OK", nil, nil);
       return;
@@ -969,9 +969,9 @@ WCNewestFirst (id a, id b, void *context)
   if (recorder == NULL)
     return;
   if (WCRecorderFinish (recorder, error, sizeof (error)) != 0)
-    NSRunAlertPanel (@"Webcam",
+    NSRunAlertPanel (NSLocalizedString(@"Webcam", nil),
                      [NSString stringWithFormat:
-                                 @"The recording “%@” couldn't be finished: %@",
+                                 NSLocalizedString(@"The recording “%@” couldn't be finished: %@", nil),
                                [recordingPath lastPathComponent],
                                WCString (error)],
                      @"OK", nil, nil);

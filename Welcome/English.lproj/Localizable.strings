@@ -1,0 +1,290 @@
+/* Welcome/WLController.m:282, Welcome/WLController.m:496 */
+"Welcome to NextBSD" = "Welcome to NextBSD";
+
+/* Welcome/WLController.m:311 */
+"Back" = "Back";
+
+/* Welcome/WLController.m:410 */
+"Welcome" = "Welcome";
+
+/* Welcome/WLController.m:410 */
+"Your desktop" = "Your desktop";
+
+/* Welcome/WLController.m:410 */
+"Language" = "Language";
+
+/* Welcome/WLController.m:411, Welcome/WLController.m:759, Welcome/WLController.m:796 */
+"Time zone" = "Time zone";
+
+/* Welcome/WLController.m:411 */
+"Network" = "Network";
+
+/* Welcome/WLController.m:412, Welcome/WLController.m:1099 */
+"Where things are" = "Where things are";
+
+/* Welcome/WLController.m:412 */
+"Install" = "Install";
+
+/* Welcome/WLController.m:453 */
+"Install…" = "Install…";
+
+/* Welcome/WLController.m:453 */
+"Done" = "Done";
+
+/* Welcome/WLController.m:453, Welcome/WLController.m:727 */
+"Continue" = "Continue";
+
+/* Welcome/WLController.m:459 */
+"Keep Trying" = "Keep Trying";
+
+/* Welcome/WLController.m:459 */
+"Skip to the End" = "Skip to the End";
+
+/* Welcome/WLController.m:498 */
+"You are trying NextBSD from live media." = "You are trying NextBSD from live media.";
+
+/* Welcome/WLController.m:499 */
+"A few questions, then the desktop is yours." = "A few questions, then the desktop is yours.";
+
+/* Welcome/WLController.m:502 */
+"Running from live media. Nothing is written to disk: look around as long as you like, and install when you are ready. What you choose here comes along when you install." = "Running from live media. Nothing is written to disk: look around as long as you like, and install when you are ready. What you choose here comes along when you install.";
+
+/* Welcome/WLController.m:505 */
+"Everything asked here can be changed later. The desktop style is in Workspace → Preferences → Desktop; the rest is in the settings apps, under Preferences in the Dock." = "Everything asked here can be changed later. The desktop style is in Workspace → Preferences → Desktop; the rest is in the settings apps, under Preferences in the Dock.";
+
+/* Welcome/WLController.m:575 */
+"Mac" = "Mac";
+
+/* Welcome/WLController.m:575 */
+"Windows" = "Windows";
+
+/* Welcome/WLController.m:577 */
+"Dock at the right, menus that float, miniaturize and close." = "Dock at the right, menus that float, miniaturize and close.";
+
+/* Welcome/WLController.m:578 */
+"Dock at the bottom, one menu bar at the top, close at the left." = "Dock at the bottom, one menu bar at the top, close at the left.";
+
+/* Welcome/WLController.m:579 */
+"A taskbar with a Start menu, menus in each window, close at the right." = "A taskbar with a Start menu, menus in each window, close at the right.";
+
+/* Welcome/WLController.m:584 */
+"Which desktop are you used to?" = "Which desktop are you used to?";
+
+/* Welcome/WLController.m:585 */
+"NextBSD puts its Dock, menus and window buttons where you expect them." = "NextBSD puts its Dock, menus and window buttons where you expect them.";
+
+/* Welcome/WLController.m:598 */
+"Appearance:" = "Appearance:";
+
+/* Welcome/WLController.m:610, Welcome/WLController.m:648 */
+"Keyboard:" = "Keyboard:";
+
+/* Welcome/WLController.m:614 */
+"Make a PC keyboard act like a Mac keyboard" = "Make a PC keyboard act like a Mac keyboard";
+
+/* Welcome/WLController.m:620 */
+"On: Command is the key next to the space bar (Alt), as on a Mac. Off: Command is the Windows key." = "On: Command is the key next to the space bar (Alt), as on a Mac. Off: Command is the Windows key.";
+
+/* Welcome/WLController.m:640 */
+"Language and keyboard" = "Language and keyboard";
+
+/* Welcome/WLController.m:641 */
+"The keyboard below is the one in use now." = "The keyboard below is the one in use now.";
+
+/* Welcome/WLController.m:642 */
+"Language:" = "Language:";
+
+/* Welcome/WLController.m:660 */
+"A new language is used from the next login. More layouts, and a second one to switch to, are in Keyboard." = "A new language is used from the next login. More layouts, and a second one to switch to, are in Keyboard.";
+
+/* Welcome/WLController.m:717 */
+"Chosen: %@ (%@)" = "Chosen: %@ (%@)";
+
+/* Welcome/WLController.m:727 */
+"Join" = "Join";
+
+/* Welcome/WLController.m:760 */
+"The clock is set from the network. Search for your city, or the nearest large one." = "The clock is set from the network. Search for your city, or the nearest large one.";
+
+/* Welcome/WLController.m:766 */
+"Search cities and countries" = "Search cities and countries";
+
+/* Welcome/WLController.m:774 */
+"Chosen: %@" = "Chosen: %@";
+
+/* Welcome/WLController.m:775 */
+"Not set. Pick a city, or search for one." = "Not set. Pick a city, or search for one.";
+
+/* Welcome/WLController.m:790 */
+"set the time zone" = "set the time zone";
+
+/* Welcome/WLController.m:824 */
+"wlan(8) is missing" = "wlan(8) is missing";
+
+/* Welcome/WLController.m:904 */
+"No networks found yet. Still looking…" = "No networks found yet. Still looking…";
+
+/* Welcome/WLController.m:959 */
+"No network yet" = "No network yet";
+
+/* Welcome/WLController.m:959 */
+"No cable is plugged in and there is no wireless card." = "No cable is plugged in and there is no wireless card.";
+
+/* Welcome/WLController.m:960 */
+"Nothing to set up now. Plug in a cable at any time and NextBSD connects by itself. Until then the clock is not set from the network and Software cannot fetch apps." = "Nothing to set up now. Plug in a cable at any time and NextBSD connects by itself. Until then the clock is not set from the network and Software cannot fetch apps.";
+
+/* Welcome/WLController.m:966 */
+"Connect to a network" = "Connect to a network";
+
+/* Welcome/WLController.m:967 */
+"Choose a wireless network, or plug in a cable and this page moves on by itself." = "Choose a wireless network, or plug in a cable and this page moves on by itself.";
+
+/* Welcome/WLController.m:972 */
+"Passphrase:" = "Passphrase:";
+
+/* Welcome/WLController.m:981 */
+"Show password" = "Show password";
+
+/* Welcome/WLController.m:987 */
+"Looking for networks…" = "Looking for networks…";
+
+/* Welcome/WLController.m:1026 */
+"A passphrase has 8 to 63 characters." = "A passphrase has 8 to 63 characters.";
+
+/* Welcome/WLController.m:1032 */
+"Joining “%@”…" = "Joining “%@”…";
+
+/* Welcome/WLController.m:1052 */
+"Connected to “%@”." = "Connected to “%@”.";
+
+/* Welcome/WLController.m:1057 */
+"“%@” is secured. Type its passphrase, then Join." = "“%@” is secured. Type its passphrase, then Join.";
+
+/* Welcome/WLController.m:1060 */
+"The passphrase for “%@” is incorrect. Type it again, then Join." = "The passphrase for “%@” is incorrect. Type it again, then Join.";
+
+/* Welcome/WLController.m:1061 */
+"The saved passphrase for “%@” is incorrect. Type it again, then Join." = "The saved passphrase for “%@” is incorrect. Type it again, then Join.";
+
+/* Welcome/WLController.m:1064 */
+"“%@” is not in range. Choose another network, or move closer and Join again." = "“%@” is not in range. Choose another network, or move closer and Join again.";
+
+/* Welcome/WLController.m:1073 */
+"Could not join “%@”%@%@." = "Could not join “%@”%@%@.";
+
+/* Welcome/WLController.m:1100 */
+"Preferences" = "Preferences";
+
+/* Welcome/WLController.m:1101 */
+"The settings apps, from the Dock." = "The settings apps, from the Dock.";
+
+/* Welcome/WLController.m:1103 */
+"Software" = "Software";
+
+/* Welcome/WLController.m:1103 */
+"Find and install apps." = "Find and install apps.";
+
+/* Welcome/WLController.m:1104 */
+"NextBSD Help" = "NextBSD Help";
+
+/* Welcome/WLController.m:1105 */
+"In every app's Help menu. Welcome is there too." = "In every app's Help menu. Welcome is there too.";
+
+/* Welcome/WLController.m:1110 */
+"Install NextBSD on this computer" = "Install NextBSD on this computer";
+
+/* Welcome/WLController.m:1111 */
+"Keep trying it from the media, or put it on a disk." = "Keep trying it from the media, or put it on a disk.";
+
+/* Welcome/WLController.m:1112 */
+"The installer asks its own questions, so they are not asked here." = "The installer asks its own questions, so they are not asked here.";
+
+/* Welcome/WLViews.m:292 */
+"Light" = "Light";
+
+/* Welcome/WLViews.m:292 */
+"Dark" = "Dark";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"Done." = "Done.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "Only the user at the computer's screen can change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "You aren't allowed to change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174, Frameworks/NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "Click the lock to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "The name or password wasn't right.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "That account isn't an administrator's.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "This setting has no rule in SettingsRights.plist.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "That value isn't allowed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "This computer doesn't support that setting.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "The change couldn't be made.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "There's already an account with that name.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "That's the only administrator. Make another account an administrator first.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "That account is logged in at the computer's screen.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "An update is already being checked for, downloaded or installed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "The settings helper (org.nextbsd.SettingsHelper) isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "Allow changes?";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%@ wants to %@. Your account (%@) has no password, so none is asked for.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "Allow";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:208, Frameworks/NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "Cancel";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ wants to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "Enter your password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "Enter an administrator's name and password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "Name:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "Password:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "Unlock";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "The settings helper isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "Only the user at the screen can unlock.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "Click the lock to prevent further changes.";
